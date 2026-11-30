@@ -14,7 +14,7 @@ button{padding:9px 16px;font-size:14px;font-weight:800;font-family:inherit;borde
 <div class="acs-bar" style="margin-top:4px"><img src="acs_logo.png" alt="ACS"><div><div class="n1">Assumption College Sriracha</div><div class="n2">Kindergarten Lesson Plan</div></div></div>
 <div class="bar"><button onclick="dl()">Download Word (school template)</button><button onclick="print()">Print / save as PDF</button><input id="iw" placeholder="Week no." size="7"><input id="iu" placeholder="Unit" size="7"><input id="id" placeholder="Date, e.g. 26 Nov 2026" size="20"></div>
 <div id="o"></div><div class="acs-foot"><span class="m1">Labor omnia vincit</span><span class="m2">Work conquers all</span><span class="m3">Empowering Learning Through AI &amp; Innovation, for Student Well-Being</span></div>
-<script src="engine.js"></script><script src="themes.js"></script><script src="jszip.min.js"></script><script src="acs-template.js"></script>
+<script src="senses_obs/lesson.js"></script><script src="engine.js"></script><script src="themes.js"></script><script src="jszip.min.js"></script><script src="acs-template.js"></script>
 <script>
 const Q=new URLSearchParams(location.search);if(window.KGT)KGT.prep(DATA,LESSONS,Q.get('t')||'farm');const L=makeLesson(Q.get('t')||'farm',Q.get('m')||'ipdpc',+(Q.get('min')||30),Q.get('s')||'1',Q.get('own')==='1');edDec(Q.get('ed')||'').forEach(op=>edApply(L,op));
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -24,19 +24,19 @@ const subj=(L.sub||'').split(' · ')[0].replace(/^K\d\s*/,'')||'English';
 // ---- content for the school's six-column template (same wording and tick boxes as the school's plans) ----
 const sents=(L.objective||'').split(/(?<=[.!?])\s+/).filter(Boolean);
 const KLV=((L.level||'K1').match(/K(\d)/)||[0,'1'])[1];
-const OBJ=[['At the end of lesson, the pupils should be able to:']].concat(sents.map((t,i)=>[(i+1)+'. '+t.replace(/^Children can /,'Pupils can ').replace(/^Children /,'Pupils ')]));
+const OBJ=[['At the end of lesson, the pupils should be able to:']].concat((L.objectives||[]).length?L.objectives.map((t,i)=>[(i+1)+'. '+t]):sents.map((t,i)=>[(i+1)+'. '+t.replace(/^Children can /,'Pupils can ').replace(/^Children /,'Pupils ')]));
 const wsay=(L.wordSay||'').trim();
 const sentences=[wsay?wsay+' ('+L.words[0]+').':'',L.hello&&L.hello.q?L.hello.q:'',L.hello&&L.hello.t?L.hello.t:''].filter(Boolean).join(' / ');
-const motor=has('mime','build2d','buildguide','draw','chant')||L.stages.some(s=>/dance/i.test(s.name));
-const social=has('sense','wheel','balloons','tap','find','memory','missing','mime','shadow','odd','count','doors','scratch');
-const CONTENT=[[{t:'2.1 Knowledge',b:1}],['Vocabulary: '+L.words.join(', ')],['Sentences: '+(sentences||'')],[{t:'2.2 Development',b:1}],['☑ 1. Language'],['☐ 2. Emotional'],[(social?'☑':'☐')+' 3. Social']];
+const motor=has('touchme','chant2','mime','build2d','buildguide','draw','chant')||L.stages.some(s=>/dance/i.test(s.name));
+const social=has('pmatch','touchme','sense','wheel','balloons','tap','find','memory','missing','mime','shadow','odd','count','doors','scratch');
+const CONTENT=[[{t:'2.1 Knowledge',b:1}],['Vocabulary: '+(L.vocab||L.words).join(', ')],['Sentences: '+(L.structures?L.structures.join(' / '):(sentences||''))],[{t:'2.2 Development',b:1}],['☑ 1. Language'],[(has('sx','pmatch')?'☑':'☐')+' 2. Emotional'],[(social?'☑':'☐')+' 3. Social']];
 const MOTOR=[[(motor?'☑':'☐')+' 4. Motor Skills']];
 const prep=(Array.isArray(L.prep)?L.prep:[L.prep||'']).filter(x=>x&&!/^Open this page|^Press 'Open student/i.test(x));
 const tv=L.stages.map(s=>s.name).filter((x,i,a)=>!/^(Welcome|Goodbye|Hello|Time to go)/.test(x)&&a.indexOf(x)===i).map(x=>x.replace(/\s*\(.*\)$/,''));
-const other=['digital word cards, songs and games on the TV'].concat(prep).join('; ');
+const other=L.materials?L.materials.join('; '):['digital word cards, songs and games on the TV'].concat(prep).join('; ');
 const ck=(on,t)=>(on?'☑':'☐')+' '+t;
 const MAT=[ck(0,'Book'),ck(0,'Story book'),ck(has('buildguide'),'Toys'),ck(has('draw'),'Worksheet'),ck(has('clips','yt','vgames'),'Video'),ck(has('real','spin','solids'),'Real objects'),ck(has('words'),'Flashcards'),ck(has('yt','chant','clips'),'Song'),'☑ Other: '+other].map(x=>[x]);
-const METHS=[ck(0,'Lecture'),ck(1,'Demonstration'),ck(0,'Experiment'),ck(0,'Deduction'),ck(0,'Induction'),ck(0,'Field trip'),ck(0,'Case'),ck(has('wheel','balloons','tap','find','memory','missing','shadow','odd','count','doors','scratch','zoom','mime'),'Game'),ck(has('mime'),'Dramatization')].map(x=>[x]);
+const METHS=[ck(0,'Lecture'),ck(1,'Demonstration'),ck(0,'Experiment'),ck(0,'Deduction'),ck(has('sx'),'Induction'),ck(0,'Field trip'),ck(0,'Case'),ck(has('wheel','balloons','tap','find','memory','missing','shadow','odd','count','doors','scratch','zoom','mime','touchme','pmatch'),'Game'),ck(has('mime','touchme','sx'),'Dramatization')].map(x=>[x]);
 const EVAL=[ck(1,'Participation'),ck(1,'Vocabulary recall'),ck(has('draw'),'Workbook completion'),ck(1,'Following instructions')].map(x=>[x]);
 // teaching process: phase headings, numbered stages, " - " sub-steps
 const PM={};L.stages.forEach(s=>PM[s.phase]=(PM[s.phase]||0)+s.min);
@@ -57,6 +57,7 @@ let h=`<div style="text-align:center;font-weight:800;font-size:18px;margin:6px 0
 <table class="sg"><tr><td>Sign ……………………<br>(Teacher ………………………)<br>Instructor</td><td>Sign ……………………<br>(Miss Wassana Pornying)<br>Head of Kindergarten</td></tr></table>`;
 document.title=L.title+' plan';document.getElementById('o').innerHTML=h;
 ['iw:pw','iu:pu','id:pd'].forEach(x=>{const [a,b]=x.split(':');document.getElementById(a).addEventListener('input',()=>{document.getElementById(b).textContent=document.getElementById(a).value||'……'})});
+[['iw',L.week],['iu',L.unit],['id',L.date]].forEach(([a,v])=>{if(v){const el=document.getElementById(a);el.value=v;el.dispatchEvent(new Event('input'))}});
 // ---- Word: fill the school's own template file ----
 const X=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const RP=(b,i,hl)=>'<w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/>'+(b?'<w:b/><w:bCs/>':'')+(i?'<w:i/><w:iCs/>':'')+'<w:color w:val="000000"/><w:sz w:val="22"/><w:szCs w:val="26"/>'+(hl?'<w:highlight w:val="lightGray"/>':'')+'</w:rPr>';

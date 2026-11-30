@@ -29,9 +29,10 @@ const ORDER=['auto','off','christmas'];
 function topicKey(t){t=t||'';if(t.startsWith('phonics_'))return 'phonics';if(t.startsWith('senses'))return 'senses';if(t.startsWith('pp1_'))return 'clothes';return t}
 function byDate(d){d=d||new Date();const v=(d.getMonth()+1)*100+d.getDate();for(const k in THEMES){const a=THEMES[k].auto;if(!a)continue;const s=a[0]*100+a[1],e=a[2]*100+a[3];if(s<=e?(v>=s&&v<=e):(v>=s||v<=e))return k}return 'off'}
 function choice(){let q=null;try{q=new URLSearchParams(location.search).get('th')}catch(e){}if(q&&(q in THEMES||q==='off'||q==='auto'))return q;let c=null;try{c=localStorage.getItem('kgTheme')}catch(e){}return c&&(c in THEMES||c==='off')?c:'auto'}
-function active(){const c=choice();return c==='auto'?byDate():c}
+function plainTopic(){try{const t=new URLSearchParams(location.search).get('t');const E=window.EXTRA_LESSONS||{};return !!(t&&E[t]&&E[t].plain)}catch(e){return false}}
+function active(){const c=choice();return c==='auto'?(plainTopic()?'off':byDate()):c}
 function set(v){try{v==='auto'?localStorage.removeItem('kgTheme'):localStorage.setItem('kgTheme',v)}catch(e){}}
-function label(v){if(v==='auto'){const a=byDate();return 'Automatic ('+(a==='off'?'none today':THEMES[a].name)+')'}if(v==='off')return 'No theme';return THEMES[v].icon+' '+THEMES[v].name}
+function label(v){if(v==='auto'&&plainTopic())return 'Automatic (none for this lesson)';if(v==='auto'){const a=byDate();return 'Automatic ('+(a==='off'?'none today':THEMES[a].name)+')'}if(v==='off')return 'No theme';return THEMES[v].icon+' '+THEMES[v].name}
 const dedupe=a=>{const s={};return a.filter(x=>!x||!x.id||s[x.id]?!x||!x.id:(s[x.id]=1))};
 let DONE=false;
 function prep(DATA,LESSONS,topic){const k=active(),T=THEMES[k];document.documentElement.dataset.theme=k;if(!T||DONE)return k;DONE=true;
