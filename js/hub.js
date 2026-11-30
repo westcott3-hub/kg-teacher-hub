@@ -10,7 +10,7 @@
 const HUB_I18N={
   en:{
     today:"Today",week:"My week",weekShort:"Week",duty:"Duty & Assembly",dutyShort:"Duty",
-    classes:"All classes",classesShort:"Classes",resources:"Resources",lessons:"Lessons",lessonsTitle:"Lesson builder",lessonsHelp:"Build a ready-to-teach lesson: pick a level and topic, then open the lesson player for your TV and the lesson plan.",lessonsOpen:"Open the lesson builder",lessonsLevel:"Go straight to {l}",lessonsTip:"Opens in a new tab. On the laptop press Open lesson player, then Open student view and drag it onto the TV.",
+    classes:"All classes",classesShort:"Classes",resources:"Resources",lessons:"Lessons",lessonsTitle:"Lesson builder",lessonsHelp:"Build a ready-to-teach lesson: pick a level and topic, then open the lesson player for your TV and the lesson plan.",lessonsOpen:"Open the lesson builder",lessonsLevel:"Go straight to {l}",lessonsTip:"Opens in a new tab. On the laptop press Open lesson player, then Open student view and drag it onto the TV.",lessonsWeek:"My lessons this week",lessonsWeekHelp:"Lessons with a ready-made lesson in the builder. Press Open lesson to start.",lessonsNone:"No ready-made lessons on your timetable this week yet. Open the builder to choose a topic.",lessonsHow:"How it works",lessonsStep1:"Pick a topic, time and teaching method",lessonsStep2:"Open the lesson player on the laptop and send the class screen to the TV",lessonsStep3:"Download the lesson plan in the school template",lessonsTopics:"Topics ready for K1",lessonsSoon:"{l} · coming soon",openLessonBig:"Open lesson",obsLesson:"Observation lesson",lessonsPlan:"Lesson plan",
     goodMorning:"Good morning",goodAfternoon:"Good afternoon",goodEvening:"Good evening",
     semester:"Semester",wk:"Week",integration:"Integration",integTopic:"Integration topic this week",
     nextLesson:"Next lesson",nowTeaching:"Teaching now",inMin:"in {n} min",endsIn:"{n} min left",period:"Period",
@@ -44,7 +44,7 @@ const HUB_I18N={
   },
   th:{
     today:"วันนี้",week:"ตารางสัปดาห์",weekShort:"สัปดาห์",duty:"เวรและหน้าเสาธง",dutyShort:"เวร",
-    classes:"ทุกห้องเรียน",classesShort:"ห้องเรียน",resources:"สื่อการสอน",lessons:"บทเรียน",lessonsTitle:"ตัวสร้างบทเรียน",lessonsHelp:"สร้างบทเรียนพร้อมสอน เลือกระดับและหัวข้อ แล้วเปิดตัวเล่นบทเรียนสำหรับทีวีและแผนการสอน",lessonsOpen:"เปิดตัวสร้างบทเรียน",lessonsLevel:"ไปที่ {l} โดยตรง",lessonsTip:"เปิดในแท็บใหม่ บนแล็ปท็อปกด Open lesson player แล้วกด Open student view และลากไปที่ทีวี",
+    classes:"ทุกห้องเรียน",classesShort:"ห้องเรียน",resources:"สื่อการสอน",lessons:"บทเรียน",lessonsTitle:"ตัวสร้างบทเรียน",lessonsHelp:"สร้างบทเรียนพร้อมสอน เลือกระดับและหัวข้อ แล้วเปิดตัวเล่นบทเรียนสำหรับทีวีและแผนการสอน",lessonsOpen:"เปิดตัวสร้างบทเรียน",lessonsLevel:"ไปที่ {l} โดยตรง",lessonsTip:"เปิดในแท็บใหม่ บนแล็ปท็อปกด Open lesson player แล้วกด Open student view และลากไปที่ทีวี",lessonsWeek:"บทเรียนของฉันสัปดาห์นี้",lessonsWeekHelp:"คาบที่มีบทเรียนสำเร็จรูปในตัวสร้างบทเรียน กดเปิดบทเรียนเพื่อเริ่มสอน",lessonsNone:"สัปดาห์นี้ยังไม่มีบทเรียนสำเร็จรูปในตารางสอนของคุณ เปิดตัวสร้างบทเรียนเพื่อเลือกหัวข้อ",lessonsHow:"วิธีใช้งาน",lessonsStep1:"เลือกหัวข้อ เวลา และวิธีการสอน",lessonsStep2:"เปิดตัวเล่นบทเรียนบนแล็ปท็อป แล้วส่งหน้าจอนักเรียนไปที่ทีวี",lessonsStep3:"ดาวน์โหลดแผนการสอนตามแบบฟอร์มของโรงเรียน",lessonsTopics:"หัวข้อที่พร้อมสำหรับ K1",lessonsSoon:"{l} · เร็ว ๆ นี้",openLessonBig:"เปิดบทเรียน",obsLesson:"คาบสังเกตการสอน",lessonsPlan:"แผนการสอน",
     goodMorning:"สวัสดีตอนเช้า",goodAfternoon:"สวัสดีตอนบ่าย",goodEvening:"สวัสดีตอนเย็น",
     semester:"ภาคเรียนที่",wk:"สัปดาห์ที่",integration:"บูรณาการ",integTopic:"หน่วยบูรณาการสัปดาห์นี้",
     nextLesson:"คาบต่อไป",nowTeaching:"กำลังสอน",inMin:"อีก {n} นาที",endsIn:"เหลือ {n} นาที",period:"คาบ",
@@ -187,6 +187,7 @@ function hubLessonUrl(cls,sub,topic){
   else if(/farm|animals/i.test(tp))id="farm";
   else if(/weather|rainy|sunny|windy|cloudy|outdoors/i.test(tp))id="weather";
   else if(/shape|circle|square|triangle/i.test(tp))id="shapes";
+  else if(/sense/i.test(tp))id="senses_obs";
   else if(/classroom|things around|pencil|crayon|chair|table|bag|clock/i.test(tp))id="things";
   if(id)return LESSON_BUILDER_URL+"?t="+id;
   return /English|Phonics/.test(sb)?LESSON_BUILDER_URL+"?l=K1":null;
@@ -288,9 +289,34 @@ const LESSON_BUILDER_URL="https://westcott3-hub.github.io/kg-teacher-hub/";
 function hubLessonsView(){
   const u=LESSON_BUILDER_URL,h=[];
   h.push('<section class="hub-greet"><h1>'+T("lessonsTitle")+'</h1><div class="sub">'+hubE(T("lessonsHelp"))+'</div></section>');
+  h.push('<div class="hub-cols hub-lpage"><div class="hub-colA">');
+  // My lessons this week that have a ready-made lesson
+  const me=hubMe(),sw=hubCurWeek();
+  if(me&&sw){
+    const mon=hubParse(sw.start),todayK=hubKey(new Date()),rows=[];
+    HUB_DAYS.forEach((d,i)=>{const dt=hubAddDays(mon,i),k=hubKey(dt);if(hubHolidayLabel(k))return;
+      hubLessons(me.name,d,sw.week).forEach(l=>{if(l.help)return;const lu=hubLessonUrl(l.cls,l.sub,l.topic);if(lu&&/[?&]t=/.test(lu))rows.push({l,lu,dt,k,obs:hubObsMatch(l,k)});});});
+    h.push('<section class="hub-card"><div class="hub-cardhd"><h2 class="hub-h2">'+T("lessonsWeek")+'</h2><span class="cnt">'+hubE(T("wk")+" "+dispWk(sw.week))+'</span></div>');
+    if(!rows.length)h.push('<div class="hub-empty">'+T("lessonsNone")+'</div>');
+    else{h.push('<div class="hub-ltip" style="margin:2px 0 6px">'+hubE(T("lessonsWeekHelp"))+'</div>');
+      rows.forEach(r=>{const past=r.k<todayK;h.push('<div class="hub-lwk'+(r.obs?' obs':'')+(past?' past':'')+(r.k===todayK?' today':'')+'">'
+        +'<span class="dd"><b>'+hubE(hubFmt(r.dt,{weekday:"short"}))+'</b><i>'+r.dt.getDate()+'</i></span>'
+        +'<span class="bar" style="background:'+subColor(r.l.sub)+'"></span>'
+        +'<span class="bd"><span class="sb" style="color:'+hubInk(r.l.sub)+'">'+hubE(hubSub(r.l.sub))+(r.obs?' <span class="hub-obstag">&#128065; '+T("obsLesson")+'</span>':'')+'</span>'
+        +'<span class="mt">'+hubE(r.l.cls)+' · '+r.l.p.label+' · '+r.l.p.start+(r.l.topic?' · <span class="tp">'+hubE(r.l.topic)+'</span>':'')+'</span></span>'
+        +'<span class="go"><a class="hub-btn" href="'+hubE(r.lu.replace(LESSON_BUILDER_URL,LESSON_BUILDER_URL+"player.html").replace("player.html?t=","player.html?m=ipdpc&min=40&s=1&t="))+'" target="_blank" rel="noopener">&#9654; '+T("openLessonBig")+'</a>'
+        +'<a class="hub-btn sec" href="'+hubE(r.lu.replace(LESSON_BUILDER_URL,LESSON_BUILDER_URL+"plan.html").replace("plan.html?t=","plan.html?m=ipdpc&min=40&s=1&t="))+'" target="_blank" rel="noopener">'+T("lessonsPlan")+'</a></span></div>');});}
+    h.push('</section>');
+  }
+  // Topics ready for K1
+  const TOP=[["senses_obs","&#128065;&#65039;","Five Senses","My Five Senses"],["zoo","&#129409;","At the zoo","Zoo"],["farm","&#128004;","Farm animals","Farm"],["weather","&#9925;","Weather","Weather"],["things","&#9999;&#65039;","Things around us","Things"],["shapes","&#128311;","Shapes: flat and 3D","Shapes"],["pp1_u7a","&#128085;","Clothes (Pippa and Pop 1, Unit 7)","Clothes"],["phonics_a","&#128292;","Phonics: letters A–Z","Phonics"]];
+  h.push('<section class="hub-card"><h2 class="hub-h2">'+T("lessonsTopics")+'</h2><div class="hub-ltop">'+TOP.map(t=>'<a href="'+hubE(u)+'?t='+t[0]+'" target="_blank" rel="noopener"><span class="i">'+t[1]+'</span><span class="n">'+hubE(t[2])+'</span></a>').join("")+'</div></section>');
+  h.push('</div><div class="hub-colB">');
   h.push('<section class="hub-card hub-lessons"><a class="hub-btn hub-lbig" href="'+hubE(u)+'" target="_blank" rel="noopener">'+hubIcon("lessons",20)+' '+T("lessonsOpen")+'</a>');
-  h.push('<div class="hub-lrow">'+["K1","K2","K3"].map(l=>'<a class="hub-lgo" href="'+hubE(u)+'?l='+l+'" target="_blank" rel="noopener">'+hubE(T("lessonsLevel",{l:l}))+'</a>').join("")+'</div>');
+  h.push('<div class="hub-lklv">'+["K1","K2","K3"].map(l=>l==="K1"?'<a class="hub-lgo" href="'+hubE(u)+'?l='+l+'" target="_blank" rel="noopener">'+hubE(T("lessonsLevel",{l:l}))+'</a>':'<span class="hub-lgo soon">'+hubE(T("lessonsSoon",{l:l}))+'</span>').join("")+'</div>');
   h.push('<div class="hub-ltip">'+hubE(T("lessonsTip"))+'</div></section>');
+  h.push('<section class="hub-card"><h2 class="hub-h2">'+T("lessonsHow")+'</h2><ol class="hub-lhow">'+[1,2,3].map(i=>'<li><b>'+i+'</b><span>'+hubE(T("lessonsStep"+i))+'</span></li>').join("")+'</ol></section>');
+  h.push('</div></div>');
   return h.join("");
 }
 function hubNoticesView(){
@@ -582,8 +608,8 @@ function hubToday(){
         h.push('<section class="hub-card hub-hero">');
         h.push('<div class="top"><span class="hub-eyebrow" style="color:var(--red)">'+(isNow?T("nowTeaching")+' · '+T("endsIn",{n:mins}):T("nextLesson")+' · '+T("inMin",{n:mins}))+'</span><span class="tm">'+hero.p.start+' – '+hero.p.end+'</span></div>');
         h.push('<div class="main"><span class="bar" style="background:'+subColor(hero.sub)+'"></span><div><div class="sb" style="color:'+hubInk(hero.sub)+'">'+hubE(hubSub(hero.sub))+'</div><div class="mt">'+hubE(hero.cls)+' · '+T("period")+' '+hero.p.label.replace("P","")+(hero.topic?' · '+hubE(hero.topic):'')+'</div></div></div>');
-        h.push('<div class="acts"><button class="hub-btn" onclick="hubOpenRes(\''+hero.sub.replace(/'/g,"")+'\',\''+hero.cls+'\')">'+T("openResources")+'</button>'
-          +(function(){const u=hero.help?null:hubLessonUrl(hero.cls,hero.sub,hero.topic);return u?'<button class="hub-btn" onclick="hubOpenBuilder(event,\''+u+'\')">&#9654; '+T("lessonBtn")+'</button>':'';})()
+        const _hu=hero.help?null:hubLessonUrl(hero.cls,hero.sub,hero.topic);
+        h.push('<div class="acts">'+(_hu?'<button class="hub-btn" onclick="hubOpenBuilder(event,\''+_hu+'\')">&#9654; '+T("openLessonBig")+'</button>':'')+'<button class="hub-btn'+(_hu?' sec':'')+'" onclick="hubOpenRes(\''+hero.sub.replace(/'/g,"")+'\',\''+hero.cls+'\')">'+T("openResources")+'</button>'
           +(hero.help?'':'<button class="hub-btn sec" onclick="hubOpenLesson(\''+hero.cls.split(",")[0].trim()+'\','+hero.idx+',\''+hero.day+'\')">'+T("details")+'</button>')+'</div>');
         h.push('</section>');
       } else if(lessons.length){

@@ -59,7 +59,7 @@
 .hub-btn:hover{filter:brightness(.95)}
 .hub-lessons{margin-top:14px;display:flex;flex-direction:column;gap:14px;max-width:640px}
 .hub-lbig{min-height:56px;font-size:16px;gap:8px;text-decoration:none}
-.hub-lrow{display:flex;gap:10px;flex-wrap:wrap}
+.hub-lklv{display:flex;gap:10px;flex-wrap:wrap}
 .hub-lgo{flex:1 1 120px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #E7E5E1;border-radius:10px;font-weight:800;font-size:14px;color:#1F2328;text-decoration:none;background:#fff}
 .hub-lgo:hover{border-color:var(--red);color:var(--red)}
 .hub-ltip{font-size:13px;color:#5F6368;font-weight:700;line-height:1.45}
@@ -247,3 +247,32 @@
 @media(max-width:768px){.hub-motto{padding:12px 14px calc(70px + env(safe-area-inset-bottom));margin-top:20px}.hub-motto .m1{font-size:13px;letter-spacing:.16em}.hub-motto .m3{font-size:13px}}
 
 .hub-lbtn{flex:none;font-size:12px;font-weight:800;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;border-radius:999px;padding:5px 10px;white-space:nowrap}.hub-lbtn:hover{background:#FEE2E2}
+
+/* Lessons page (Dec 2026): my lessons this week, topic gallery, how it works */
+.hub-lessons{max-width:none;margin-top:0}
+.hub-lgo.soon{color:#8A9099;border-style:dashed;cursor:default;font-weight:700}
+.hub-lgo.soon:hover{border-color:#E7E5E1;color:#8A9099}
+.hub-lwk{display:flex;align-items:center;gap:12px;border-top:1px solid #F0EEEA;padding:10px 4px;min-height:60px}
+.hub-lwk.today{background:#FDF3F3;border-radius:10px;border-top-color:transparent}
+.hub-lwk.obs{box-shadow:inset 3px 0 0 #F59E0B;background:#FFFBEB}
+.hub-lwk.past{opacity:.55}
+.hub-lwk .dd{width:40px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.hub-lwk .dd b{font-size:12px;font-weight:800;color:#5F6368;text-transform:uppercase}.hub-lwk .dd i{font-style:normal;font-size:20px;font-weight:900}
+.hub-lwk .bar{width:4px;align-self:stretch;border-radius:2px;flex-shrink:0}
+.hub-lwk .bd{flex:1;min-width:0;display:flex;flex-direction:column}
+.hub-lwk .sb{font-size:15px;font-weight:900}
+.hub-lwk .mt{font-size:13px;font-weight:700;color:#5F6368}
+.hub-lwk .tp{font-weight:600;font-style:italic}
+.hub-lwk .go{display:flex;gap:8px;flex-shrink:0}
+.hub-lwk .go .hub-btn{min-height:40px;padding:0 14px;font-size:13px;text-decoration:none;width:auto}
+.hub-obstag{display:inline-block;font-size:11px;font-weight:800;color:#92400E;background:#FEF3C7;border-radius:999px;padding:2px 8px;vertical-align:2px;margin-left:4px}
+.hub-ltop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.hub-ltop a{display:flex;align-items:center;gap:10px;border:1.5px solid #E7E5E1;border-radius:12px;padding:10px 12px;text-decoration:none;color:#1F2328;font-weight:800;font-size:14px;background:#fff;min-height:52px}
+.hub-ltop a:hover{border-color:var(--red);color:var(--red)}
+.hub-ltop .i{font-size:22px;line-height:1}
+.hub-lhow{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hub-lhow li{display:flex;gap:12px;align-items:flex-start;font-size:14px;font-weight:700;color:#3C4043;line-height:1.4}
+.hub-lhow b{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#16324F;color:#FFD23F;display:flex;align-items:center;justify-content:center;font-size:14px}
+@media(max-width:640px){.hub-lwk{flex-wrap:wrap}.hub-lwk .go{width:100%;padding-left:56px}.hub-lwk .go .hub-btn{flex:1}}
+.hub-greet+.hub-cols{margin-top:14px}
+@media(max-width:900px){.hub-lpage{display:flex;flex-direction:column}.hub-lpage .hub-colB{order:-1}}
