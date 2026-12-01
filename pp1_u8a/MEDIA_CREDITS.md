@@ -1,0 +1,12 @@
+# Transport (Pippa and Pop 1, Unit 8, Lesson 1) – media credits
+- Vehicle pictures and shadows: from the Pippa and Pop Level 1 Mini flashcards (Cambridge University Press, photocopiable teacher resource), cropped. Pages, audio and song clips: Pippa and Pop 1 Pupil's Book / Activity Book pp. 94-96, tracks 61-63 (school's licensed copy).
+- Poster and road scene: made for this lesson from the flashcard art and the Unit 7 Pippa and Pop art.
+## Sounds (Wikimedia Commons)
+- bike.mp3 – "Bicycle-bell-3.wav", CC0
+- bus.mp3 – "WWS CityBusMANSG220horn.ogg", CC BY 4.0
+- car.mp3 – "Car Horn.wav", CC0
+- van.mp3 – "Back-up white noise.ogg", CC BY-SA 4.0
+## YouTube
+Songs play from YouTube links only; IDs checked with YouTube oEmbed on 1 Dec 2026.
+## To add (round 2)
+Real photos and short videos of a bike, bus, car and van (Pexels); a Gemini-made transport chant (sing + your turn).

@@ -6,7 +6,7 @@
    chant2  : chant with real audio (Sing along / Your turn with the body-part words quiet / Slow) */
 (function(){
 if(typeof L==='undefined'||typeof S==='undefined')return;
-const EMO={eyes:'\u{1F440}',ears:'\u{1F442}',nose:'\u{1F443}',mouth:'\u{1F444}',hands:'✋',head:'\u{1F466}',tummy:'\u{1F60B}',knees:'\u{1F9B5}',toes:'\u{1F9B6}',shoulders:'\u{1F937}'};
+const EMO=Object.assign({},{eyes:'\u{1F440}',ears:'\u{1F442}',nose:'\u{1F443}',mouth:'\u{1F444}',hands:'✋',head:'\u{1F466}',tummy:'\u{1F60B}',knees:'\u{1F9B5}',toes:'\u{1F9B6}',shoulders:'\u{1F937}'},(typeof L!=='undefined'&&L&&L.emo)||{});
 const FACE={sour:'\u{1F616}',sweet:'\u{1F60B}'},FEEL={soft:'soft',cold:'cold',prickly:'prickly',tickly:'tickly'};
 const cur=()=>L.stages[S.st];
 const T=t=>{S.say={t,n:S.say.n+1}};
@@ -99,7 +99,7 @@ function sxLand(){const it=sxNow();if(!it)return;
 GI.sx=function(){S.sx={i:0,rev:0,k:(S.sx?S.sx.k:0)+1};sxLand()};
 function sxHTML(){const st=cur(),it=sxNow(),n=st.seq.length,i=S.sx.i;
  const dots=`<div class="sxdots">${st.seq.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`;
- if(it.t==='card')return`<div class="sxc" onclick="act('sxsay')"><div class="ph"><img src="${img(it.pic)}"></div><div class="tx"><div class="q">Now... our</div><div class="w">${it.word}!</div><div class="e">${EMO[it.part]||''}</div></div></div>${dots}`;
+ if(it.t==='card')return`<div class="sxc" onclick="act('sxsay')"><div class="ph"><img src="${img(it.pic)}"></div><div class="tx"><div class="q">${it.pre||'Now... our'}</div><div class="w">${it.word}!</div><div class="e">${EMO[it.part]||''}</div></div></div>${dots}`;
  if(it.mys&&!S.sx.rev)return`<div class="sxmy"><div class="big">${EMO.ears}</div><div class="t">Listen! What is it?</div><div><button onclick="event.stopPropagation();act('sxsnd')">&#9654; Play sound</button><button onclick="event.stopPropagation();act('sxrev')">Show it!</button></div></div>${dots}`;
  const useV=it.vid&&(!it.img||S.sx.v);const ph=it.img||img(it.w);const src=useV?`<video class="sxv" src="${it.vid}" autoplay muted loop playsinline preload="auto"></video>`:`<img class="bgb" src="${ph}"><img class="fg" src="${ph}">`;
  const part=st.seq.slice(0,i+1).reverse().find(x=>x.t==='card');
@@ -129,9 +129,9 @@ A.tmwin=()=>{tmStop();S.tm.auto=0;S.tm.win=1;win();FX('win');MD('happy');T((L.to
 A.tmreset=()=>{tmStop();GI.touchme()};
 function tmHTML(){const O=S.tm;
  if(O.win)return`<div class="tmwin"><div class="cup">\u{1F3C6}</div><div class="tmw">Winner!</div><div class="tmn">Well done, everyone!</div></div>`;
- if(!O.p)return`<div class="tmh">Touch your...!</div><div class="tmgrid">${TP().map(p=>`<div><img src="${img(p)}">${p}</div>`).join('')}</div><div class="tmn" style="margin-top:22px">Stand up! Listen carefully!</div>`;
+ if(!O.p)return`<div class="tmh">${(L.touch&&L.touch.head)||'Touch your...!'}</div><div class="tmgrid">${TP().map(p=>`<div><img src="${img(p)}">${p}</div>`).join('')}</div><div class="tmn" style="margin-top:22px">Stand up! Listen carefully!</div>`;
  const show=O.easy||O.rev,tip=VIEW==='teacher'&&!O.rev?`<div class="tmtip">Trick: say <b>${O.p}</b>, point to your <b>${O.trick}</b></div>`:'';
- return`<div class="tmh" style="font-size:84px;margin-bottom:14px">${O.p==='hands'&&L.touch&&L.touch.say&&L.touch.say.hands?'Show me your...':'Touch your...'}</div><div class="tmbig">${show?`<div class="tmcard"><img src="${img(O.p)}"></div><div class="tmw">${O.p}!</div>`:`<div class="tmq">?</div><div class="tmbig" style="flex-direction:column;gap:20px"><div class="tmw" style="font-size:120px">Listen!</div><button onclick="event.stopPropagation();act('tmrev')">Show answer</button></div>`}</div><div class="tmn">Call ${O.n}</div>${tip}`}
+ return`<div class="tmh" style="font-size:84px;margin-bottom:14px">${(L.touch&&L.touch.head)||(O.p==='hands'&&L.touch&&L.touch.say&&L.touch.say.hands?'Show me your...':'Touch your...')}</div><div class="tmbig">${show?`<div class="tmcard"><img src="${img(O.p)}"></div><div class="tmw">${O.p}!</div>`:`<div class="tmq">?</div><div class="tmbig" style="flex-direction:column;gap:20px"><div class="tmw" style="font-size:120px">Listen!</div><button onclick="event.stopPropagation();act('tmrev')">Show answer</button></div>`}</div><div class="tmn">Call ${O.n}</div>${tip}`}
 function tmCtl(B){const O=S.tm;return B(O.p?'Next call &#9654;':'Start: first call','tmnext','','y')+B('Show answer','tmrev','',O.rev?'g':'o')+B(O.easy?'Easy: picture on':'Hard: picture hidden','tmeasy','','g')+B(['Auto: off','Auto: slow','Auto: fast'][O.auto],'tmauto','',O.auto?'y':'g')+B('Winner! \u{1F3C6}','tmwin','','o')+B('Restart','tmreset','','g')+(O.p&&!O.rev?`<span class="lab">Trick: point to your <b>${O.trick}</b></span>`:'')}
 
 /* ---------- pmatch: Match it! ---------- */
@@ -168,7 +168,7 @@ A.c2slow=()=>{S.c2.slow=S.c2.slow?0:1};
 function c2line(){const O=S.c2;if(!O||!O.on)return -1;const t=(Date.now()-O.t0)/1000*O.rate;const Ls=CH().lines;for(let i=0;i<Ls.length;i++)if(t>=Ls[i][0]-.25&&t<Ls[i][1]+.3)return i;return -1}
 function c2HTML(){const O=S.c2,turn=O.on&&O.mode==='turn';
  const lines=L.chant.map((l,i)=>{const p=CH().parts[i];let tx=esc(l);if(turn&&p)tx=tx.replace(new RegExp('\\b'+p+'\\b','g'),'<span class="bl"></span>');return`<div class="c2l" data-i="${i}">${p?`<img src="${img(p)}">`:'<span style="font-size:70px;-webkit-text-stroke:0">\u{1F590}️</span>'}<span>${tx}</span></div>`}).join('');
- return`<div class="c2h"><span class="${O.on?'y':''}">${O.on?(O.mode==='turn'?'Your turn!':'Sing along!'):'Five Senses chant'}</span>${O.slow?'<span>Slow</span>':''}</div><div class="c2p">${lines}</div>`}
+ return`<div class="c2h"><span class="${O.on?'y':''}">${O.on?(O.mode==='turn'?'Your turn!':'Sing along!'):(CH().title||'Five Senses chant')}</span>${O.slow?'<span>Slow</span>':''}</div><div class="c2p">${lines}</div>`}
 function c2Ctl(B){const O=S.c2;return B('Sing along','c2go','sing',O.on&&O.mode==='sing'?'y':'o')+B('Your turn','c2go','turn',O.on&&O.mode==='turn'?'y':'o')+B('Stop','c2stop','','g')+B(O.slow?'Slow: ON':'Slow: off','c2slow','','g')+`<span class="lab">Your turn: the body-part words go quiet so the children shout them.</span>`}
 function c2sync(){const O=S.c2;if(!O||cur().res!=='chant2'){c2stop();return}
  if(O.k!==c2seen){c2seen=O.k;c2stop();if(O.on&&mustSpeak()){try{c2a=new Audio(O.mode==='turn'?CH().turn:CH().sing);c2a.playbackRate=O.rate;c2a.preservesPitch=true;const d=Math.max(0,O.t0-Date.now());setTimeout(()=>{if(S.c2&&S.c2.k===O.k)c2a.play().catch(()=>{})},d);duck(40000)}catch(e){}}}}
