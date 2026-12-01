@@ -10,5 +10,8 @@
 - Cloud's lines: ElevenLabs voice "Lily" (voice/lily/, 1 Dec 2026).
 ## YouTube
 Songs play from YouTube links only; IDs checked with YouTube oEmbed on 1 Dec 2026.
-## To add (round 2)
-Real photos and short videos (sunrise, moon, night sky, storm/rain) from Pexels; a Gemini-made sky chant.
+
+## Real photos and videos (Pexels licence, free to use)
+- real-sun: https://www.pexels.com/video/31313366/ · real-moon: /video/30124245/ · real-stars: /video/10719866/ · real-storm: /video/8907604/ (photo = Pexels poster frame) · real-rain: /video/6252550/
+## Chant
+- audio/chant-sing.mp3, chant-turn.mp3: made with Google Gemini music for this lesson (Your turn = sun, moon, stars, storm lowered).

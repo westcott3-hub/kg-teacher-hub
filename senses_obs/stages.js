@@ -167,7 +167,7 @@ A.c2stop=()=>{S.c2.on=0;S.c2.k++};
 A.c2slow=()=>{S.c2.slow=S.c2.slow?0:1};
 function c2line(){const O=S.c2;if(!O||!O.on)return -1;const t=(Date.now()-O.t0)/1000*O.rate;const Ls=CH().lines;for(let i=0;i<Ls.length;i++)if(t>=Ls[i][0]-.25&&t<Ls[i][1]+.3)return i;return -1}
 function c2HTML(){const O=S.c2,turn=O.on&&O.mode==='turn';
- const lines=L.chant.map((l,i)=>{const p=CH().parts[i];let tx=esc(l);if(turn&&p)tx=tx.replace(new RegExp('\\b'+p+'\\b','g'),'<span class="bl"></span>');return`<div class="c2l" data-i="${i}">${p?`<img src="${img(p)}">`:'<span style="font-size:70px;-webkit-text-stroke:0">\u{1F590}️</span>'}<span>${tx}</span></div>`}).join('');
+ const lines=L.chant.map((l,i)=>{const p=CH().parts[i];let tx=esc(l);if(turn&&p)tx=tx.replace(new RegExp('\\b'+p+'\\b','gi'),'<span class="bl"></span>');return`<div class="c2l" data-i="${i}">${p?`<img src="${img(p)}">`:'<span style="font-size:70px;-webkit-text-stroke:0">\u{1F590}️</span>'}<span>${tx}</span></div>`}).join('');
  return`<div class="c2h"><span class="${O.on?'y':''}">${O.on?(O.mode==='turn'?'Your turn!':'Sing along!'):(CH().title||'Five Senses chant')}</span>${O.slow?'<span>Slow</span>':''}</div><div class="c2p">${lines}</div>`}
 function c2Ctl(B){const O=S.c2;return B('Sing along','c2go','sing',O.on&&O.mode==='sing'?'y':'o')+B('Your turn','c2go','turn',O.on&&O.mode==='turn'?'y':'o')+B('Stop','c2stop','','g')+B(O.slow?'Slow: ON':'Slow: off','c2slow','','g')+`<span class="lab">Your turn: the body-part words go quiet so the children shout them.</span>`}
 function c2sync(){const O=S.c2;if(!O||cur().res!=='chant2'){c2stop();return}

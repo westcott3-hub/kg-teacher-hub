@@ -10,5 +10,8 @@
 - Cloud's lines: ElevenLabs voice "Lily" (voice/lily/, 1 Dec 2026).
 ## YouTube
 Songs play from YouTube links only; IDs checked with YouTube oEmbed on 1 Dec 2026.
-## To add (round 2)
-Real photos and short videos of a bike, bus, car and van (Pexels); a Gemini-made transport chant (sing + your turn).
+
+## Real photos and videos (Pexels licence, free to use)
+- real-bike: https://www.pexels.com/video/5920988/ · real-bus: /video/37730746/ · real-car: /video/33810551/ · real-van: /video/36445751/ (6-second cuts, 960x540; photos are frames from the clips)
+## Chant
+- audio/chant-sing.mp3, chant-turn.mp3: made with Google Gemini music for this lesson (Your turn = vehicle words lowered).
