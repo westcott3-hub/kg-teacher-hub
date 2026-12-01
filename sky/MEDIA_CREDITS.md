@@ -6,6 +6,8 @@
 - crickets.mp3 – "Field cricket Gryllus pennsylvanicus.ogg", CC BY-SA 3.0
 - thunder.mp3 – "Thunder 01.ogg", CC BY-SA 4.0
 - rain.mp3 – "Rain and thunder.ogg", public domain
+## Voice
+- Cloud's lines: ElevenLabs voice "Lily" (voice/lily/, 1 Dec 2026).
 ## YouTube
 Songs play from YouTube links only; IDs checked with YouTube oEmbed on 1 Dec 2026.
 ## To add (round 2)

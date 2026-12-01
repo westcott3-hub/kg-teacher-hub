@@ -6,6 +6,8 @@
 - bus.mp3 – "Merced The Bus Gillig engine start.ogg" (CC BY-SA 4.0) + "LL-Q7976 (mis)-Wu Xielong-Air-brake.wav" (CC BY-SA 4.0)
 - car.mp3 – "1997AccordSE enginestart.ogg" (CC0) + "Porsche 911 Turbo with Fi Exhaust - engine and exhaust sound" (CC BY 3.0)
 - van.mp3 – "Back-up white noise.ogg", CC BY-SA 4.0
+## Voice
+- Cloud's lines: ElevenLabs voice "Lily" (voice/lily/, 1 Dec 2026).
 ## YouTube
 Songs play from YouTube links only; IDs checked with YouTube oEmbed on 1 Dec 2026.
 ## To add (round 2)
