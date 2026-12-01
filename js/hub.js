@@ -189,6 +189,8 @@ function hubLessonUrl(cls,sub,topic){
   else if(/shape|circle|square|triangle/i.test(tp))id="shapes";
   else if(/sense/i.test(tp))id="senses_obs";
   else if(/clothes/i.test(tp))id="pp1_u7a";
+  else if(/transport/i.test(tp)&&/English/.test(sb))id="pp1_u8a";
+  else if(/seasons and natural disasters|sky|day and night/i.test(tp))id="sky";
   else if(/classroom|things around|pencil|crayon|chair|table|bag|clock/i.test(tp))id="things";
   if(id)return LESSON_BUILDER_URL+"?t="+id;
   return /English|Phonics/.test(sb)?LESSON_BUILDER_URL+"?l=K1":null;
@@ -310,7 +312,7 @@ function hubLessonsView(){
     h.push('</section>');
   }
   // Topics ready for K1
-  const TOP=[["senses_obs","&#128065;&#65039;","Five Senses","My Five Senses"],["zoo","&#129409;","At the zoo","Zoo"],["farm","&#128004;","Farm animals","Farm"],["weather","&#9925;","Weather","Weather"],["things","&#9999;&#65039;","Things around us","Things"],["shapes","&#128311;","Shapes: flat and 3D","Shapes"],["pp1_u7a","&#128085;","Clothes (Pippa and Pop 1, Unit 7)","Clothes"],["phonics_a","&#128292;","Phonics: letters A–Z","Phonics"]];
+  const TOP=[["senses_obs","&#128065;&#65039;","Five Senses","My Five Senses"],["zoo","&#129409;","At the zoo","Zoo"],["farm","&#128004;","Farm animals","Farm"],["weather","&#9925;","Weather","Weather"],["things","&#9999;&#65039;","Things around us","Things"],["shapes","&#128311;","Shapes: flat and 3D","Shapes"],["pp1_u7a","&#128085;","Clothes (Pippa and Pop 1, Unit 7)","Clothes"],["pp1_u8a","&#128652;","Transport (Pippa and Pop 1, Unit 8)","Transport"],["sky","&#127769;","In the sky: sun, moon, stars, storms","Sky"],["phonics_a","&#128292;","Phonics: letters A–Z","Phonics"]];
   h.push('<section class="hub-card"><h2 class="hub-h2">'+T("lessonsTopics")+'</h2><div class="hub-ltop">'+TOP.map(t=>'<a href="'+hubE(u)+'?t='+t[0]+'" target="_blank" rel="noopener"><span class="i">'+t[1]+'</span><span class="n">'+hubE(t[2])+'</span></a>').join("")+'</div></section>');
   h.push('</div><div class="hub-colB">');
   h.push('<section class="hub-card hub-lessons"><a class="hub-btn hub-lbig" href="'+hubE(u)+'" target="_blank" rel="noopener">'+hubIcon("lessons",20)+' '+T("lessonsOpen")+'</a>');
