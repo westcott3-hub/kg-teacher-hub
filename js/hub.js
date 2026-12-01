@@ -177,24 +177,27 @@ function hubTopic(sub,weekNum,cls){
 }
 
 // ── LESSON BUILDER LINKS (K1 only) ────────────────────────────────────────────
-function hubLessonUrl(cls,sub,topic){
+// Topic text -> Lesson Builder lesson id. English P&P lessons are matched by unit + pages (one lesson per week).
+const HUB_PP_LESSONS=[[/Unit 7\b.*Clothes/i,"pp1_u7a"],[/Unit 8\b.*pp\. 94-96/i,"pp1_u8a"]];
+function hubLessonId(cls,sub,topic){
   if(!/^K1/.test(String(cls||"").trim()))return null;
   const sb=String(sub||""),tp=String(topic||"");
   if(!/English|Phonics|Integration|Science|Play|Math/.test(sb))return null;
-  let id=null;
-  if(/Phonics/.test(sb)){const m=tp.match(/Letter ([A-D])\b/);if(m)id="phonics_"+m[1].toLowerCase();}
-  else if(/zoo/i.test(tp))id="zoo";
-  else if(/farm|animals/i.test(tp))id="farm";
-  else if(/weather|rainy|sunny|windy|cloudy|outdoors/i.test(tp))id="weather";
-  else if(/shape|circle|square|triangle/i.test(tp))id="shapes";
-  else if(/sense/i.test(tp))id="senses_obs";
-  else if(/clothes/i.test(tp))id="pp1_u7a";
-  else if(/transport/i.test(tp)&&/English/.test(sb))id="pp1_u8a";
-  else if(/seasons and natural disasters|sky|day and night/i.test(tp))id="sky";
-  else if(/classroom|things around|pencil|crayon|chair|table|bag|clock/i.test(tp))id="things";
-  if(id)return LESSON_BUILDER_URL+"?t="+id;
-  return /English|Phonics/.test(sb)?LESSON_BUILDER_URL+"?l=K1":null;
+  if(/Phonics/.test(sb)){const m=tp.match(/Letter ([A-DO-Z])\b/);return m?"phonics_"+m[1].toLowerCase():null;}
+  if(/English/.test(sb)&&/Unit [0-9]/.test(tp)){const hit=HUB_PP_LESSONS.find(x=>x[0].test(tp));return hit?hit[1]:null;}
+  if(/zoo/i.test(tp))return "zoo";
+  if(/farm|animals/i.test(tp))return "farm";
+  if(/weather|rainy|sunny|windy|cloudy|outdoors/i.test(tp))return "weather";
+  if(/shape|circle|square|triangle/i.test(tp))return "shapes";
+  if(/sense/i.test(tp))return "senses_obs";
+  if(/seasons and natural disasters|\bsky\b|day and night/i.test(tp))return "sky";
+  if(/classroom|things around|pencil|crayon|chair|table|bag|clock/i.test(tp))return "things";
+  return null;
 }
+// Builder page for a lesson (Lessons tab)
+function hubLessonUrl(cls,sub,topic){const id=hubLessonId(cls,sub,topic);return id?LESSON_BUILDER_URL+"?t="+id:null;}
+// Straight into the lesson player (Today, My week): 40-minute lesson, standard mix
+function hubLessonPlay(cls,sub,topic){const id=hubLessonId(cls,sub,topic);return id?LESSON_BUILDER_URL+"player.html?m=ipdpc&min=40&s=1&t="+id:null;}
 function hubOpenBuilder(ev,url){if(ev)ev.stopPropagation();window.open(url,"_blank","noopener");}
 function hubLessons(name,dayName,weekNum){
   const key=hubNorm(name);const out=[];
@@ -563,7 +566,7 @@ function hubLessonRow(l,state,showDay,obs){
     +'<span class="bd"><span class="sb" style="color:'+ink+'">'+hubE(hubSub(l.sub))+'</span>'
     +'<span class="mt">'+meta+(l.topic?' · <span class="tp">'+hubE(l.topic)+'</span>':'')+'</span></span>'
     +(obs?'<span class="hub-tag obs">&#128065; '+T("obsTag")+'</span>':'')+tag
-    +(function(){const u=l.help?null:hubLessonUrl(l.cls,l.sub,l.topic);return u?'<span class="hub-lbtn" role="link" tabindex="0" onclick="hubOpenBuilder(event,\''+u+'\')">&#9654; '+T("lessonBtn")+'</span>':'';})()+'</button>';
+    +(function(){const u=l.help?null:hubLessonPlay(l.cls,l.sub,l.topic);return u?'<span class="hub-lbtn" role="link" tabindex="0" onclick="hubOpenBuilder(event,\''+u+'\')">&#9654; '+T("lessonBtn")+'</span>':'';})()+'</button>';
 }
 function hubToday(){
   const me=hubMe();const now=new Date();const nowM=hubNowMins();
@@ -611,7 +614,7 @@ function hubToday(){
         h.push('<section class="hub-card hub-hero">');
         h.push('<div class="top"><span class="hub-eyebrow" style="color:var(--red)">'+(isNow?T("nowTeaching")+' · '+T("endsIn",{n:mins}):T("nextLesson")+' · '+T("inMin",{n:mins}))+'</span><span class="tm">'+hero.p.start+' – '+hero.p.end+'</span></div>');
         h.push('<div class="main"><span class="bar" style="background:'+subColor(hero.sub)+'"></span><div><div class="sb" style="color:'+hubInk(hero.sub)+'">'+hubE(hubSub(hero.sub))+'</div><div class="mt">'+hubE(hero.cls)+' · '+T("period")+' '+hero.p.label.replace("P","")+(hero.topic?' · '+hubE(hero.topic):'')+'</div></div></div>');
-        const _hu=hero.help?null:hubLessonUrl(hero.cls,hero.sub,hero.topic);
+        const _hu=hero.help?null:hubLessonPlay(hero.cls,hero.sub,hero.topic);
         h.push('<div class="acts">'+(_hu?'<button class="hub-btn" onclick="hubOpenBuilder(event,\''+_hu+'\')">&#9654; '+T("openLessonBig")+'</button>':'')+'<button class="hub-btn'+(_hu?' sec':'')+'" onclick="hubOpenRes(\''+hero.sub.replace(/'/g,"")+'\',\''+hero.cls+'\')">'+T("openResources")+'</button>'
           +(hero.help?'':'<button class="hub-btn sec" onclick="hubOpenLesson(\''+hero.cls.split(",")[0].trim()+'\','+hero.idx+',\''+hero.day+'\')">'+T("details")+'</button>')+'</div>');
         h.push('</section>');

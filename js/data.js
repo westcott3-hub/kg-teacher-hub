@@ -1649,16 +1649,16 @@ const WEEK_TOPICS={
     25:"Unit 6 — Animals: cat, dog, fish, rabbit",
     26:"Unit 6 — Animals: on, under — chair, table",
     27:"Unit 7 — Clothes",
-    28:"Unit 8 — Transport: bike, bus, car, van",
-    29:"Unit 8 — Transport: drive a car, jump, ride a bike, run",
-    30:"Unit 8 — Transport: I can see a (car). I can (ride a bike). Review",
-    31:"Unit 9 — The Park: bird, flower, frog, tree",
-    32:"Unit 9 — The Park: butterflies, caterpillars, ladybirds, worms",
-    33:"Unit 9 — The Park: Review",
-    34:"Book check: finish Student's Book and Workbook",
-    35:"Book check: marking and review",
-    36:"Book check: marking and review",
-    37:"Book check: books checked and marked",
+    28:"Unit 8 — Transport: bike, bus, car, van. I can see a (car). (pp. 94-96)",
+    29:"Unit 8 — Transport: letter o; story The hare and the tortoise; be careful (pp. 97-99)",
+    30:"Unit 8 — Transport: drive a car, jump, ride a bike, run. I can (ride a bike). Numbers 9 and 10 (pp. 100-102)",
+    31:"Unit 8 — Transport: fast and slow; review and project (pp. 103-105)",
+    32:"Unit 9 — The Park: bird, flower, frog, tree; colours (pp. 106-108)",
+    33:"Unit 9 — The Park: letter u; story Penny in the park; look after nature (pp. 109-111)",
+    34:"Unit 9 — The Park: butterflies, caterpillars, ladybirds, worms. They're (butterflies). (pp. 112-113)",
+    35:"Unit 9 — The Park: numbers 1-10; symmetry (pp. 114-115)",
+    36:"Unit 9 — The Park: review and project (pp. 116-117)",
+    37:"Review Units 7-9 (pp. 118-119). Books finished, checked and marked",
     38:"Semester 2 Review",
     39:"Semester 2 Exams",
     40:"Semester 2 Exams"
@@ -1972,10 +1972,10 @@ const PP_UNIT_FOR_WEEK={
   17:null,18:null,          // Sem 1 review
   19:null,20:null,          // Sem 1 exams
   21:5,22:5,23:5,24:5,
-  25:6,26:6,27:7,           // S2 re-paced 1 Dec 2026: books must be finished, checked and marked by Wk 17 (end Feb)
-  28:8,29:8,30:8,           // Unit 8 — Transport (Wk 8-10; Wk 8-9 are short weeks)
-  31:9,32:9,33:9,           // Unit 9 — The Park (Wk 11-13)
-  34:null,35:null,36:null,37:null, // Wk 14-17: finish/check/mark Student's Book + Workbook, review
+  25:6,26:6,27:7,           // S2 re-paced 1 Dec 2026: books finished, checked and marked at the end of Wk 17 (end Feb)
+  28:8,29:8,30:8,31:8,      // Unit 8 — Transport, pp. 94-105 (Wk 8-11)
+  32:9,33:9,34:9,35:9,36:9, // Unit 9 — The Park, pp. 106-117 (Wk 12-16)
+  37:null,                  // Wk 17: Review Units 7-9 (pp. 118-119); books finished, checked and marked
   38:null,
   39:null,40:null           // Sem 2 exams
 };
