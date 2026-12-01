@@ -3,8 +3,8 @@
 - Poster and road scene: made for this lesson from the flashcard art and the Unit 7 Pippa and Pop art.
 ## Sounds (Wikimedia Commons)
 - bike.mp3 – "Bicycle-bell-3.wav", CC0
-- bus.mp3 – "WWS CityBusMANSG220horn.ogg", CC BY 4.0
-- car.mp3 – "Car Horn.wav", CC0
+- bus.mp3 – "Merced The Bus Gillig engine start.ogg" (CC BY-SA 4.0) + "LL-Q7976 (mis)-Wu Xielong-Air-brake.wav" (CC BY-SA 4.0)
+- car.mp3 – "1997AccordSE enginestart.ogg" (CC0) + "Porsche 911 Turbo with Fi Exhaust - engine and exhaust sound" (CC BY 3.0)
 - van.mp3 – "Back-up white noise.ogg", CC BY-SA 4.0
 ## YouTube
 Songs play from YouTube links only; IDs checked with YouTube oEmbed on 1 Dec 2026.
