@@ -188,6 +188,7 @@ function hubLessonUrl(cls,sub,topic){
   else if(/weather|rainy|sunny|windy|cloudy|outdoors/i.test(tp))id="weather";
   else if(/shape|circle|square|triangle/i.test(tp))id="shapes";
   else if(/sense/i.test(tp))id="senses_obs";
+  else if(/clothes/i.test(tp))id="pp1_u7a";
   else if(/classroom|things around|pencil|crayon|chair|table|bag|clock/i.test(tp))id="things";
   if(id)return LESSON_BUILDER_URL+"?t="+id;
   return /English|Phonics/.test(sb)?LESSON_BUILDER_URL+"?l=K1":null;

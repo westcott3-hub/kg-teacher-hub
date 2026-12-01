@@ -255,7 +255,7 @@ const TIMETABLE={
     // ── KG2 MLP ───────────────────────────────────────────────────────────────
   K2A:{
     Monday:[
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"Science",       teacher:"T. Yana"},
       {sub:"Play & Learn",  teacher:"T. Jayne"},
       null,
@@ -263,7 +263,7 @@ const TIMETABLE={
       {sub:"Integration",   teacher:"T. Taylinn"}
     ],
     Tuesday:[
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"Phonics",       teacher:"T. Taylinn"},
       {sub:"Play & Learn",  teacher:"T. Jayne"},
       null,
@@ -298,19 +298,19 @@ const TIMETABLE={
   K2B:{
     Monday:[
       {sub:"Science",       teacher:"T. Yana"},
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       null,
       {sub:"Phonics",       teacher:"T. Taylinn"},
-      {sub:"Integration",   teacher:"T. JC"},
+      {sub:"Integration",   teacher:"T. Emily"},
       {sub:"Play & Learn",  teacher:"T. Jayne"}
     ],
     Tuesday:[
       {sub:"Play & Learn",  teacher:"T. Jayne"},
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"STREAMSS",      teacher:"T. Lana"},
       null,
       {sub:"Phonics",       teacher:"T. Taylinn"},
-      {sub:"Integration",   teacher:"T. JC"}
+      {sub:"Integration",   teacher:"T. Emily"}
     ],
     Wednesday:[
       {sub:"Movement",      teacher:"Miss Kanthira"},
@@ -318,14 +318,14 @@ const TIMETABLE={
       {sub:"STREAMSS",      teacher:"T. Lana"},
       {sub:"Love Reading",  teacher:"Miss Nopwan"},
       null,
-      {sub:"Integration",   teacher:"T. JC"}
+      {sub:"Integration",   teacher:"T. Emily"}
     ],
     Thursday:[
       {sub:"Math",          teacher:"T. Yana"},
       {sub:"Music",         teacher:"Mr. Akkarin"},
       {sub:"STREAMSS",      teacher:"T. Lana"},
       null,
-      {sub:"Integration",   teacher:"T. JC"},
+      {sub:"Integration",   teacher:"T. Emily"},
       {sub:"Chinese",       teacher:"Li Yan"}
     ],
     Friday:[
@@ -334,7 +334,7 @@ const TIMETABLE={
       {sub:"Outdoor",       teacher:"Mr. Natthapong"},
       {sub:"Science",       teacher:"T. Yana"},
       {sub:"Skill Building",teacher:"Miss Mayura"},
-      {sub:"Integration",   teacher:"T. JC"}
+      {sub:"Integration",   teacher:"T. Emily"}
     ]
   },
     // ── KG2 IEP ───────────────────────────────────────────────────────────────
@@ -356,7 +356,7 @@ const TIMETABLE={
       null
     ],
     Wednesday:[
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"Chinese",       teacher:"Li Yan"},
       null,
       {sub:"Movement",      teacher:"Miss Kanthira"},
@@ -364,7 +364,7 @@ const TIMETABLE={
       null
     ],
     Thursday:[
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"Outdoor",       teacher:"Mr. Natthapong"},
       null,
       null,
@@ -399,7 +399,7 @@ const TIMETABLE={
     ],
     Wednesday:[
       null,
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"Chinese",       teacher:"Li Yan"},
       null,
       {sub:"Math",          teacher:"T. Jussill"},
@@ -407,7 +407,7 @@ const TIMETABLE={
     ],
     Thursday:[
       null,
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"Outdoor",       teacher:"Mr. Natthapong"},
       {sub:"Love Reading",  teacher:"Miss Nopwan"},
       null,
@@ -442,7 +442,7 @@ const TIMETABLE={
     Wednesday:[
       {sub:"Swimming",      teacher:"Miss Niraporn"},
       null,
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"Science",       teacher:"T. Daisy"},
       null,
       null
@@ -450,7 +450,7 @@ const TIMETABLE={
     Thursday:[
       {sub:"Movement",      teacher:"Miss Kanthira"},
       null,
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"Outdoor",       teacher:"Mr. Natthapong"},
       {sub:"Chinese",       teacher:"Li Yan"},
       null
@@ -469,7 +469,7 @@ const TIMETABLE={
     Monday:[
       {sub:"Integration",   teacher:"T. Jayne"},
       {sub:"Skill Building",teacher:"Miss Mayura"},
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"Outdoor",       teacher:"Mr. Natthapong"},
       {sub:"Music",         teacher:"Mr. Akkarin"},
       {sub:"Science",       teacher:"T. Yana"},
@@ -479,7 +479,7 @@ const TIMETABLE={
       {sub:"STREAMSS",      teacher:"T. Lana"},
       null,
       {sub:"Outdoor",       teacher:"Mr. Natthapong"},
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"Movement",      teacher:"Miss Kanthira"},
       {sub:"Skill Building",teacher:"Miss Mayura"},
       {sub:"Integration",   teacher:"T. Jayne"}
@@ -520,12 +520,12 @@ const TIMETABLE={
       {sub:"Swimming",      teacher:"Miss Niraporn"},
       {sub:"Integration",   teacher:"T. Yana"},
       null,
-      {sub:"English",       teacher:"T. JC"}
+      {sub:"English",       teacher:"T. Emily"}
     ],
     Tuesday:[
       null,
       {sub:"Outdoor",       teacher:"Mr. Natthapong"},
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       {sub:"STREAMSS",      teacher:"T. Lana"},
       {sub:"Music",         teacher:"Mr. Akkarin"},
       {sub:"Integration",   teacher:"T. Yana"},
@@ -877,7 +877,7 @@ const TIMETABLE_NURSERY={
       null,
       null,
       null,
-      {sub:"English",       teacher:"T. JC"},
+      {sub:"English",       teacher:"T. Emily"},
       null
     ],
     Thursday:[
@@ -973,7 +973,7 @@ const SCHOOL_WEEKS=[
   {sem:"S1/2026",week:18,start:"2026-09-14",end:"2026-09-18",unit:"STREAMSS"},
   {sem:"S1/2026",week:19,start:"2026-09-21",end:"2026-09-25",unit:"Test"},
   {sem:"S1/2026",week:20,start:"2026-09-28",end:"2026-10-02",unit:"Test"},
-  // Semester 2 / 2026 — internal weeks 21-39 (shown as S2 Wk 1-19). Units copied from S2/2025 Integration Course Outline.
+  // Semester 2 / 2026 — internal weeks 21-39 (shown as S2 Wk 1-19). Wks 1-6 from S2/2025 outline; Wk 8-13 from the S2/2026 course outline (MLP Kindergarten LINE, 1 Dec 2026). Wk 7 kept as Five Senses (Gary). Wk 14+ not in the new outline yet.
   // Christmas break 19 Dec 2026 – 3 Jan 2027 (no school weeks).
   {sem:"S2/2026",week:21,dw:1,start:"2026-10-19",end:"2026-10-23",unit:"Animals"},
   {sem:"S2/2026",week:22,dw:2,start:"2026-10-26",end:"2026-10-30",unit:"Colorful Plants"},
@@ -982,13 +982,13 @@ const SCHOOL_WEEKS=[
   {sem:"S2/2026",week:25,dw:5,start:"2026-11-16",end:"2026-11-20",unit:"Things Around Us"},
   {sem:"S2/2026",week:26,dw:6,start:"2026-11-23",end:"2026-11-27",unit:"Shapes and Forms"},
   {sem:"S2/2026",week:27,dw:7,start:"2026-11-30",end:"2026-12-04",unit:"Five Senses"},
-  {sem:"S2/2026",week:28,dw:8,start:"2026-12-07",end:"2026-12-11",unit:"Number and Money"},
-  {sem:"S2/2026",week:29,dw:9,start:"2026-12-14",end:"2026-12-18",unit:"Seasons and Natural Disasters"},
-  {sem:"S2/2026",week:30,dw:10,start:"2027-01-04",end:"2027-01-08",unit:"Christmas Day and New Year"},
-  {sem:"S2/2026",week:31,dw:11,start:"2027-01-11",end:"2027-01-15",unit:"Appliances + Tools"},
-  {sem:"S2/2026",week:32,dw:12,start:"2027-01-18",end:"2027-01-22",unit:"Soil and Water"},
-  {sem:"S2/2026",week:33,dw:13,start:"2027-01-25",end:"2027-01-29",unit:"Transportation"},
-  {sem:"S2/2026",week:34,dw:14,start:"2027-02-01",end:"2027-02-05",unit:"Communication and Technology"},
+  {sem:"S2/2026",week:28,dw:8,start:"2026-12-07",end:"2026-12-11",unit:"Seasons and Natural Disasters"},
+  {sem:"S2/2026",week:29,dw:9,start:"2026-12-14",end:"2026-12-18",unit:"Christmas and New Year"},
+  {sem:"S2/2026",week:30,dw:10,start:"2027-01-04",end:"2027-01-08",unit:"Tools and Appliances"},
+  {sem:"S2/2026",week:31,dw:11,start:"2027-01-11",end:"2027-01-15",unit:"Language and Good Books"},
+  {sem:"S2/2026",week:32,dw:12,start:"2027-01-18",end:"2027-01-22",unit:"Transportation"},
+  {sem:"S2/2026",week:33,dw:13,start:"2027-01-25",end:"2027-01-29",unit:"Communication and Technology"},
+  {sem:"S2/2026",week:34,dw:14,start:"2027-02-01",end:"2027-02-05",unit:"Project Approach"},
   {sem:"S2/2026",week:35,dw:15,start:"2027-02-08",end:"2027-02-12",unit:"Project Approach"},
   {sem:"S2/2026",week:36,dw:16,start:"2027-02-15",end:"2027-02-19",unit:"Project Approach"},
   {sem:"S2/2026",week:37,dw:17,start:"2027-02-22",end:"2027-02-26",unit:"Project Approach / Evaluation"},
@@ -1055,7 +1055,7 @@ const MORNING_DUTY_ROTA=[
       {pos:"Stairs",staff:["Miss Kanthira"]},
       {pos:"Under the Banyan Tree",staff:["Mr. Akkarin"]},
       {pos:"Walkway",staff:["Miss Phanumas"]},
-      {pos:"Screening – Field Gate",staff:["Miss Aemwika**","T. JC"]},
+      {pos:"Screening – Field Gate",staff:["Miss Aemwika**","T. Emily"]},
       {pos:"Drop-off & Pick-up – Field Gate",staff:["Miss Yada","Miss Ananya","Miss Thapanee"]}
     ],
     lateduty:{pos:"Front Gate (St. John Bldg)",staff:["Mr. Natthapong","Miss Kanthira"]}
@@ -1102,11 +1102,11 @@ function getForeignDutyTeachers(rota){
 // ── ASSEMBLY ROTAS ────────────────────────────────────────────────────────────
 // Morning Talk — two alternating weekly line-ups (Mon–Fri).
 // Anchor: shifted +1 week after Aug 2026 holiday (was 2026-07-06).
-// S2/2026: week of 19 Oct 2026 = "2nd week" line-up (T. JC Monday)
+// S2/2026: week of 19 Oct 2026 = "2nd week" line-up (T. Emily Monday; replaced T. JC from 1 Dec 2026)
 const MORNING_TALK_ANCHOR="2026-10-19";
 const MORNING_TALK_ROTA=[
   {label:"1st week",Monday:"T. Gary",Tuesday:"T. Dianaimh",Wednesday:"T. Tata",Thursday:"T. Taylinn",Friday:"Li Yan"},
-  {label:"2nd week",Monday:"T. JC",Tuesday:"T. Daisy",Wednesday:"T. Jayne",Thursday:"T. Lhen",Friday:"T. Yana"}
+  {label:"2nd week",Monday:"T. Emily",Tuesday:"T. Daisy",Wednesday:"T. Jayne",Thursday:"T. Lhen",Friday:"T. Yana"}
 ];
 // Monday 00:00 of the week containing date d
 function mondayOf(d){
@@ -1227,6 +1227,11 @@ const SCHOOL_CALENDAR={
       {date:"2026-12-31",label:"Christmas Break",type:"break"}
     ],
     events:[
+      {date:"2026-12-02",label:"Thai Attire Day (teachers encouraged to wear Thai dress)",type:"event"},
+      {date:"2026-12-04",label:"King Bhumibol's Birthday Ceremony (school uniform)",type:"event"},
+      {date:"2026-12-09",label:"KG Church Visit – Del Rosario Church",type:"event"},
+      {date:"2026-12-14",label:"KG Christmas Fair Games",type:"event"},
+      {date:"2026-12-18",label:"KG Christmas Show & Lucky Draw",type:"event"},
       {date:"2026-12-19",label:"ACS Teachers & Staff Christmas Celebration (evening)",type:"event"}
     ]
   },
@@ -1643,18 +1648,18 @@ const WEEK_TOPICS={
     24:"Unit 5 — Food: Review",
     25:"Unit 6 — Animals: cat, dog, fish, rabbit",
     26:"Unit 6 — Animals: on, under — chair, table",
-    27:"Unit 6 — Animals: Where's the (cat)? It's (under) the (chair).",
-    28:"Unit 6 — Animals: Review",
-    29:"Unit 7 — Clothes: hat, jacket, shoes, socks",
-    30:"Unit 7 — Clothes: dress, skirt, trousers, T-shirt",
-    31:"Unit 7 — Clothes: (Put on/Take off) your (hat). I've got (a dress).",
-    32:"Unit 7 — Clothes: Review",
-    33:"Unit 8 — Transport: bike, bus, car, van",
-    34:"Unit 8 — Transport: drive a car, jump, ride a bike, run",
-    35:"Unit 8 — Transport: I can see a (car). I can (ride a bike).",
-    36:"Unit 8 — Transport: Review",
-    37:"Unit 9 — The Park: bird, flower, frog, tree",
-    38:"Unit 9 — The Park: butterflies, caterpillars, ladybirds, worms",
+    27:"Unit 7 — Clothes",
+    28:"Unit 8 — Transport: bike, bus, car, van",
+    29:"Unit 8 — Transport: drive a car, jump, ride a bike, run",
+    30:"Unit 8 — Transport: I can see a (car). I can (ride a bike). Review",
+    31:"Unit 9 — The Park: bird, flower, frog, tree",
+    32:"Unit 9 — The Park: butterflies, caterpillars, ladybirds, worms",
+    33:"Unit 9 — The Park: Review",
+    34:"Book check: finish Student's Book and Workbook",
+    35:"Book check: marking and review",
+    36:"Book check: marking and review",
+    37:"Book check: books checked and marked",
+    38:"Semester 2 Review",
     39:"Semester 2 Exams",
     40:"Semester 2 Exams"
   },
@@ -1967,10 +1972,11 @@ const PP_UNIT_FOR_WEEK={
   17:null,18:null,          // Sem 1 review
   19:null,20:null,          // Sem 1 exams
   21:5,22:5,23:5,24:5,
-  25:6,26:6,27:6,28:6,
-  29:7,30:7,31:7,32:7,
-  33:8,34:8,35:8,36:8,
-  37:9,38:9,                // Unit 9 — 2 weeks only before exams
+  25:6,26:6,27:7,           // S2 re-paced 1 Dec 2026: books must be finished, checked and marked by Wk 17 (end Feb)
+  28:8,29:8,30:8,           // Unit 8 — Transport (Wk 8-10; Wk 8-9 are short weeks)
+  31:9,32:9,33:9,           // Unit 9 — The Park (Wk 11-13)
+  34:null,35:null,36:null,37:null, // Wk 14-17: finish/check/mark Student's Book + Workbook, review
+  38:null,
   39:null,40:null           // Sem 2 exams
 };
 function getPPUnitForWeek(weekNum){return PP_UNIT_FOR_WEEK[weekNum]||null;}
@@ -2351,7 +2357,7 @@ const TEACHERS=[
   {id:"inessa",      name:"T. Taylinn",      full:"T. Taylinn",       classes:["K2A","K2B","K3A","K3B","K1/1","K1/2","K1/3","N1","N2"],                        color:"#0891b2", prog:"Both"},
   {id:"iana",        name:"T. Yana",        full:"T. Yana",         classes:["K2A","K2B","K3A","K3B","N1","N2"],                                              color:"#059669", prog:"MLP"},
   {id:"jayne",       name:"T. Jayne",       full:"T. Jayne",        classes:["K2A","K2B","K3A","K3B","K2/1","K2/2","K2/3","K3/1","K3/2","K3/3","K3/4","N1","N2"], color:"#d97706", prog:"Both"},
-  {id:"newteacher",  name:"T. JC",          full:"T. JC",  classes:["K2A","K2B","K3A","K3B","K2/1","K2/2","K2/3","N1","N2"],                        color:"#be185d", prog:"Both"},
+  {id:"newteacher",  name:"T. Emily",          full:"T. Emily",  classes:["K2A","K2B","K3A","K3B","K2/1","K2/2","K2/3","N1","N2"],                        color:"#be185d", prog:"Both"},
   {id:"svitlana",    name:"T. Lana",    full:"T. Lana",     classes:["K2A","K2B","K3A","K3B","N1","N2"],                                              color:"#9333ea", prog:"MLP"},
   {id:"janet",       name:"T. Janet",       full:"T. Janet",        classes:["N1","N2"],                                                                      color:"#16a34a", prog:"Nursery"},
   // IEP teachers
