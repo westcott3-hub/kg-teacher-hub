@@ -1,4 +1,4 @@
-/* K1 Integration · Five Senses · observation lesson (Fri 4 Dec 2026, P1, 40 min).
+/* K1 Integration · Five Senses · fixed 40-min lesson (first taught Fri 4 Dec 2026). Shared with all teachers: no observation wording on screen.
    A FIXED lesson: L.fixed is the exact stage list (no random mix). Loaded before engine.js
    (index.html, plan.html) and before the main script in player.html, which merge
    window.EXTRA_LESSONS into LESSONS. New stage types (sx, touchme, pmatch, chant2) live in
@@ -53,14 +53,14 @@ const card=(part,word,q,say,pic)=>({t:'card',part,word,q,say,pic});
 const item=(w,o)=>Object.assign({t:'item',w},o);
 window.EXTRA_LESSONS.senses_obs={
  title:"My Five Senses",level:"K1 · age 3",ribSub:"Integration",plain:true,obs:true,
- sub:"K1 Integration · Five Senses · Observation lesson · 40 minutes",teacher:"T. Gary",
+ sub:"K1 Integration · Five Senses · 40 minutes",teacher:"",
  week:"7",unit:"7",unitName:"Five Senses",date:"Friday 4 December 2026",cls:"K1A",
  objective:"Children can name eyes, ears, nose, mouth and hands, say what each one does (I see, I hear, I smell, I taste, I touch) and match each sense to a real thing.",
  objectives:["Name the five body parts: eyes, ears, nose, mouth, hands.","Say what each one does: see, hear, smell, taste, touch.","Match a body part to a real thing (nose → flower, ears → bell).","Follow a spoken command and touch the right body part."],
  vocab:["eyes","ears","nose","mouth","hands","see","hear","smell","taste","touch","head","tummy","knees","toes","shoulders"],
  structures:["I see with my eyes.","I hear with my ears.","I see a rainbow.","Touch your nose!"],
- prep:["Open the Lesson Builder, choose 'My Five Senses (observation)' and press Open lesson player","Press 'Open student screen' and drag that window onto the TV; press Full screen","Test the sound before the class arrives (Cloud's voice, the chant, one YouTube song)","Clear a space on the carpet so every child can stand up and move","Optional: stickers or stamps for the end of the lesson"],
- materials:["Laptop and TV with the Lesson Builder (Five Senses observation lesson)","Speakers","Real photos and short videos (in the lesson)","Five Senses chant (audio in the lesson)","YouTube songs: hello, Five Senses song, dance break, goodbye","Stickers or stamps"],
+ prep:["Open the Lesson Builder, choose 'My Five Senses' and press Open lesson player","Press 'Open student screen' and drag that window onto the TV; press Full screen","Test the sound before the class arrives (Cloud's voice, the chant, one YouTube song)","Clear a space on the carpet so every child can stand up and move","Optional: stickers or stamps for the end of the lesson"],
+ materials:["Laptop and TV with the Lesson Builder (My Five Senses lesson)","Speakers","Real photos and short videos (in the lesson)","Five Senses chant (audio in the lesson)","YouTube songs: hello, Five Senses song, dance break, goodbye","Stickers or stamps"],
  words:["eyes","ears","nose","mouth","hands"],
  wordLine:{eyes:"I see with my eyes.",ears:"I hear with my ears.",nose:"I smell with my nose.",mouth:"I taste with my mouth.",hands:"I touch with my hands."},
  pics:{eyes:M+'p-eyes.jpg',ears:M+'p-ears.jpg',nose:M+'p-nose.jpg',mouth:M+'p-mouth.jpg',hands:M+'p-hands.jpg',
