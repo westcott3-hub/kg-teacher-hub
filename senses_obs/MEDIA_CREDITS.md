@@ -9,11 +9,13 @@
 - `img/o-dog.jpg` – https://www.pexels.com/photo/28895797/
 - `img/o-cat.jpg` – https://www.pexels.com/photo/13473569/
 - `img/o-bird.jpg` – https://www.pexels.com/photo/12609057/
-- Rainbow, butterfly, flower, cookie, lemon, apple, teddy bear, ice, cactus, feather photos and clips are shared with the Five Senses topic (`senses/media`).
+- `img/x-bell.jpg`, `x-drum.jpg`, `x-teddy.jpg`, `x-ice.jpg`: photo-style product images made with Google Gemini (AI-generated).
+- `img/x-rainbow.jpg` https://www.pexels.com/photo/12346066/ · `x-butterfly.jpg` /8844226/ · `x-flower.jpg` /5658424/ (cropped) · `x-cookie.jpg` /8081573/ · `x-lemon.jpg` /4197821/ (cropped) · `x-apple.jpg` /7333124/ · `x-cactus.jpg` /1424680/ (cropped) · `x-feather.jpg` /10064818/
+- Optional "Play video" clips are shared with the Five Senses topic (`senses/media/video`).
 
 ## Sounds (Wikimedia Commons)
 - `sound/dog.mp3` – "Barking of a dog.ogg", CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg
-- `sound/cat.mp3` – "Meow of a Siamese cat - freemaster2.wav", CC0, https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav
+- `sound/cat.mp3` – "Meow.ogg" (played twice), CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Meow.ogg
 - `sound/bird.mp3` – "Turdus merula male song at dawn(20s).ogg", CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Turdus_merula_male_song_at_dawn(20s).ogg
 - Bell and drum sounds are shared with the Five Senses topic.
 

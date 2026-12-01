@@ -20,7 +20,8 @@ const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 /* ---------- styles ---------- */
 document.head.insertAdjacentHTML('beforeend',`<style>
-.pic img[src*="senses_obs/img/"],.pic img[src*="/real-"]{object-fit:cover}
+.pic img[src*="senses_obs/img/p-"],.pic img[src*="senses_obs/img/a-"]{object-fit:cover}
+.pic img[src*="/x-"],.pic img[src*="/o-"]{object-fit:contain;background:#fff}
 .sxc{display:flex;align-items:center;gap:70px;animation:sxin .5s ease-out}
 .sxc .ph{width:540px;height:540px;border-radius:50%;overflow:hidden;border:16px solid #fff;box-shadow:0 18px 0 #FFC83D,0 30px 60px rgba(20,50,90,.3);background:#fff}
 .sxc .ph img{width:100%;height:100%;object-fit:cover}
@@ -29,7 +30,11 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .sxc .w{font:700 210px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:20px #B91C1C;paint-order:stroke fill;text-shadow:0 14px 0 #7f1414;letter-spacing:4px}
 .sxc .e{font-size:150px;line-height:1;margin-top:10px;animation:bob 2.4s ease-in-out infinite}
 .sxm{position:relative;width:1010px;height:568px;border-radius:36px;overflow:hidden;border:12px solid #fff;box-shadow:0 18px 0 #9ec9ea,0 30px 60px rgba(20,50,90,.3);background:#000;cursor:pointer;animation:sxin .45s ease-out}
-.sxm video,.sxm img{width:100%;height:100%;object-fit:cover;display:block}
+.sxm video,.sxm img.fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;animation:kb 9s ease-out both}
+.sxm img.bgb{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(26px) brightness(.85) saturate(1.2)}
+.sxm video{animation:none;background:#000}
+@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+.sxm .chip,.sxm .fc{z-index:2}
 .sxm .chip{position:absolute;left:24px;top:22px;background:rgba(22,50,79,.88);color:#fff;font:700 44px Fredoka,sans-serif;padding:6px 26px 8px;border-radius:40px}
 .sxm .fc{position:absolute;right:26px;top:16px;font-size:120px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:pop .5s}
 .sxcap{margin-top:14px;font:700 52px Fredoka,sans-serif;color:var(--ink);background:#fff;padding:10px 48px 14px;border-radius:50px;box-shadow:0 10px 0 #FFC83D}
@@ -47,7 +52,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .tmh{font:700 104px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:16px #16324F;paint-order:stroke fill;text-shadow:0 10px 0 #16324F;margin-bottom:22px}
 .tmgrid{display:grid;grid-template-columns:repeat(5,200px);gap:22px 26px;justify-content:center}
 .tmgrid div{background:#fff;border-radius:28px;padding:8px;box-shadow:0 10px 0 #9ec9ea;text-align:center;font:700 34px Fredoka,sans-serif;color:#16324F}
-.tmgrid img{width:184px;height:140px;object-fit:cover;border-radius:20px;display:block}
+.tmgrid img{width:184px;height:140px;object-fit:cover;object-position:50% 25%;border-radius:20px;display:block}
 .tmbig{display:flex;align-items:center;gap:60px}
 .tmcard{width:460px;height:460px;border-radius:44px;overflow:hidden;border:14px solid #fff;background:#fff;box-shadow:0 18px 0 #FFC83D,0 30px 60px rgba(20,50,90,.3);animation:pop .45s}
 .tmcard img{width:100%;height:100%;object-fit:cover}
@@ -63,8 +68,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .pmc{position:absolute;width:230px;height:104px;border-radius:26px;background:#fff;box-shadow:0 9px 0 #9ec9ea,0 16px 26px rgba(20,50,90,.22);display:flex;align-items:center;gap:12px;padding:8px;cursor:pointer;transition:transform .12s;box-sizing:border-box}
 .pmc img{width:88px;height:88px;object-fit:cover;border-radius:18px;flex:none}
 .pmc b{font:700 34px Fredoka,sans-serif;color:#16324F}
-.pmc.r{width:200px;justify-content:center;padding:6px}
-.pmc.r img{width:184px;height:92px}
+.pmc.r{width:250px;justify-content:center;padding:5px}
+.pmc.r img{width:238px;height:94px;object-fit:contain;background:#fff}
 .pmc.sel{outline:9px solid #FFC83D;transform:scale(1.06)}
 .pmc.no{animation:wob .5s;background:#fde4e2}
 .pmc.done{opacity:.97}
@@ -96,14 +101,15 @@ function sxHTML(){const st=cur(),it=sxNow(),n=st.seq.length,i=S.sx.i;
  const dots=`<div class="sxdots">${st.seq.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`;
  if(it.t==='card')return`<div class="sxc" onclick="act('sxsay')"><div class="ph"><img src="${img(it.pic)}"></div><div class="tx"><div class="q">Now... our</div><div class="w">${it.word}!</div><div class="e">${EMO[it.part]||''}</div></div></div>${dots}`;
  if(it.mys&&!S.sx.rev)return`<div class="sxmy"><div class="big">${EMO.ears}</div><div class="t">Listen! What is it?</div><div><button onclick="event.stopPropagation();act('sxsnd')">&#9654; Play sound</button><button onclick="event.stopPropagation();act('sxrev')">Show it!</button></div></div>${dots}`;
- const src=it.vid?`<video class="sxv" src="${it.vid}" autoplay muted loop playsinline preload="auto"></video>`:`<img src="${it.img||img(it.w)}">`;
+ const useV=it.vid&&(!it.img||S.sx.v);const ph=it.img||img(it.w);const src=useV?`<video class="sxv" src="${it.vid}" autoplay muted loop playsinline preload="auto"></video>`:`<img class="bgb" src="${ph}"><img class="fg" src="${ph}">`;
  const part=st.seq.slice(0,i+1).reverse().find(x=>x.t==='card');
  const fc=it.face?`<div class="fc">${FACE[it.face]}</div>`:'';
  return`<div class="sxm" onclick="act('sxsay')">${src}${part?`<div class="chip">${EMO[part.part]||''} ${part.part}</div>`:''}${fc}</div><div class="sxcap">${esc(it.say)}</div>${dots}`}
 function sxCtl(B){const st=cur(),it=sxNow(),i=S.sx.i,n=st.seq.length;
- return B('&#9664; Back','sxn',-1,'g')+(it.mys&&!S.sx.rev?B('Play sound','sxsnd','','o')+B('Show it!','sxrev','','y'):B('Say it','sxsay','','o')+(it.snd?B('Play sound','sxsnd','','g'):''))+B(i<n-1?'Next &#9654;':'Done','sxn',1,i<n-1?'y':'g')+`<span class="lab">${i+1} / ${n}</span>`}
+ return B('&#9664; Back','sxn',-1,'g')+(it.mys&&!S.sx.rev?B('Play sound','sxsnd','','o')+B('Show it!','sxrev','','y'):B('Say it','sxsay','','o')+(it.snd?B('Play sound','sxsnd','','g'):'')+(it.vid&&it.img?B(S.sx.v?'Show photo':'Play video','sxvid','','g'):''))+B(i<n-1?'Next &#9654;':'Done','sxn',1,i<n-1?'y':'g')+`<span class="lab">${i+1} / ${n}</span>`}
 const A={};
-A.sxn=p=>{const n=cur().seq.length,j=S.sx.i+p;if(j<0||j>=n){if(j>=n)nextSt(1);return}S.sx={i:j,rev:0,k:S.sx.k+1};sxLand()};
+A.sxn=p=>{const n=cur().seq.length,j=S.sx.i+p;if(j<0||j>=n){if(j>=n)nextSt(1);return}S.sx={i:j,rev:0,v:0,k:S.sx.k+1};sxLand()};
+A.sxvid=()=>{const it=sxNow();if(it&&it.vid&&it.img){S.sx.v=S.sx.v?0:1}};
 A.sxsnd=()=>{const it=sxNow();if(it&&it.snd)FX(it.snd)};
 A.sxrev=()=>{const it=sxNow();S.sx.rev=1;MD('happy');FX('good');T(it.say);if(it.snd){const k=S.sx.k,ep=EP;setTimeout(()=>{if(ep===EP&&S.sx&&S.sx.k===k){FX(it.snd);push()}},2600)}};
 A.sxsay=()=>{const it=sxNow();if(!it)return;if(it.mys&&!S.sx.rev){FX(it.snd);return}T(it.say)};
@@ -144,7 +150,7 @@ A.pmR=i=>{const O=S.pm;if(Object.values(O.d).includes(i))return;if(O.sel!==null)
 A.pmround=r=>{S.pm=pmRound(r,S.pm);S.pm.sc=S.pm.sc.slice();T(MX().q);MD('think')};
 A.pmteams=()=>{S.pm.teams=S.pm.teams?0:1};
 A.pmsay=()=>{T(S.pm.msg)};
-function pmHTML(){const O=S.pm,n=O.lp.length,H=590,top=4,gap=(H-top*2-104)/(n-1),y=i=>top+i*gap,LX=150,RX=1500-150-200;
+function pmHTML(){const O=S.pm,n=O.lp.length,H=590,top=4,gap=(H-top*2-104)/(n-1),y=i=>top+i*gap,LX=150,RX=1500-150-250;
  const C=['#E8404A','#2F6FE0','#35B85A','#8E4FD0','#FF8A1F'];
  const lines=Object.keys(O.d).map((li,k)=>`<line x1="${LX+230}" y1="${y(+li)+52}" x2="${RX}" y2="${y(O.d[li])+52}" stroke="${C[k%5]}" stroke-width="14" stroke-linecap="round"/><circle cx="${LX+230}" cy="${y(+li)+52}" r="14" fill="${C[k%5]}"/><circle cx="${RX}" cy="${y(O.d[li])+52}" r="14" fill="${C[k%5]}"/>`).join('');
  const usedR=Object.values(O.d);
@@ -177,7 +183,7 @@ const _ctl=ctl;ctl=function(){const r=SR();if(CT[r]){const B=(t,a,p,c)=>`<button
 const NEED={sx:'sx',tm:'touchme',pm:'pmatch',c2:'chant2'};
 const _act=act;act=function(a,p,fromNet){if(A[a]){if(VIEW==='student'){send({type:'act',a,p});return}const need=NEED[(a.match(/^(sx|tm|pm|c2)/)||[])[1]];if(need&&cur().res!==need)return;A[a](p);push();return}if(a==='goto'){EP++;c2stop();tmStop()}return _act(a,p,fromNet)};
 const _draw=draw;draw=function(){const r=SR(),root=VIEW==='student'?$('sv'):$('pv');
- if(r==='sx'&&root&&S.sx){const k=S.st+'/'+S.sx.i+'/'+S.sx.rev;if(root.dataset.sxk===k&&root.querySelector('.sxv')){if(VIEW==='teacher'){stHL();ctl()}return}_draw();root.dataset.sxk=k;return}
+ if(r==='sx'&&root&&S.sx){const k=S.st+'/'+S.sx.i+'/'+S.sx.rev+'/'+(S.sx.v||0);if(root.dataset.sxk===k&&root.querySelector('.sxv,.sxm img.fg')){if(VIEW==='teacher'){stHL();ctl()}return}_draw();root.dataset.sxk=k;return}
  if(root)root.dataset.sxk='';_draw()};
 const _mount=mount;mount=function(root){_mount(root);try{const r=SR();if(MV&&['sx','pmatch','touchme','chant2'].includes(r))MV.style.display='none'}catch(e){}};
 const _apply=apply;apply=function(){_apply();try{c2sync()}catch(e){}};
