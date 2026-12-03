@@ -48,6 +48,15 @@ const DANCE=[
  {id:"uIdD8aVArU0",t:"Little Cat Dance Along (Danny Go!)",b:"Little Cat (Danny Go!)"},
  {id:"2EB3JMnsalo",t:"Happy Dance (Bubbles & Friends)",b:"Happy Dance (Bubbles & Friends)"},
  {id:"XYEjLXxT2xg",t:"Fire & Ice Freeze Dance! (Danny Go!)",b:"Fire & Ice Freeze Dance (Danny Go!)"}];
+const COOL=[
+ {id:"M7fPGp9feYc",t:"Breathe In & Out (The Kiboomers)",b:"Breathe In & Out (Kiboomers)"},
+ {id:"O3obMfpcU80",t:"Calm Body Calm Mind (Netflix Jr. Jams)",b:"Calm Body Calm Mind (Netflix Jr.)"},
+ {id:"qQJroIl5jWU",t:"Everything Is Going To Be Alright (Super Simple Songs)",b:"Everything Is Going To Be Alright (Super Simple)"},
+ {id:"Ci6lWW_Y9mE",t:"Take A Breath (Raffi)",b:"Take A Breath (Raffi)"},
+ {id:"_DV-qxbwUo8",t:"Breathe: a song for self-regulation (Music For Kiddos)",b:"Breathe (Music For Kiddos)"},
+ {id:"gnjGosIXoTM",t:"Star Breathing for Kids (Shining Starz Music)",b:"Star Breathing (Shining Starz)"},
+ {id:"tLZ5jXR0uHk",t:"Peaceful and Calm (Kira Willey)",b:"Peaceful and Calm (Kira Willey)"},
+ {id:"tbbKjDjMDok",t:"Little Snowflake (Super Simple Songs)",b:"Little Snowflake (Super Simple)"}];
 const S=(d,y)=>y?{do:d,say:y}:{do:d};
 const card=(part,word,q,say,pic)=>({t:'card',part,word,q,say,pic});
 const item=(w,o)=>Object.assign({t:'item',w},o);
@@ -93,10 +102,10 @@ window.EXTRA_LESSONS.senses_obs={
  touch:{parts:["eyes","ears","nose","mouth","hands","head","tummy","knees","toes","shoulders"],
   say:{hands:"Show me your hands!"},intro:"Stand up! Let's play Touch your...!",winner:"We have a winner!"},
  fixed:[
-  {name:"Welcome",phase:"Intro",kind:"intro",pur:"intro",mood:"hello",min:1,res:"intro",
-   steps:[S("Children sit on the carpet. Show the title page on the TV."),S("Point to the five pictures. Children copy and say the words.","Eyes, ears, nose, mouth, hands!"),S("Press Let's go!")],watch:"Keep it to one minute.",short:"Skip to the hello song."},
   {name:"Hello song",phase:"Intro",kind:"greet",pur:"greet",mood:"hello",min:3,res:"yt",ytBank:"greet",
-   steps:[S("Greet the class. Play the hello song and sing with the actions.","Good morning, everyone!"),S("Use ◀ ▶ to pick another song if you want one.")],watch:"Sing and move with them. Smile at every child.",short:"Sing one verse only."},
+   steps:[S("Children sit on the carpet. Greet the class, play the hello song and sing with the actions.","Good morning, everyone!"),S("Use ◀ ▶ to pick another song if you want one.")],watch:"Sing and move with them. Smile at every child.",short:"Sing one verse only."},
+  {name:"Welcome",phase:"Intro",kind:"intro",pur:"intro",mood:"hello",min:1,res:"intro",
+   steps:[S("Now that everyone has said hello, show the title page on the TV: today we are learning about our senses."),S("Point to the five pictures. Children copy and say the words.","Eyes, ears, nose, mouth, hands!"),S("Press Let's go!")],watch:"Keep it to one minute.",short:"Skip to the first word."},
   {name:"My senses: meet the words",phase:"Presentation",kind:"words",pur:"words",mood:"idle",min:2,res:"words",
    steps:[S("Show each photo. Say the word, children repeat. Point to your own body part.","Eyes! I see with my eyes."),S("Do the action for each one: look, listen, sniff, taste, wiggle fingers. Children copy."),S("Twice through, then Next.")],watch:"Five words only. Praise any sound or point.",short:"Say each word once."},
   {name:"Five Senses song",phase:"Presentation",kind:"yt",pur:"song",mood:"happy",min:2,res:"yt",
@@ -115,8 +124,6 @@ window.EXTRA_LESSONS.senses_obs={
     item("cat",{img:M+'o-cat.jpg',snd:'an_cat',mys:1,say:"A cat! Meow! I hear a cat!"}),
     item("bird",{img:M+'o-bird.jpg',snd:'an_bird',mys:1,say:"A bird! Tweet tweet! I hear a bird!"})],
    steps:[S("Card: cup your hands behind your ears. Children copy.","Now, our ears! Listen!"),S("Mystery sound: the picture is hidden. Press Play sound. Children listen and guess.","Listen! What is it?"),S("Press Show it: the photo appears and Cloud says the answer. Children copy the sound.","A dog! Woof woof!")],watch:"Finger on lips before each sound. Let them guess in Thai if they need to, then give the English.",short:"Do three sounds."},
-  {name:"Brain break: dance!",phase:"Development",kind:"yt",pur:"act",mood:"windy",min:3,res:"yt",ytBank:"dance",
-   steps:[S("Everyone stands up. Play a dance song and copy the moves."),S("15 dance songs: Simon Says, Wiggle Dance, Dinosaur Dance and more. Use ◀ ▶ or Choose a video.")],watch:"Join in. Stop the song early if you need the time.",short:"One minute of dancing."},
   {name:"Smell and taste: nose and mouth",phase:"Development",kind:"sx",pur:"act",mood:"happy",min:4,res:"sx",
    seq:[card("nose","NOSE","Now... our NOSE!","Now, our nose! Sniff, sniff!","smell"),
     item("flower",{img:X+'flower.jpg',vid:V+'flower.mp4',say:"Sniff, sniff! I smell a flower!",q:"What can you smell?"}),
@@ -135,6 +142,8 @@ window.EXTRA_LESSONS.senses_obs={
    steps:[S("Hands card: wiggle your fingers. Children copy.","Now, our hands! Let's touch!"),S("For each one, act it out: hug the teddy (soft), shiver (cold), 'ouch' (prickly), giggle (tickly).","Soft! Cold! Ouch!")],watch:"Model the feeling with your face and body first.",short:"Teddy and ice only."},
   {name:"Game: Touch your...!",phase:"Production",kind:"touchme",pur:"act",mood:"windy",min:4,res:"touchme",
    steps:[S("Everyone stands up. Press Next call: Cloud says a body part.","Touch your nose!"),S("Trick them: point to a DIFFERENT body part from the one you say (the tip on your screen suggests one). Children who touch the wrong part, or are too slow, sit down."),S("Hard mode hides the picture; press Show answer to check. Easy mode shows it. Auto calls every few seconds."),S("Last one or two standing: press Winner!","We have a winner!")],watch:"Go slowly for the first three calls with no tricks, then speed up.",short:"Play two rounds."},
+  {name:"Cool down: calm breathing",phase:"Production",kind:"yt",pur:"act",mood:"sleep",min:3,res:"yt",yt:COOL,
+   steps:[S("Everyone sits down on the carpet. Tell them it is time to be calm and quiet.","Sit down. Calm bodies. Quiet voices."),S("Play a calm song. Breathe in through your nose (smell the flower), then out through your mouth (blow the candle). Children copy.","Breathe in... and out."),S("Use the song as a quiet rest: bodies still, eyes can close. Then lead into Match it!","Well done! Let's use our eyes and ears.")],watch:"Speak softly and slowly. Wait until the class is settled before you move on.",short:"Three slow breaths, then skip the song."},
   {name:"Game: Match it!",phase:"Production",kind:"pmatch",pur:"recog",mood:"think",min:6,res:"pmatch",
    steps:[S("Split the class into two teams. A child comes to the screen, taps a body part, then the picture that goes with it.","Match it! Nose... flower!"),S("A correct match draws a line, plays the sound and gives the team a star. Wrong ones wobble: try again."),S("The class says the sentence together.","I smell a flower with my nose!"),S("Round 2 (button) has new pictures.")],watch:"Every child gets a turn. Let the class help with 'yes' or 'no'.",short:"Play one round."},
   {name:"Five Senses chant",phase:"Conclusion",kind:"chant2",pur:"chant",mood:"happy",min:2,res:"chant2",
