@@ -589,6 +589,9 @@ const SG={tap:1,good:3,oops:2,win:3,snap:2,pop:1,whoosh:2,star:1},VC={vp:12,vo:4
 function sv(g){const n=SG[g];if(!n)return null;let i=1+Math.floor(Math.random()*n);if(n>1&&i===SLAST[g])i=i%n+1;SLAST[g]=i;return 'shared/sound/'+g+i+'.mp3'}
 function vv(p,c){return VC[p]&&Math.random()<c?'shared/sound/'+p+(1+Math.floor(Math.random()*VC[p]))+'.mp3':null}
 function pf(u,d,vol,fb){if(!u)return;setTimeout(()=>{try{const a=new Audio(u);a.volume=vol==null?1:vol;if(fb)a.onerror=()=>{a.onerror=null;a.src=fb;a.play().catch(()=>{})};a.play().catch(()=>{})}catch(e){}},d||0)}
+window.LYT=0;
+function cloudTalking(){try{if(window.LYA&&!LYA.paused&&!LYA.ended)return true;if(Date.now()-window.LYT<900)return true;if(window.speechSynthesis&&speechSynthesis.speaking)return true}catch(e){}return false}
+function pfv(u,d,vol){if(!u)return;setTimeout(()=>{try{if(cloudTalking())return;const a=window.PVA=new Audio(u);a.volume=vol==null?1:vol;a.play().catch(()=>{})}catch(e){}},d||0)}
 function duck(ms){if(window.BGMA&&!BGMA.paused){BGMA.volume=.12;clearTimeout(window.BGMT);window.BGMT=setTimeout(()=>{if(window.BGMA)BGMA.volume=.35},ms||1300)}}
 function playVox(w,d){try{const k=String(w).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const u=(L&&L.sfx&&L.sfx['an_'+k])||((window.LOCALMEDIA||{})['vox:'+window.CURTOPIC]||{})[k]||('shared/vox/'+k+'.mp3');clearTimeout(window.VXT);window.VXT=setTimeout(()=>{try{if(window.VXA)VXA.pause();window.VXA=new Audio(u);VXA.volume=1;VXA.play().catch(()=>{});duck(1800)}catch(e){}},d||0)}catch(e){}}
 function playSfx(n){try{
@@ -596,10 +599,10 @@ function playSfx(n){try{
  parts.forEach((q,i)=>{
   if(L.sfx[q]&&!SG[q]){pf(L.sfx[q],t);t+=250;return}
   const fb=L.sfx[q]||null;
-  if(q==='good'){pf(sv('good'),t,1,fb);pf(vv('vp',.4),t+320,.9)}
-  else if(q==='win'){pf(sv('win'),t,1,fb);pf(vv('vp',.8),t+900,.95)}
-  else if(q==='oops'){pf(sv('oops'),t,1,fb);pf(vv('vo',.45),t+380,.9)}
-  else if(q==='snap'){pf(sv('snap'),t,1,fb);pf(sv('good'),t+130,.55);pf(vv('vp',.25),t+520,.85)}
+  if(q==='good'){pf(sv('good'),t,1,fb);pfv(vv('vp',.4),t+320,.9)}
+  else if(q==='win'){pf(sv('win'),t,1,fb);pfv(vv('vp',.8),t+900,.95)}
+  else if(q==='oops'){pf(sv('oops'),t,1,fb);pfv(vv('vo',.45),t+380,.9)}
+  else if(q==='snap'){pf(sv('snap'),t,1,fb);pf(sv('good'),t+130,.55);pfv(vv('vp',.25),t+520,.85)}
   else pf(sv(q),t,q==='whoosh'?.8:1,fb);
   t+=q==='whoosh'?260:200});
  duck(parts.indexOf('win')>=0?2600:1300)}catch(e){}}
@@ -1132,7 +1135,7 @@ if(MCFG.ct===0&&S.ctalk===undefined)S.ctalk=0;
 const lyKey=t=>String(t||'').replace(/<[^>]+>/g,'').toLowerCase().replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
 function lyUrl(t){const L2=window.LILY;if(!L2)return null;const f=L2[lyKey(t)];return f?'voice/lily/'+f:null}
 let seenLy=-1;
-function lyPlay(u){try{if(window.LYA){LYA.pause()}const a=window.LYA=new Audio(u);a.volume=1;if(MV)MV.classList.add('mtalk');const off=()=>{if(MV)MV.classList.remove('mtalk')};a.onended=off;a.onerror=off;a.play().catch(off);duck(2200)}catch(e){}}
+function lyPlay(u){try{window.LYT=Date.now();if(window.PVA){try{PVA.pause()}catch(e){}}if(window.LYA){LYA.pause()}const a=window.LYA=new Audio(u);a.volume=1;if(MV)MV.classList.add('mtalk');const off=()=>{if(MV)MV.classList.remove('mtalk')};a.onended=off;a.onerror=off;a.play().catch(off);duck(2200)}catch(e){}}
 function lyVoxSrc(w){const k=String(w).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(L&&L.sfx&&L.sfx['an_'+k])return{t:'animal'};const u=((window.LOCALMEDIA||{})['vox:'+window.CURTOPIC]||{})[k];if(u)return{t:'rec'};return{t:'shared'}}
 function lyBefore(){if(!S.say||S.say.n===seenLy)return;const first=seenLy===-1;seenLy=S.say.n;if(first)return;
  if(S.ctalk===0||!mustSpeak())return;let u=lyUrl(S.say.t);if(!u)return;const rk=lyKey(S.say.t).replace(/ /g,'-'),rec=((window.LOCALMEDIA||{})['vox:'+window.CURTOPIC]||{})[rk];if(rec){if(!(S.vox&&S.vox.n!==seenVox))u=rec;else return}

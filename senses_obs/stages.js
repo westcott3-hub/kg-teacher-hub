@@ -2,7 +2,7 @@
    Loaded at the end of player.html; wraps stageHTML / ctl / act / draw / apply and adds to GI and GB.
    sx      : explore one sense (title card, then real videos/photos; mystery sounds for "Hear")
    touchme : "Touch your...!" (teacher calls, tricks by pointing elsewhere; wrong or slow = sit down)
-   pmatch  : Match it! (body part -> real picture), two teams, two rounds, lines drawn between pairs
+   pmatch  : Match it! (body part -> real picture), two teams (or one child at a time with L.match.solo), two rounds, lines drawn between pairs
    chant2  : chant with real audio (Sing along / Your turn with the body-part words quiet / Slow) */
 (function(){
 if(typeof L==='undefined'||typeof S==='undefined')return;
@@ -136,7 +136,7 @@ function tmCtl(B){const O=S.tm;return B(O.p?'Next call &#9654;':'Start: first ca
 
 /* ---------- pmatch: Match it! ---------- */
 const MX=()=>L.match;
-function pmRound(r,keep){const P=MX().rounds[r];return{r,lp:shf(P.map(x=>x[0])),rp:shf(P.map(x=>x[1])),sel:null,rsel:null,d:{},bad:'',team:keep?keep.team:0,sc:keep?keep.sc:[0,0],teams:keep?keep.teams:1,fin:0,msg:MX().q}}
+function pmRound(r,keep){const P=MX().rounds[r];return{r,lp:shf(P.map(x=>x[0])),rp:shf(P.map(x=>x[1])),sel:null,rsel:null,d:{},bad:'',team:keep?keep.team:0,sc:keep?keep.sc:[0,0],teams:MX().solo?0:(keep?keep.teams:1),fin:0,msg:MX().q}}
 GI.pmatch=function(){S.pm=pmRound(0,S.pm&&S.pm.r!==undefined?{team:0,sc:[0,0],teams:S.pm.teams}:null);T(MX().q);MD('think')};
 function pmOk(part,obj){const o=MX().ok&&MX().ok[obj];if(o)return o.includes(part);return MX().rounds[S.pm.r].some(x=>x[0]===part&&x[1]===obj)}
 function pmTry(li,ri){const O=S.pm,part=O.lp[li],obj=O.rp[ri];O.sel=null;O.rsel=null;
@@ -148,7 +148,7 @@ function pmTry(li,ri){const O=S.pm,part=O.lp[li],obj=O.rp[ri];O.sel=null;O.rsel=
 A.pmL=i=>{const O=S.pm;if(O.d[i]!==undefined)return;if(O.rsel!==null){pmTry(i,O.rsel);return}O.sel=O.sel===i?null:i;FX('tap');T(O.lp[i]+'!')};
 A.pmR=i=>{const O=S.pm;if(Object.values(O.d).includes(i))return;if(O.sel!==null){pmTry(O.sel,i);return}O.rsel=O.rsel===i?null:i;FX('tap')};
 A.pmround=r=>{S.pm=pmRound(r,S.pm);S.pm.sc=S.pm.sc.slice();T(MX().q);MD('think')};
-A.pmteams=()=>{S.pm.teams=S.pm.teams?0:1};
+A.pmteams=()=>{if(MX().solo)return;S.pm.teams=S.pm.teams?0:1};
 A.pmsay=()=>{T(S.pm.msg)};
 function pmHTML(){const O=S.pm,n=O.lp.length,H=590,top=4,gap=(H-top*2-104)/(n-1),y=i=>top+i*gap,LX=150,RX=1500-150-250;
  const C=['#E8404A','#2F6FE0','#35B85A','#8E4FD0','#FF8A1F'];
@@ -156,7 +156,7 @@ function pmHTML(){const O=S.pm,n=O.lp.length,H=590,top=4,gap=(H-top*2-104)/(n-1)
  const usedR=Object.values(O.d);
  const hd=O.teams?`<div class="pmhd"><span class="pmt a ${O.team===0&&!O.fin?'on':''}">Team A ⭐ ${O.sc[0]}</span><span class="pmmsg">${esc(O.msg)}</span><span class="pmt b ${O.team===1&&!O.fin?'on':''}">Team B ⭐ ${O.sc[1]}</span></div>`:`<div class="pmhd" style="justify-content:center"><span class="pmmsg">${esc(O.msg)}</span></div>`;
  return hd+`<div class="pmw"><svg width="1500" height="${H}">${lines}</svg>${O.lp.map((p,i)=>`<div class="pmc ${O.sel===i?'sel':''} ${O.d[i]!==undefined?'done':''}" style="left:${LX}px;top:${y(i)}px" onclick="act('pmL',${i})"><img src="${img(p)}"><b>${p}</b></div>`).join('')}${O.rp.map((w,i)=>`<div class="pmc r ${O.rsel===i?'sel':''} ${O.bad==='R'+i?'no':''} ${usedR.includes(i)?'done':''}" style="left:${RX}px;top:${y(i)}px" onclick="act('pmR',${i})"><img src="${img(w)}"></div>`).join('')}</div>`}
-function pmCtl(B){const O=S.pm;return B('Round 1','pmround',0,O.r===0?'y':'g')+B('Round 2','pmround',1,O.r===1?'y':'g')+B(O.teams?'Teams: ON':'Teams: off','pmteams','','g')+B('Say it','pmsay','','o')+(O.teams?`<span class="lab">Team A ${O.sc[0]} · Team B ${O.sc[1]}</span>`:'')}
+function pmCtl(B){const O=S.pm;return B('Round 1','pmround',0,O.r===0?'y':'g')+B('Round 2','pmround',1,O.r===1?'y':'g')+(MX().solo?'':B(O.teams?'Teams: ON':'Teams: off','pmteams','','g'))+B('Say it','pmsay','','o')+(O.teams?`<span class="lab">Team A ${O.sc[0]} · Team B ${O.sc[1]}</span>`:'')}
 
 /* ---------- chant2: chant with audio ---------- */
 const CH=()=>L.chant2;
