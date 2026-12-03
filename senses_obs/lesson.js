@@ -61,7 +61,7 @@ window.EXTRA_LESSONS.senses_obs={
  objective:"Children can name eyes, ears, nose, mouth and hands, say what each one does (I see, I hear, I smell, I taste, I touch) and match each sense to a real thing.",
  objectives:["Name the five body parts: eyes, ears, nose, mouth, hands.","Say what each one does: see, hear, smell, taste, touch.","Match a body part to a real thing (nose → flower, ears → bell).","Follow a spoken command and touch the right body part."],
  vocab:["eyes","ears","nose","mouth","hands","see","hear","smell","taste","touch","head","tummy","knees","toes","shoulders"],
- structures:["I see with my eyes.","I hear with my ears.","I see a rainbow.","Touch your nose!"],
+ structures:["I see with my eyes.","I hear with my ears.","I smell with my nose.","I taste with my mouth.","I touch with my hands.","Touch your nose!"],
  prep:["Open the Lesson Builder, choose 'My Five Senses' and press Open lesson player","Press 'Open student screen' and drag that window onto the TV; press Full screen","Test the sound before the class arrives (Cloud's voice, the chant, one YouTube song)","Clear a space on the carpet so every child can stand up and move","Optional: stickers or stamps for the end of the lesson"],
  materials:["Laptop, TV and speakers","Real photos and short videos","Five Senses chant","Songs: hello, Five Senses, cool down, goodbye","Stickers or stamps"],
  words:["eyes","ears","nose","mouth","hands"],
@@ -137,15 +137,15 @@ window.EXTRA_LESSONS.senses_obs={
   {name:"Game: Touch your...!",phase:"Production",kind:"touchme",pur:"act",mood:"windy",min:4,res:"touchme",
    steps:[S("Everyone stands up. Call a body part. Children touch it.","Touch your nose!"),S("Trick them: point to a DIFFERENT body part from the one you say. Children who touch the wrong part, or are too slow, sit down."),S("The last one or two children standing are the winners.","We have a winner!")],watch:"Go slowly for the first three calls with no tricks, then speed up.",short:"Play two rounds."},
   {name:"Cool down: calm song",phase:"Production",kind:"yt",pur:"act",mood:"sleep",min:3,res:"yt",yt:COOL,
-   steps:[S("Everyone sits down on the carpet. Calm bodies, quiet voices.","Sit down. Calm bodies. Quiet voices."),S("Play a calm Five Senses song (Shake and Move or Little Snowflake). Children listen, copy the gentle actions and use their senses.","Listen... what can you hear?"),S("When the song ends, take a slow breath together, then move on to Match it!","Well done! Let's match.")],watch:"Speak softly and slowly. Wait until the class is settled before you move on.",short:"Play the first half of the song."},
+   steps:[S("Everyone sits down on the carpet. Calm bodies, quiet voices.","Sit down. Calm bodies. Quiet voices."),S("Play a calm Five Senses song (Shake and Move or Little Snowflake). Children listen, copy the gentle actions and use their senses.","Slow and quiet. Nice and calm."),S("When the song ends, take a slow breath together, then move on to Match it!","Well done! Let's match.")],watch:"Speak softly and slowly. Wait until the class is settled before you move on.",short:"Play the first half of the song."},
   {name:"Game: Match it!",phase:"Production",kind:"pmatch",pur:"recog",mood:"think",min:6,res:"pmatch",
    steps:[S("One child at a time comes to the screen, taps a body part, then the picture that goes with it.","Match it! Nose... flower!"),S("A correct match draws a line and plays the sound. A wrong one wobbles: the child tries again."),S("The class says the sentence together.","I smell a flower with my nose!"),S("Play a second round with new pictures.")],watch:"Every child gets a turn. Let the class help with 'yes' or 'no'.",short:"Play one round."},
   {name:"Five Senses chant",phase:"Conclusion",kind:"chant2",pur:"chant",mood:"happy",min:2,res:"chant2",
    steps:[S("Sing along and do the actions: point to each body part.","I see with my eyes!"),S("Sing it again. This time the children say the body-part words by themselves.","EYES!")],watch:"Watch who can say all five parts. Tick them.",short:"Sing along once."},
-  {name:"Goodbye",phase:"Conclusion",kind:"bye",pur:"bye",mood:"bye",min:1,res:"bye",
-   steps:[S("Ask: what did we learn? Children point and say.","Eyes, ears, nose, mouth, hands!"),S("Give stickers.","Well done, everyone!")],watch:"Praise effort, not just answers.",short:"Stickers and go."},
   {name:"Goodbye song",phase:"Conclusion",kind:"timetogo",pur:"bye1",mood:"bye",min:1,res:"yt",ytBank:"bye",
-   steps:[S("Play the goodbye song. Wave goodbye.","Goodbye! See you!")],watch:"End on a happy note.",short:"Wave and say goodbye."}
+   steps:[S("Play the goodbye song. Wave goodbye.","Goodbye! See you!")],watch:"End on a happy note.",short:"Wave and say goodbye."},
+  {name:"Goodbye",phase:"Conclusion",kind:"bye",pur:"bye",mood:"bye",min:1,res:"bye",
+   steps:[S("Ask: what did we learn? Children point and say.","Eyes, ears, nose, mouth, hands!"),S("Give stickers.","Well done, everyone!")],watch:"Praise effort, not just answers.",short:"Stickers and go."}
  ],
  stages:[],prefer:[]
 };
