@@ -48,7 +48,7 @@ L.stages.forEach((s,i)=>{if(i===0||L.stages[i-1].phase!==s.phase)PROC.push([{t:s
  PROC.push([(i+1)+'. '+s.name+' ('+s.min+' min):']);
  s.steps.forEach(st=>{PROC.push([' - '+st.do+(st.say?' Say: “'+st.say+'”':'')])});
 });
-if(L.chant&&L.chant.length){PROC.push([{t:'Chant: '+L.title,b:1,i:1}]);L.chant.forEach((l,k)=>PROC.push([' - '+l+((L.chantActions||[])[k]?'  ('+L.chantActions[k]+')':'')]))}
+if(L.chant&&L.chant.length&&!has('chant2')){PROC.push([{t:'Chant: '+L.title,b:1,i:1}]);L.chant.forEach((l,k)=>PROC.push([' - '+l+((L.chantActions||[])[k]?'  ('+L.chantActions[k]+')':'')]))}
 const fields=()=>({week:document.getElementById('iw').value.trim()||'……',unit:document.getElementById('iu').value.trim()||'……',date:document.getElementById('id').value.trim()||'………………'});
 // ---- on-screen preview in the same six-column layout ----
 const cellH=ls=>ls.map(l=>'<div>'+l.map(r=>typeof r==='string'?e(r):`<span style="${r.b?'font-weight:800;':''}${r.i?'font-style:italic;':''}${r.hl?'background:#D9D9D9;':''}">${e(r.t)}</span>`).join('')+'</div>').join('');
