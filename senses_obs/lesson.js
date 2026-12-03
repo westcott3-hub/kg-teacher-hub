@@ -49,7 +49,7 @@ const DANCE=[
  {id:"2EB3JMnsalo",t:"Happy Dance (Bubbles & Friends)",b:"Happy Dance (Bubbles & Friends)"},
  {id:"XYEjLXxT2xg",t:"Fire & Ice Freeze Dance! (Danny Go!)",b:"Fire & Ice Freeze Dance (Danny Go!)"}];
 const COOL=[
- {id:"RJQMVqh-Ytw",t:"Shake the Present: Guess What's Inside (Hoppalina)",b:"Shake the present"},
+ {id:"0UzIV2SDExU",t:"Shake and Move: body parts (Patty Shukla)",b:"Shake and Move"},
  {id:"tbbKjDjMDok",t:"Little Snowflake (Super Simple Songs)",b:"Little Snowflake"}];
 const S=(d,y)=>y?{do:d,say:y}:{do:d};
 const card=(part,word,q,say,pic)=>({t:'card',part,word,q,say,pic});
@@ -137,7 +137,7 @@ window.EXTRA_LESSONS.senses_obs={
   {name:"Game: Touch your...!",phase:"Production",kind:"touchme",pur:"act",mood:"windy",min:4,res:"touchme",
    steps:[S("Everyone stands up. Call a body part. Children touch it.","Touch your nose!"),S("Trick them: point to a DIFFERENT body part from the one you say. Children who touch the wrong part, or are too slow, sit down."),S("The last one or two children standing are the winners.","We have a winner!")],watch:"Go slowly for the first three calls with no tricks, then speed up.",short:"Play two rounds."},
   {name:"Cool down: calm song",phase:"Production",kind:"yt",pur:"act",mood:"sleep",min:3,res:"yt",yt:COOL,
-   steps:[S("Everyone sits down on the carpet. Calm bodies, quiet voices.","Sit down. Calm bodies. Quiet voices."),S("Play a calm Five Senses song (Shake the Present or Little Snowflake). Children listen, copy the gentle actions and use their senses.","Listen... what can you hear?"),S("When the song ends, take a slow breath together, then move on to Match it!","Well done! Let's match.")],watch:"Speak softly and slowly. Wait until the class is settled before you move on.",short:"Play the first half of the song."},
+   steps:[S("Everyone sits down on the carpet. Calm bodies, quiet voices.","Sit down. Calm bodies. Quiet voices."),S("Play a calm Five Senses song (Shake and Move or Little Snowflake). Children listen, copy the gentle actions and use their senses.","Listen... what can you hear?"),S("When the song ends, take a slow breath together, then move on to Match it!","Well done! Let's match.")],watch:"Speak softly and slowly. Wait until the class is settled before you move on.",short:"Play the first half of the song."},
   {name:"Game: Match it!",phase:"Production",kind:"pmatch",pur:"recog",mood:"think",min:6,res:"pmatch",
    steps:[S("One child at a time comes to the screen, taps a body part, then the picture that goes with it.","Match it! Nose... flower!"),S("A correct match draws a line and plays the sound. A wrong one wobbles: the child tries again."),S("The class says the sentence together.","I smell a flower with my nose!"),S("Play a second round with new pictures.")],watch:"Every child gets a turn. Let the class help with 'yes' or 'no'.",short:"Play one round."},
   {name:"Five Senses chant",phase:"Conclusion",kind:"chant2",pur:"chant",mood:"happy",min:2,res:"chant2",
