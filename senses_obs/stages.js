@@ -35,6 +35,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .sxm video{animation:none;background:#000}
 @keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
 .sxm .chip,.sxm .fc{z-index:2}
+.sxm .sxbt{position:absolute;right:22px;bottom:20px;z-index:3;display:flex;gap:14px}
+.sxm .sxbt button{font:700 38px Fredoka,sans-serif;background:#FFC83D;color:#16324F;border:0;border-radius:40px;padding:10px 30px;box-shadow:0 7px 0 #d99a00;cursor:pointer}
+.sxm .sxbt button:active{transform:translateY(4px);box-shadow:0 3px 0 #d99a00}
 .sxm .chip{position:absolute;left:24px;top:22px;background:rgba(22,50,79,.88);color:#fff;font:700 44px Fredoka,sans-serif;padding:6px 26px 8px;border-radius:40px}
 .sxm .fc{position:absolute;right:26px;top:16px;font-size:120px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:pop .5s}
 .sxcap{margin-top:14px;font:700 52px Fredoka,sans-serif;color:var(--ink);background:#fff;padding:10px 48px 14px;border-radius:50px;box-shadow:0 10px 0 #FFC83D}
@@ -104,7 +107,8 @@ function sxHTML(){const st=cur(),it=sxNow(),n=st.seq.length,i=S.sx.i;
  const useV=it.vid&&(!it.img||S.sx.v);const ph=it.img||img(it.w);const src=useV?`<video class="sxv" src="${it.vid}" autoplay muted loop playsinline preload="auto"></video>`:`<img class="bgb" src="${ph}"><img class="fg" src="${ph}">`;
  const part=st.seq.slice(0,i+1).reverse().find(x=>x.t==='card');
  const fc=it.face?`<div class="fc">${FACE[it.face]}</div>`:'';
- return`<div class="sxm" onclick="act('sxsay')">${src}${(()=>{const ch=it.chip!==undefined?it.chip:(L.chipItem?((EMO[it.w]||'')+' '+it.w):(part?(EMO[part.part]||'')+' '+part.part:''));return ch?`<div class="chip">${ch}</div>`:''})()}${fc}</div><div class="sxcap">${esc(it.say)}</div>${dots}`}
+ const bt=(it.snd||(it.vid&&it.img))?`<div class="sxbt">${it.snd?`<button onclick="event.stopPropagation();act('sxsnd')">&#128264; Sound</button>`:''}${it.vid&&it.img?`<button onclick="event.stopPropagation();act('sxvid')">${S.sx.v?'&#128444; Photo':'&#9654; Video'}</button>`:''}</div>`:'';
+ return`<div class="sxm" onclick="act('sxsay')">${src}${bt}${(()=>{const ch=it.chip!==undefined?it.chip:(L.chipItem?((EMO[it.w]||'')+' '+it.w):(part?(EMO[part.part]||'')+' '+part.part:''));return ch?`<div class="chip">${ch}</div>`:''})()}${fc}</div><div class="sxcap">${esc(it.say)}</div>${dots}`}
 function sxCtl(B){const st=cur(),it=sxNow(),i=S.sx.i,n=st.seq.length;
  return B('&#9664; Back','sxn',-1,'g')+(it.mys&&!S.sx.rev?B('Play sound','sxsnd','','o')+B('Show it!','sxrev','','y'):B('Say it','sxsay','','o')+(it.snd?B('Play sound','sxsnd','','g'):'')+(it.vid&&it.img?B(S.sx.v?'Show photo':'Play video','sxvid','','g'):''))+B(i<n-1?'Next &#9654;':'Done','sxn',1,i<n-1?'y':'g')+`<span class="lab">${i+1} / ${n}</span>`}
 const A={};

@@ -1138,7 +1138,7 @@ let seenLy=-1;
 function lyPlay(u){try{window.LYT=Date.now();if(window.PVA){try{PVA.pause()}catch(e){}}if(window.LYA){LYA.pause()}const a=window.LYA=new Audio(u);a.volume=1;if(MV)MV.classList.add('mtalk');const off=()=>{if(MV)MV.classList.remove('mtalk')};a.onended=off;a.onerror=off;a.play().catch(off);duck(2200)}catch(e){}}
 function lyVoxSrc(w){const k=String(w).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(L&&L.sfx&&L.sfx['an_'+k])return{t:'animal'};const u=((window.LOCALMEDIA||{})['vox:'+window.CURTOPIC]||{})[k];if(u)return{t:'rec'};return{t:'shared'}}
 function lyBefore(){if(!S.say||S.say.n===seenLy)return;const first=seenLy===-1;seenLy=S.say.n;if(first)return;
- if(S.ctalk===0||!mustSpeak())return;let u=lyUrl(S.say.t);if(!u)return;const rk=lyKey(S.say.t).replace(/ /g,'-'),rec=((window.LOCALMEDIA||{})['vox:'+window.CURTOPIC]||{})[rk];if(rec){if(!(S.vox&&S.vox.n!==seenVox))u=rec;else return}
+ if(S.ctalk===0||!mustSpeak())return;let u=lyUrl(S.say.t);if(!u)return;const rk=lyKey(S.say.t).replace(/ /g,'-'),rec=((window.LOCALMEDIA||{})['vox:'+window.CURTOPIC]||{})[rk];if(rec){const vq=S.vox&&S.vox.n!==seenVox?S.vox:null;if(vq&&lyVoxSrc(vq.w).t==='animal'){vq.d=Math.max(vq.d||0,1100);lyPlay(rec);return}/* real recording, then the vehicle/animal sound */if(!vq)u=rec;else return}
  const vn=S.vox&&S.vox.n!==seenVox?S.vox:null;
  if(vn){const v=lyVoxSrc(vn.w);if(v.t==='rec'&&lyKey(vn.w)===lyKey(S.say.t))return;/* keep the real (Oxford) recording */
   if(v.t==='shared')seenVox=vn.n;/* Lily replaces the old shared word clip */
