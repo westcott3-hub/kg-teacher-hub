@@ -1,85 +1,92 @@
-/* K1 Integration · Seasons and Natural Disasters (Week 8) · Lesson 1 "How's the Weather?" · fixed 40-minute lesson.
-   Same standard as senses_obs: fixed stages, real photos and clips (weather topic + Pexels), real sounds (Wikimedia Commons).
-   Stage types sx / touchme / pmatch from senses_obs/stages.js. Credits: w8/MEDIA_CREDITS.md */
+/* K1 Integration · Seasons and Natural Disasters (Week 8) · Lesson 1 "How's the Weather?" (Tue 8 Dec 2026) · fixed 40-minute lesson.
+   Design (agreed with Gary 7 Dec): teach the QUESTIONS, children answer with words they already know (easy layer)
+   or the new words (stretch). New words: thunder, lightning. Photos teach the words; Cloud/cartoons carry the fun.
+   Short real clips, paused while the teacher asks named children. Team A vs Team B all week (w8/stages.js scoreboard).
+   No recap (first lesson of the topic): opens with a mystery-sound hook. Credits: w8/MEDIA_CREDITS.md */
 window.EXTRA_LESSONS=window.EXTRA_LESSONS||{};
 (function(){
-const WI='weather/media/img/',WV='weather/media/video/',R='w8/real/real-',SN='w8/sound/',SK='sky/sound/',SM='sky/media/';
+const WI='weather/media/img/',WV='weather/media/video/',R='w8/real/real-',SN='w8/sound/',SK='sky/sound/',SM='sky/media/',SR_='sky/media/real/real-';
 const Y=(id,t,b)=>({id,t,b});
 const SONGS=[Y("rD6FRDd9Hew","How's The Weather? (Super Simple Songs)","How's the Weather?"),Y("KBL5aXSJTlE","How's The Weather? with puppets (Super Simple Songs)","How's the Weather? (puppets)"),
- Y("CEFL-4weVsI","Sunny Day (Super Simple Songs)","Sunny Day"),Y("KUSbazn3STo","What's The Weather Like Today (The Kiboomers)","What's the weather like?"),Y("D1qV5PsDoQw","How's The Weather? (Noodle & Pals)","How's the weather? (Noodle & Pals)"),
- Y("LFrKYjrIDs8","Rain Rain Go Away (Super Simple Songs)","Rain, Rain, Go Away")];
-const DANCE=[Y("xoyEDrMDirA","Red Light, Green Light freeze dance (Super Simple Songs)","Freeze dance")];
+ Y("KUSbazn3STo","What's The Weather Like Today (The Kiboomers)","What's the weather like?"),Y("D1qV5PsDoQw","How's The Weather? (Noodle & Pals)","How's the weather? (Noodle & Pals)"),Y("CEFL-4weVsI","Sunny Day (Super Simple Songs)","Sunny Day")];
 const S=(d,y)=>y?{do:d,say:y}:{do:d};
 const card=(part,word,say,pic,pre)=>({t:'card',part,word,say,pic,pre:pre||"It's..."});
 const item=(w,o)=>Object.assign({t:'item',w},o);
+const SAY={sunny:"It's sunny!",rainy:"It's rainy!",cloudy:"It's cloudy!",windy:"It's windy!",hot:"It's hot!",cold:"It's cold!",thunder:"Thunder! Boom!",lightning:"Lightning! Flash!"};
 window.EXTRA_LESSONS.w8_weather={
- title:"The Weather",level:"K1 · age 3",ribSub:"Integration",plain:true,
+ title:"The Weather",level:"K1",ribSub:"Integration",plain:true,
  sub:"K1 Integration · Seasons and Natural Disasters (Week 8) · Lesson 1 · How's the Weather? · 40 minutes",teacher:"",
  week:"8",unit:"8",unitName:"Seasons and Natural Disasters",date:"Tuesday 8 December 2026",cls:"K1A",
- objective:"Children can name sunny, rainy, cloudy, windy, hot and cold, answer How's the weather? with It's (sunny), and match an umbrella, a hat, a coat and a kite to the weather.",
- objectives:["Name six kinds of weather: sunny, rainy, cloudy, windy, hot and cold.","Answer How's the weather? with It's (sunny).","Match things to the weather: umbrella - rainy, hat - sunny, coat - cold, kite - windy.","Show each kind of weather with an action."],
- vocab:["sunny","rainy","cloudy","windy","hot","cold","umbrella","hat","coat","kite"],
- structures:["How's the weather?","It's (sunny).","It's rainy! I need an umbrella.","Look out of the window!"],
- prep:["Open the Lesson Builder, choose 'How's the Weather?' and press Open lesson player","Press 'Open student screen' and drag that window onto the TV; press Full screen","Test the sound (one bird or rain sound, one YouTube song)","Open the curtains so the class can see out of the window"],
- materials:["Laptop and TV with the Lesson Builder (How's the Weather?)","Speakers","The classroom window","Stickers"],
+ objective:"Children answer How's the weather? and What do you need? in full sentences using weather words they know, and learn two new words: thunder and lightning.",
+ objectives:["Answer How's the weather? with It's (sunny / rainy / cloudy / windy / hot / cold).","Answer What do you need? with I need my (umbrella / hat / coat).","Recognise and say two new words: thunder and lightning.","Take turns, compete fairly in teams and follow game rules."],
+ vocab:["sunny","rainy","cloudy","windy","hot","cold","umbrella","hat","coat","kite","thunder (new)","lightning (new)"],
+ structures:["How's the weather? It's (sunny).","What do you need? I need my (umbrella).","Thunder! Boom! / Lightning! Flash!"],
+ prep:["Open the Lesson Builder, choose 'The Weather' and press Open lesson player","Press 'Open student screen' and drag that window onto the TV; press Full screen","Split the class into Team A and Team B for the whole week (the score is saved on this laptop)","Test the sound: the thunder is loud","Open the curtains so the class can see out of the window"],
+ materials:["Laptop and touchscreen TV with the Lesson Builder (The Weather)","Speakers","The classroom window","Team A / Team B (same teams all week)","Stickers"],
  words:["sunny","rainy","cloudy","windy","hot","cold"],
- emo:{sunny:'☀️',rainy:'\u{1F327}️',cloudy:'☁️',windy:'\u{1F4A8}',hot:'\u{1F975}',cold:'\u{1F976}'},
- wordLine:{sunny:"It's sunny!",rainy:"It's rainy!",cloudy:"It's cloudy!",windy:"It's windy!",hot:"It's hot!",cold:"It's cold!"},
+ emo:{sunny:'☀️',rainy:'\u{1F327}️',cloudy:'☁️',windy:'\u{1F4A8}',hot:'\u{1F975}',cold:'\u{1F976}',thunder:'\u{1F4A5}',lightning:'⚡',need:'\u{1F392}',q:'❓'},
+ wordLine:SAY,
  pics:{sunny:WI+'real-sunny.jpg',rainy:WI+'real-rainy.jpg',cloudy:WI+'real-cloudy.jpg',windy:WI+'real-windy.jpg',hot:R+'hot.jpg',cold:R+'cold.jpg',
-  umbrella:R+'umbrella.jpg',hat:R+'hat.jpg',coat:R+'coat.jpg',kite:R+'kite.jpg',
-  'sunny shadow':WI+'sil-sunny.png','rainy shadow':WI+'sil-rainy.png','cloudy shadow':WI+'sil-cloudy.png','windy shadow':WI+'sil-windy.png'},
- sil:{sunny:WI+'sil-sunny.png',rainy:WI+'sil-rainy.png',cloudy:WI+'sil-cloudy.png',windy:WI+'sil-windy.png'},
+  thunder:SR_+'storm.jpg',lightning:R+'lightning.jpg',umbrella:R+'umbrella.jpg',hat:R+'hat.jpg',coat:R+'coat.jpg',kite:R+'kite.jpg',need:R+'umbrella.jpg',q:WI+'real-cloudy.jpg'},
  sfx:{good:SM+'sound/good.mp3',oops:SM+'sound/oops.mp3',win:SM+'sound/win.mp3',tap:SM+'sound/tap.mp3',
-  an_sunny:SN+'birds.mp3',an_rainy:SK+'rain.mp3',an_storm:SK+'thunder.mp3',an_heavy:SN+'heavyrain.mp3',an_umbrella:SK+'rain.mp3',an_hat:SN+'birds.mp3'},
- mascot:{idle:WI.replace('img/','')+"mascot/cloud_idle.webm",hello:"weather/media/mascot/cloud_hello.webm",think:"weather/media/mascot/cloud_think.webm",bye:"weather/media/mascot/cloud_bye.webm",sleep:"weather/media/mascot/cloud_sleep.webm",windy:"weather/media/mascot/cloud_windy.webm",happy:"weather/media/mascot/cloud_happy.webm",sad:"weather/media/mascot/cloud_sad.webm",angry:"weather/media/mascot/cloud_angry.webm"},
+  an_sunny:SN+'birds.mp3',an_rainy:SK+'rain.mp3',an_heavy:SN+'heavyrain.mp3',an_thunder:SK+'thunder.mp3'},
+ mascot:{idle:"weather/media/mascot/cloud_idle.webm",hello:"weather/media/mascot/cloud_hello.webm",think:"weather/media/mascot/cloud_think.webm",bye:"weather/media/mascot/cloud_bye.webm",sleep:"weather/media/mascot/cloud_sleep.webm",windy:"weather/media/mascot/cloud_windy.webm",happy:"weather/media/mascot/cloud_happy.webm",sad:"weather/media/mascot/cloud_sad.webm",angry:"weather/media/mascot/cloud_angry.webm"},
  hello:{q:"How's the weather?",pic:"sunny",t:"It's sunny!"},
- bye:{q:"Goodbye! See you!",pic:"sunny"},
+ bye:{q:"Goodbye! See you tomorrow!",pic:"sunny"},
  poster:null,
  theme:{bg:WI+"bg.jpg",scene:"meadow",deco:"none",sky:["#4C9BE8","#A9D8FF","#EAF6FF"],hills:["#B5E48C","#8BD17C","#62BC6A"]},
- yt:SONGS,dance:DANCE,
- chant:["Sunny, sunny, shine, shine, shine!","Rainy, rainy, drip, drip, drop!","Cloudy, cloudy, grey, grey sky!","Windy, windy, whoosh, whoosh, whoosh!","Hot, hot, hot! Fan, fan, fan!","Cold, cold, cold! Brrr, brrr, brrr!"],
- chantActions:["Make a big sun with your arms.","Wiggle your fingers down like rain.","Make a big puffy cloud with your arms.","Sway like a tree in the wind.","Fan your face with your hand.","Shiver and hug yourself."],
- touch:{parts:["sunny","rainy","cloudy","windy","hot","cold"],head:"Show me...",
-  say:{sunny:"Sunny! Make a big sun!",rainy:"Rainy! Drip, drop!",cloudy:"Cloudy! A big cloud!",windy:"Windy! Whoosh!",hot:"Hot! Fan your face!",cold:"Cold! Brrr!"},intro:"Stand up! Show me the weather!",winner:"We have a winner!"},
- match:{q:"Dress for the weather! What do we need?",rounds:[
-   [["rainy","umbrella"],["sunny","hat"],["cold","coat"],["windy","kite"]],
-   [["sunny","sunny shadow"],["rainy","rainy shadow"],["cloudy","cloudy shadow"],["windy","windy shadow"]]],
-  say:{umbrella:"It's rainy! I need an umbrella!",hat:"It's sunny! I need a hat!",coat:"It's cold! I need a coat!",kite:"It's windy! Let's fly a kite!",
-   "sunny shadow":"It's sunny!","rainy shadow":"It's rainy!","cloudy shadow":"It's cloudy!","windy shadow":"It's windy!"}},
+ yt:SONGS,
+ /* call-and-response chant: you ask, the class answers (agreed lyrics, 7 Dec) */
+ chant:["How's the weather? It's sunny! Shine, shine, shine!","How's the weather? It's rainy! Drip, drip, drop!","How's the weather? It's cloudy! Puff, puff, puff!","How's the weather? It's windy! Whoosh, whoosh, whoosh!","How's the weather? It's hot! Phew, phew, phew!","How's the weather? It's cold! Brrr, brrr, brrr!","Look outside! How's the weather today?"],
+ chantActions:["Big sun with your arms.","Fingers fall like rain.","Puffy cloud with your arms.","Sway like a tree.","Fan your face.","Shiver and hug yourself.","Point to the window."],
+ touch:{parts:["sunny","rainy","cloudy","windy","hot","cold","thunder","lightning"],head:"Simon says...",
+  say:{sunny:"Simon says: it's sunny!",rainy:"Simon says: it's rainy!",cloudy:"Simon says: it's cloudy!",windy:"Simon says: it's windy!",hot:"Simon says: it's hot!",cold:"Simon says: it's cold!",thunder:"Simon says: thunder!",lightning:"Simon says: lightning!"},
+  intro:"Stand up! Simon says... show me the weather!",winner:"We have a winner!"},
+ swat:{head:"Swat race!",q:"How's the weather?",intro:"One player from each team. Listen and tap!",n:4,words:["sunny","rainy","cloudy","windy","hot","cold","thunder","lightning"],say:SAY},
+ reveal:{head:"Slow reveal!",q:"How's the weather?",intro:"Look carefully! Hands up when you know!",dur:14,zoom:7,items:[
+   {img:WI+'real-sunny.jpg',say:"It's sunny!"},{img:R+'rainyseason.jpg',say:"It's rainy!"},{img:WI+'real-cloudy.jpg',say:"It's cloudy!"},{img:R+'kite.jpg',say:"It's windy!"},
+   {img:R+'hot.jpg',say:"It's hot!"},{img:R+'cold.jpg',say:"It's cold!"},{img:R+'lightning.jpg',say:"Lightning!"},{img:R+'umbrella.jpg',say:"It's rainy! I need my umbrella!"}]},
  fixed:[
   {name:"Welcome",phase:"Intro",kind:"intro",pur:"intro",mood:"hello",min:1,res:"intro",
-   steps:[S("Children sit on the carpet. Show the title page on the TV."),S("Point to the pictures. Children copy.","Sunny, rainy, cloudy, windy!"),S("Press Let's go!")],watch:"Keep it to one minute.",short:"Skip to the hello song."},
-  {name:"Hello song",phase:"Intro",kind:"greet",pur:"greet",mood:"hello",min:3,res:"yt",ytBank:"greet",
-   steps:[S("Greet the class. Play the hello song and sing with the actions.","Good morning, everyone!"),S("Then go to the window together. Look outside.","How's the weather today?"),S("Model the answer. Children repeat.","It's sunny!")],watch:"Use the real weather outside: whatever it is today.",short:"Sing one verse, then the window."},
-  {name:"Meet the words",phase:"Presentation",kind:"words",pur:"words",mood:"idle",min:5,res:"words",
-   steps:[S("Tap each picture. Say the word, children repeat.","It's rainy!"),S("Do the action for each one: sunny = big sun with your arms, rainy = fingers fall like rain, cloudy = puffy cloud, windy = sway like a tree, hot = fan your face, cold = shiver."),S("Ask, then answer together.","How's the weather? It's windy!")],watch:"Praise any word or action.",short:"Say each word once with the action."},
-  {name:"How's the Weather? song",phase:"Presentation",kind:"yt",pur:"song",mood:"happy",min:3,res:"yt",
-   steps:[S("Play How's the Weather? (Super Simple Songs). Do the weather actions as you sing."),S("Use ◀ ▶ or Choose a video for another weather song.")],watch:"Stop after one verse if they lose focus.",short:"One verse."},
-  {name:"Sunny, hot and cold",phase:"Development",kind:"sx",pur:"act",mood:"happy",min:4,res:"sx",
-   seq:[card("sunny","SUNNY","It's sunny! Look at the big sun!","sunny"),item("sunny",{img:WI+'real-sunny.jpg',vid:WV+'real-sunny.mp4',snd:'an_sunny',say:"Tweet, tweet! It's sunny!"}),
-    card("hot","HOT","It's hot! Fan your face!","hot"),item("hot",{img:R+'hot.jpg',vid:R+'hot.mp4',say:"Phew! It's hot! Fan, fan, fan!"}),
-    card("cold","COLD","It's cold! Brrr!","cold"),item("cold",{img:R+'cold.jpg',say:"Brrr! It's cold! I need a coat."})],
-   steps:[S("Sunny card: big sun with your arms. The birds sing.","It's sunny!"),S("Hot: everyone fans their face and says phew.","It's hot!"),S("Cold: everyone shivers and hugs themselves.","Brrr! It's cold!")],watch:"Big, slow actions. Everyone copies.",short:"Cards only."},
-  {name:"Rainy, cloudy and windy",phase:"Development",kind:"sx",pur:"act",mood:"windy",min:4,res:"sx",
-   seq:[card("rainy","RAINY","It's rainy! Drip, drop!","rainy"),item("rainy",{img:WI+'real-rainy.jpg',vid:WV+'real-rainy.mp4',snd:'an_rainy',say:"Drip, drop! It's rainy!"}),
-    card("cloudy","CLOUDY","It's cloudy! Grey clouds!","cloudy"),item("cloudy",{img:WI+'real-cloudy.jpg',vid:WV+'real-cloudy.mp4',say:"Look at the big grey clouds. It's cloudy!"}),
-    card("windy","WINDY","It's windy! Whoosh!","windy"),item("windy",{img:WI+'real-windy.jpg',vid:WV+'real-windy.mp4',say:"Whoosh! The trees are moving. It's windy!"}),item("kite",{img:R+'kite.jpg',vid:R+'kite.mp4',say:"It's windy! Let's fly a kite!"})],
-   steps:[S("Rainy: wiggle your fingers down like rain. Listen to the rain.","It's rainy!"),S("Cloudy: make a big puffy cloud with your arms.","It's cloudy!"),S("Windy: sway like a tree, then fly a kite with your arm.","Whoosh! It's windy!")],watch:"Press Play video to see the real weather move.",short:"Rainy and windy only."},
-  {name:"What's the weather?",phase:"Development",kind:"scratch",pur:"recog",mood:"think",min:4,res:"scratch",
-   steps:[S("A photo is hidden under the squares. A child taps a square to look.","What's the weather?"),S("Children guess after each square. When they know, say it together.","It's rainy!"),S("Next round: a new photo.")],watch:"Give every child a turn to tap.",short:"Play three rounds."},
-  {name:"Brain break: freeze dance",phase:"Development",kind:"yt",pur:"act",mood:"windy",min:3,res:"yt",ytBank:"dance",
-   steps:[S("Everyone stands up and dances. Freeze when the music stops."),S("Use ◀ ▶ to pick another dance.")],watch:"Join in.",short:"One minute."},
-  {name:"Game: Show me the weather!",phase:"Production",kind:"touchme",pur:"act",mood:"windy",min:4,res:"touchme",
-   steps:[S("Everyone stands up. Press Next call: Cloud calls a weather.","Rainy! Drip, drop!"),S("Children do the action. Trick them by doing a different action."),S("Wrong or too slow: sit down. Last one or two standing: press Winner!","We have a winner!")],watch:"First three calls slowly, with no tricks.",short:"Play two rounds."},
-  {name:"Game: Dress for the weather!",phase:"Production",kind:"pmatch",pur:"recog",mood:"think",min:5,res:"pmatch",
-   steps:[S("Two teams. A child taps a weather, then the thing we need.","It's rainy! What do we need?"),S("A correct match: everyone mimes it (open the umbrella, put on the hat, zip up the coat, fly the kite).","It's rainy! I need an umbrella!"),S("Round 2 (button): match each weather photo to its picture.")],watch:"Every child gets a turn.",short:"Play one round."},
-  {name:"Weather chant",phase:"Conclusion",kind:"chant",pur:"chant",mood:"happy",min:2,res:"chant",
-   steps:[S("Say the chant line by line with the actions. Children copy.","Sunny, sunny, shine, shine, shine!"),S("Second time: you say the weather word, children do the action and finish the line.")],watch:"Tick who can say four or more weather words.",short:"Say it once."},
-  {name:"Goodbye",phase:"Conclusion",kind:"bye",pur:"bye",mood:"bye",min:1,res:"bye",
-   steps:[S("Look out of the window one more time.","How's the weather today?"),S("Each child says one weather word to get a sticker.","It's sunny!")],watch:"Praise effort.",short:"Wave and go."},
+   steps:[S("Children sit on the carpet in their two teams. Show the title page."),S("Tell them: Team A and Team B play all week. The winners are on Friday!")],watch:"Keep it to one minute.",short:"Skip to the hello song."},
+  {name:"Hello song",phase:"Intro",kind:"greet",pur:"greet",mood:"hello",min:2,res:"yt",ytBank:"greet",
+   steps:[S("Play the hello song and sing with the actions.","Good morning, everyone!")],watch:"Sing and move with them.",short:"One verse."},
+  {name:"Hook: mystery weather sounds",phase:"Intro",kind:"sx",pur:"recog",mood:"think",min:3,res:"sx",
+   seq:[item("sunny",{img:WI+'real-sunny.jpg',snd:'an_sunny',mys:1,say:"Birds singing! How's the weather? It's sunny!"}),item("rainy",{img:WI+'real-rainy.jpg',snd:'an_rainy',mys:1,say:"Drip, drop! How's the weather? It's rainy!"}),
+    item("thunder",{img:SR_+'storm.jpg',snd:'an_thunder',mys:1,say:"Boom! What's that? It's thunder!"})],
+   steps:[S("Finger on lips. Press Play sound. The picture is hidden.","Listen! How's the weather?"),S("Let the children guess (Thai is fine here: it's the hook), then press Show it! and model the full answer.","It's rainy!"),S("Last sound is thunder, a new word. Just show it and say it: the teaching comes later.","Boom! It's thunder!")],watch:"Build suspense. Don't teach yet.",short:"Two sounds."},
+  {name:"How's the weather?",phase:"Presentation",kind:"sx",pur:"act",mood:"happy",min:4,res:"sx",
+   seq:[card("q","WEATHER","How's the weather?","q","How's the..."),
+    item("sunny",{img:WI+'real-sunny.jpg',vid:WV+'real-sunny.mp4',say:"How's the weather? It's sunny!"}),item("rainy",{img:WI+'real-rainy.jpg',vid:WV+'real-rainy.mp4',say:"How's the weather? It's rainy!"}),
+    item("cloudy",{img:WI+'real-cloudy.jpg',vid:WV+'real-cloudy.mp4',say:"How's the weather? It's cloudy!"}),item("windy",{img:WI+'real-windy.jpg',vid:WV+'real-windy.mp4',say:"How's the weather? It's windy!"}),
+    item("hot",{img:R+'hot.jpg',vid:R+'hot.mp4',say:"How's the weather? It's hot!"}),item("cold",{img:R+'cold.jpg',say:"How's the weather? It's cold!"})],
+   steps:[S("The focus is the QUESTION. Ask it every time, slowly, with a questioning face and open hands.","How's the weather?"),S("Ask a named child. Strong children answer in a full sentence; children who are not ready show the action or point.","Somchai, how's the weather? / It's windy!"),S("Whole class repeats question AND answer, with the action. Pause each clip while you talk.")],watch:"Every photo: one named child, then the whole class. Praise full sentences.",short:"Four photos."},
+  {name:"New words: thunder and lightning",phase:"Presentation",kind:"sx",pur:"act",mood:"windy",min:3,res:"sx",
+   seq:[card("thunder","THUNDER","Boom! Thunder!","thunder","Listen..."),item("thunder",{img:SR_+'storm.jpg',vid:SR_+'storm.mp4',snd:'an_thunder',say:"Boom! Thunder!"}),
+    card("lightning","LIGHTNING","Flash! Lightning!","lightning","Look..."),item("lightning",{img:R+'lightning.jpg',vid:R+'lightning.mp4',say:"Flash! Lightning!"})],
+   steps:[S("Thunder: stamp your feet twice. Children copy and say it.","Boom! Thunder!"),S("Lightning: zigzag your arm down fast.","Flash! Lightning!"),S("Mix them up: you do the action, they say the word. Then you say the word, they do the action.")],watch:"Keep it fun, not scary. Say it three times each.",short:"One clip each."},
+  {name:"What do you need?",phase:"Presentation",kind:"sx",pur:"act",mood:"happy",min:4,res:"sx",
+   seq:[card("need","NEED","What do you need?","need","What do you..."),
+    item("umbrella",{img:R+'umbrella.jpg',snd:'an_rainy',say:"It's rainy! What do you need? I need my umbrella!"}),item("hat",{img:R+'hat.jpg',snd:'an_sunny',say:"It's sunny! What do you need? I need my hat!"}),
+    item("coat",{img:R+'coat.jpg',say:"It's cold! What do you need? I need my coat!"}),item("kite",{img:R+'kite.jpg',vid:R+'kite.mp4',say:"It's windy! Let's fly a kite!"})],
+   steps:[S("New question. Say the weather first, then ask.","It's rainy! What do you need?"),S("Children know umbrella, hat and coat from Clothes. Model the full answer and mime it (open the umbrella, put on the hat, zip the coat).","I need my umbrella!"),S("Named children answer: full sentence, or just the word for children who are not ready.")],watch:"Push for 'I need my...', not just the word.",short:"Umbrella and coat."},
+  {name:"How's the Weather? song",phase:"Development",kind:"yt",pur:"song",mood:"happy",min:3,res:"yt",
+   steps:[S("Play How's the Weather? (Super Simple Songs). Do the weather actions."),S("Stop the song after a question line. Point to a team: they sing the answer.")],watch:"Use the pause trick to keep them listening.",short:"One verse."},
+  {name:"Weather chant (call and response)",phase:"Development",kind:"chant",pur:"chant",mood:"happy",min:2,res:"chant",
+   steps:[S("You say the question, the class says the answer with the action.","How's the weather? / It's sunny! Shine, shine, shine!"),S("Second time: Team A answers lines 1, 3, 5; Team B lines 2, 4, 6. Loudest, clearest team gets a point (+1 button in the next game).")],watch:"Listen for full sentences.",short:"Once through."},
+  {name:"Game: Swat race",phase:"Production",kind:"swat",pur:"recog",mood:"windy",min:6,res:"swat",
+   steps:[S("One child from each team stands at the TV: Team A on the left half, Team B on the right. Press First call.","How's the weather? It's windy!"),S("First to tap the right photo on their own side wins a point. A wrong tap locks that side for a second."),S("Winner stays on; the other team sends a new player. Before each call, the class asks together: How's the weather?")],watch:"Keep it fast. Seated children ask the question each round.",short:"Six calls."},
+  {name:"Game: Slow reveal",phase:"Production",kind:"reveal",pur:"recog",mood:"think",min:5,res:"reveal",
+   steps:[S("A photo starts zoomed in and slowly zooms out. Children put their hand up when they know.","How's the weather?"),S("Press Pause, ask the child. A point only for a full sentence.","It's cloudy!"),S("Press Team A / Team B got it to score and show the answer, then Next photo.")],watch:"Full sentence = point. One word = try again.",short:"Four photos."},
+  {name:"Game: Simon says",phase:"Production",kind:"touchme",pur:"act",mood:"windy",min:3,res:"touchme",
+   steps:[S("Everyone stands. Press Next call: do the action only when Simon says.","Simon says: thunder!"),S("Trick them by saying it without 'Simon says', or by doing the wrong action. Out? You sit down and become a caller with me."),S("Last child standing wins a point for their team (use the +1 buttons on the scores stage).")],watch:"Callers help you spot who is out.",short:"Two rounds."},
+  {name:"Team scores",phase:"Conclusion",kind:"score",pur:"bye",mood:"happy",min:1,res:"score",
+   steps:[S("Show today's scores and the week total. Winners cheer, the other team claps them.","Team A wins today!"),S("Remind them: practise, and you can win tomorrow.")],watch:"Model good losing: clap the winners.",short:"Say the winner."},
+  {name:"Goodbye check",phase:"Conclusion",kind:"bye",pur:"bye",mood:"bye",min:2,res:"bye",
+   steps:[S("Look out of the window. Each child answers one question to get a sticker.","How's the weather today?"),S("Tick on your checklist: full sentence / word / action.")],watch:"This is your assessment.",short:"Five children."},
   {name:"Goodbye song",phase:"Conclusion",kind:"timetogo",pur:"bye1",mood:"bye",min:1,res:"yt",ytBank:"bye",
-   steps:[S("Play the goodbye song. Wave goodbye.","Goodbye! See you!")],watch:"End on a happy note.",short:"Wave and say goodbye."}
+   steps:[S("Play the goodbye song. Wave goodbye.","Goodbye! See you tomorrow!")],watch:"End on a happy note.",short:"Wave and say goodbye."}
  ],
- stages:[],prefer:[],songsName:"Songs and videos",homework:"Look out of the window at home with someone. Say: It's sunny / rainy / cloudy / windy!"
+ stages:[],prefer:[],songsName:"Songs and videos",homework:"Look out of the window at home. Ask your family: How's the weather?"
 };
 })();

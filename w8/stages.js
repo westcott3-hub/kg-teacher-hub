@@ -62,14 +62,94 @@ function cdHTML(){const O=S.cd;
  return`<div class="cdw"><div class="cdn" data-n="${O.n}">${O.n}</div><div class="cdt">Count down!</div></div>`}
 function cdCtl(B){const O=S.cd;return B(O.n===null||O.go?'Start countdown':'Counting...','cdstart','','y')+B('Blast off now','cdgo','','o')+B('Again','cdreset','','g')+`<span class="lab">Children crouch, count 10 to 1 with the screen, then jump.</span>`}
 
+/* Week 8 lessons only: smaller card word so longer words (WEATHER, LIGHTNING) fit */
+try{if(/^w8_/.test(new URLSearchParams(location.search).get('t')||''))document.head.insertAdjacentHTML('beforeend','<style>.sxc .w{font-size:150px;-webkit-text-stroke:16px #B91C1C}.sxc .tx{max-width:860px}</style>')}catch(e){}
+/* ---------- team scoreboard (Team A vs Team B, carried across the week on the teacher laptop) ---------- */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.wsb{position:absolute;top:120px;left:22px;z-index:9;display:flex;flex-direction:column;gap:10px}
+.wsb span{font:700 40px Fredoka,sans-serif;background:#fff;border-radius:30px;padding:2px 22px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.wsb .a{color:#B91C1C}.wsb .b{color:#1565C0}
+.swq{font:700 60px Fredoka,sans-serif;color:var(--ink);background:rgba(255,255,255,.9);border-radius:46px;padding:4px 40px;margin-bottom:14px;text-align:center;min-width:640px}
+.sww{display:flex;gap:46px;align-items:flex-start}
+.swp{border-radius:30px;padding:16px;display:grid;grid-template-columns:repeat(2,300px);gap:14px;position:relative}
+.swp.a{background:rgba(185,28,28,.85)}.swp.b{background:rgba(21,101,192,.85)}
+.swp .hd{grid-column:1/-1;font:700 46px Fredoka,sans-serif;color:#fff;text-align:center}
+.swc{height:200px;border-radius:20px;overflow:hidden;background:#fff;border:7px solid #fff;cursor:pointer;transition:transform .1s}
+.swc img{width:100%;height:100%;object-fit:cover;display:block}
+.swc:active{transform:scale(.96)}
+.swc.ok{outline:12px solid #FFC83D;transform:scale(1.05)}.swc.no{animation:wob .5s;opacity:.45}
+.swp.lock{opacity:.6}
+.swwin{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 120px Fredoka,sans-serif;color:#fff;-webkit-text-stroke:14px #16324F;paint-order:stroke fill;animation:pop .5s;pointer-events:none}
+.rvw{display:flex;flex-direction:column;align-items:center;gap:16px}
+.rvb{width:1010px;height:568px;border-radius:36px;overflow:hidden;border:12px solid #fff;box-shadow:0 18px 0 #9ec9ea,0 30px 60px rgba(20,50,90,.3);background:#000;position:relative}
+.rvb img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.rvans{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:700 92px Fredoka,sans-serif;color:#fff;-webkit-text-stroke:14px #16324F;paint-order:stroke fill;animation:pop .5s}
+.scw{text-align:center}
+.scw .t{font:700 70px Fredoka,sans-serif;color:var(--ink);background:rgba(255,255,255,.9);border-radius:46px;padding:4px 40px;display:inline-block;margin:10px}
+.scr{display:flex;gap:60px;justify-content:center;margin-top:14px}
+.scr div{width:460px;border-radius:36px;padding:20px;color:#fff;box-shadow:0 14px 0 rgba(0,0,0,.2)}
+.scr .a{background:#B91C1C}.scr .b{background:#1565C0}
+.scr .n{font:700 170px/1 Fredoka,sans-serif}.scr .l{font:700 46px Fredoka,sans-serif}.scr .w{font:700 34px Nunito,sans-serif;opacity:.9}
+.scr .lead{outline:14px solid #FFC83D}
+</style>`);
+const WK='kgW8score';
+function wsLoad(){if(S.ws)return;let w={A:0,B:0};try{const o=JSON.parse(localStorage.getItem(WK)||'{}');w={A:+o.A||0,B:+o.B||0}}catch(e){}S.ws={A:w.A,B:w.B,ta:0,tb:0}}
+function wsSave(){if(VIEW!=='teacher')return;try{localStorage.setItem(WK,JSON.stringify({A:S.ws.A,B:S.ws.B}))}catch(e){}}
+function wsAdd(t,n){wsLoad();n=n||1;if(t==='A'){S.ws.A=Math.max(0,S.ws.A+n);S.ws.ta=Math.max(0,S.ws.ta+n)}else{S.ws.B=Math.max(0,S.ws.B+n);S.ws.tb=Math.max(0,S.ws.tb+n)}wsSave()}
+const wsBar=()=>{wsLoad();return`<div class="wsb"><span class="a">Team A ⭐ ${S.ws.ta}</span><span class="b">Team B ⭐ ${S.ws.tb}</span></div>`};
+const wsBtns=B=>B('+1 Team A','wsp','A','o')+B('+1 Team B','wsp','B','o')+B('−1 A','wsm','A','g')+B('−1 B','wsm','B','g');
+A.wsp=t=>{wsAdd(t,1);FX('good');T('A point for Team '+t+'!')};
+A.wsm=t=>{wsAdd(t,-1)};
+A.wsreset=()=>{wsLoad();S.ws={A:0,B:0,ta:0,tb:0};wsSave()};
+
+/* ---------- swat: head-to-head race, one child per team taps their own side ---------- */
+const SW=()=>L.swat;
+const shf2=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+GI.swat=function(){wsLoad();S.sw={call:null,a:[],b:[],win:null,bad:{},lock:{},n:0,stay:null};T(SW().intro||'Two players! Listen and tap!');MD('think')};
+A.swnext=()=>{const W=SW().words,O=S.sw;let c;do{c=W[Math.floor(Math.random()*W.length)]}while(W.length>1&&c===O.call);
+ const set=shf2(W.filter(w=>w!==c)).slice(0,(SW().n||4)-1).concat([c]);
+ S.sw={call:c,a:shf2(set),b:shf2(set),win:null,bad:{},lock:{},n:O.n+1,stay:O.win||O.stay};T((SW().say&&SW().say[c])||c);MD('windy');FX('whoosh')};
+A.swsay=()=>{const O=S.sw;if(O.call)T((SW().say&&SW().say[O.call])||O.call)};
+A.swhit=p=>{const O=S.sw;if(!O.call||O.win)return;const [side,i]=String(p).split(':');if(O.lock[side])return;const w=(side==='A'?O.a:O.b)[+i];
+ if(w===O.call){O.win=side;O.hit=side+':'+i;wsAdd(side,1);FX('good');MD('happy');T('Team '+side+'! '+((SW().say&&SW().say[w])||w))}
+ else{O.bad[side+':'+i]=1;O.lock[side]=1;FX('oops');const ep=EP,k=O.n;setTimeout(()=>{if(ep===EP&&S.sw&&S.sw.n===k){S.sw.lock[side]=0;push()}},1200)}};
+function swPanel(side,arr){const O=S.sw;return`<div class="swp ${side==='A'?'a':'b'} ${O.lock[side]?'lock':''}"><div class="hd">Team ${side}</div>${arr.map((w,i)=>{const k=side+':'+i;return`<div class="swc ${O.hit===k?'ok':''} ${O.bad[k]?'no':''}" onclick="act('swhit','${k}')"><img src="${(L.pics&&L.pics[w])||''}"></div>`}).join('')}${O.win===side?'<div class="swwin">⭐ +1</div>':''}</div>`}
+function swHTML(){const O=S.sw;
+ if(!O.call)return wsBar()+`<div class="cdw"><div class="swq">${esc(SW().head||'Swat race!')}</div><div class="swq" style="font-size:44px">One player from each team. Listen, then tap your side first!</div><div class="cdrk">\u{1F3C6}</div></div>`;
+ const q=O.win?`Team ${O.win}! ${esc((SW().say&&SW().say[O.call])||O.call)}`:(SW().q?esc(SW().q):'Listen!');
+ return wsBar()+`<div style="display:flex;flex-direction:column;align-items:center"><div class="swq">${q}</div><div class="sww">${swPanel('A',O.a)}${swPanel('B',O.b)}</div></div>`}
+function swCtl(B){const O=S.sw;return B(O.call?'Next call ▶':'First call','swnext','','y')+B('Say it again','swsay','','g')+wsBtns(B)+`<span class="lab">${O.win?'Winner stays on: Team '+O.win+'. ':''}Call ${O.n}${O.call&&VIEW==='teacher'?' · answer: <b>'+esc(O.call)+'</b>':''}</span>`}
+
+/* ---------- reveal: a zoomed-in photo slowly zooms out; first team to say the sentence scores ---------- */
+const RV=()=>L.reveal;
+GI.reveal=function(){wsLoad();S.rv={i:-1,t0:0,pe:null,ans:0,order:shf2(RV().items.map((_,j)=>j)),ox:50,oy:50};T(RV().intro||'What is it? Look carefully!');MD('think')};
+A.rvnext=()=>{const O=S.rv;const i=O.i+1;if(i>=O.order.length){nextSt(1);return}S.rv=Object.assign({},O,{i,t0:Date.now()+400,pe:null,ans:0,ox:20+Math.round(Math.random()*60),oy:25+Math.round(Math.random()*50)});T(RV().q||"What's the weather?");MD('think')};
+A.rvstop=()=>{const O=S.rv;if(O.i<0||O.ans)return;if(O.pe===null||O.pe===undefined){O.pe=Math.max(0,Date.now()-O.t0)}else{O.t0=Date.now()-O.pe;O.pe=null}};
+A.rvwin=t=>{const O=S.rv;if(O.i<0)return;const it=RV().items[O.order[O.i]];O.ans=1;O.pe=null;if(t)wsAdd(t,1);FX('good');MD('happy');T((t?'Team '+t+'! ':'')+it.say)};
+const rvEl=O=>O.pe!==null&&O.pe!==undefined?O.pe:Math.max(0,Date.now()-O.t0);
+function rvScale(O){if(O.ans)return 1;const d=(RV().dur||14)*1000;return Math.max(1,(RV().zoom||7)-((RV().zoom||7)-1)*Math.min(1,rvEl(O)/d))}
+function rvHTML(){const O=S.rv;
+ if(O.i<0)return wsBar()+`<div class="cdw"><div class="swq">${esc(RV().head||'Slow reveal!')}</div><div class="swq" style="font-size:44px">Look carefully. Put your hand up and say the sentence!</div><div class="cdrk">\u{1F50D}</div></div>`;
+ const it=RV().items[O.order[O.i]];
+ return wsBar()+`<div class="rvw"><div class="swq">${esc(RV().q||"What's the weather?")}</div><div class="rvb"><img class="rvimg" src="${it.img}" style="transform-origin:${O.ox}% ${O.oy}%;transform:scale(${rvScale(O).toFixed(3)})">${O.ans?`<div class="rvans">${esc(it.say)}</div>`:''}</div><div class="sxdots">${O.order.map((_,j)=>`<i class="${j===O.i?'on':''}"></i>`).join('')}</div></div>`}
+function rvCtl(B){const O=S.rv;const it=O.i>=0?RV().items[O.order[O.i]]:null;return B(O.i<0?'Start: first photo':'Next photo ▶','rvnext','','y')+(O.i>=0&&!O.ans?B(O.pe!==null&&O.pe!==undefined?'Carry on zooming':'Pause (hand up!)','rvstop','','g')+B('Team A got it','rvwin','A','o')+B('Team B got it','rvwin','B','o')+B('Show answer','rvwin','','g'):'')+`<span class="lab">${it&&VIEW==='teacher'?'Answer: <b>'+esc(it.say)+'</b>':''}</span>`}
+setInterval(()=>{try{if(cur().res!=='reveal'||!S.rv||S.rv.i<0)return;const s=rvScale(S.rv);document.querySelectorAll('.rvimg').forEach(e=>e.style.transform='scale('+s.toFixed(3)+')')}catch(e){}},120);
+
+/* ---------- score: today's points and the week total ---------- */
+GI.score=function(){wsLoad();const a=S.ws.ta,b=S.ws.tb;T(a===b?"It's a draw! Well done, everyone!":'Team '+(a>b?'A':'B')+' wins today! Well done, everyone!');FX('win');MD('happy')};
+function scHTML(){wsLoad();const W=S.ws,la=W.ta>W.tb,lb=W.tb>W.ta;return`<div class="scw"><div class="t">${W.ta===W.tb?"It's a draw!":'Team '+(la?'A':'B')+' wins today!'}</div><div class="scr"><div class="a ${la?'lead':''}"><div class="l">Team A</div><div class="n">${W.ta}</div><div class="w">This week: ${W.A}</div></div><div class="b ${lb?'lead':''}"><div class="l">Team B</div><div class="n">${W.tb}</div><div class="w">This week: ${W.B}</div></div></div></div>`}
+function scCtl(B){return B('Say the winner','scsay','','y')+wsBtns(B)+B('Reset the week (new topic)','wsreset','','g')+`<span class="lab">The week total is saved on this laptop.</span>`}
+A.scsay=()=>{GI.score()};
+
 /* ---------- wiring ---------- */
-const R={thumbs:thHTML,countdown:cdHTML},CT={thumbs:thCtl,countdown:cdCtl};
-GB.thumbs=[['Show answer','threv'],['Next','thn',1]];GB.countdown=[['Start','cdstart']];
-DATA.RES_NAME.thumbs='Safe or not safe?';DATA.RES_NAME.countdown='Rocket countdown';
-const _sh=stageHTML;stageHTML=function(){const r=SR();if(R[r]){if(r==='thumbs'&&!S.th)GI.thumbs();if(r==='countdown'&&!S.cd)GI.countdown();return scene()+clouds()+prog()+`<div class="main">${R[r]()}</div>`}return _sh()};
+const R={thumbs:thHTML,countdown:cdHTML,swat:swHTML,reveal:rvHTML,score:scHTML},CT={thumbs:thCtl,countdown:cdCtl,swat:swCtl,reveal:rvCtl,score:scCtl};
+GB.thumbs=[['Show answer','threv'],['Next','thn',1]];GB.countdown=[['Start','cdstart']];GB.swat=[['Next call','swnext']];GB.reveal=[['Next photo','rvnext']];GB.score=[];
+DATA.RES_NAME.thumbs='Safe or not safe?';DATA.RES_NAME.countdown='Rocket countdown';DATA.RES_NAME.swat='Swat race';DATA.RES_NAME.reveal='Slow reveal';DATA.RES_NAME.score='Team scores';
+const _sh=stageHTML;stageHTML=function(){const r=SR();if(R[r]){if(r==='thumbs'&&!S.th)GI.thumbs();if(r==='countdown'&&!S.cd)GI.countdown();if(r==='swat'&&!S.sw)GI.swat();if(r==='reveal'&&!S.rv)GI.reveal();return scene()+clouds()+prog()+`<div class="main">${R[r]()}</div>`}return _sh()};
 const _ctl=ctl;ctl=function(){const r=SR();if(CT[r]){const B=(t,a,p,c)=>`<button class="b ${c||''}" onclick="act('${a}'${p!==undefined&&p!==''?','+JSON.stringify(p).replace(/"/g,"&quot;"):''})">${t}</button>`;$('ctl').innerHTML=CT[r](B);return}_ctl()};
-const NEED={th:'thumbs',cd:'countdown'};
-const _act=act;act=function(a,p,fromNet){if(A[a]){if(VIEW==='student'){send({type:'act',a,p});return}const need=NEED[(a.match(/^(th|cd)/)||[])[1]];if(need&&cur().res!==need)return;A[a](p);push();return}if(a==='goto'){EP++;cdStop()}return _act(a,p,fromNet)};
+const NEED={th:'thumbs',cd:'countdown',sw:'swat',rv:'reveal'};
+const _act=act;act=function(a,p,fromNet){if(A[a]){if(VIEW==='student'){send({type:'act',a,p});return}const need=NEED[(a.match(/^(th|cd|sw|rv)/)||[])[1]];if(need&&cur().res!==need)return;A[a](p);push();return}if(a==='goto'){EP++;cdStop()}return _act(a,p,fromNet)};
+const _mount=mount;mount=function(root){_mount(root);try{if(R[SR()]&&MV)MV.style.display='none'}catch(e){}};
 const _draw=draw;draw=function(){const r=SR(),root=VIEW==='student'?$('sv'):$('pv');
  if(r==='countdown'&&root&&S.cd&&S.cd.go){const k=S.st+'/go/'+S.cd.k;if(root.dataset.cdk===k&&root.querySelector('.cdv video')){if(VIEW==='teacher'){stHL();ctl()}return}_draw();root.dataset.cdk=k;return}
  if(root)root.dataset.cdk='';_draw()};
