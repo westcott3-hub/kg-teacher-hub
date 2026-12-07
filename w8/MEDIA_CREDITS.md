@@ -9,12 +9,13 @@ Lessons: w8_weather (Tue, The Weather), w8_daynight (Wed, Day and Night), w8_sto
 - hotseason: Ketut Subiyanto, /photo/4881010 · rainyseason: Th2city Santana, /photo/15617018 · coolseason: icon0 com, /photo/733095
 - flood: Connor Scott McManus, /photo/13865772 · lightning: alejandro penner, /photo/8964499 · rocket: Pixabay, /photo/73871
 - safe_window: Heidi Daniëls, /photo/29652624 · safe_hand: Fawaz Onakoya, /photo/38348527 · bad_flood: masudar rahman, /photo/34946123 · bad_tree: Kemal Christian Catovic, /photo/1681437
+- astronaut: Pixabay (NASA spacewalk), pexels.com/photo/2152
 - rainbow.jpg: frame from the rainbow clip below
 
 ## Video clips (Pexels licence) – w8/real/real-*.mp4, 6 s, 960x540, no audio
 - lightning: Pixabay, pexels.com/video/855936 · rocket: Pixabay, /video/854259 (from 15.5 s) · rainbow: Zuzanna Musial, /video/1376642
 - flood: Somogro Bangladesh, /video/38505710 · kite: Wendy Laplume, /video/4169287 · hot: Engin Akyurt, /video/5131099
-- sleep: cottonbro studio, /video/6670286 · school: Pressmaster, /video/3191109
+- sleep: cottonbro studio, /video/6670286 · school: Pressmaster, /video/3191109 · astronaut: T Leish, /video/5264491
 
 ## Sounds (Wikimedia Commons) – w8/sound
 - birds.mp3 – "Birdsong Bourne Woods 2020-04-27 0722.mp3", Robert EA Harvey, CC BY-SA 4.0 (6 s cut)
@@ -28,5 +29,11 @@ Lessons: w8_weather (Tue, The Weather), w8_daynight (Wed, Day and Night), w8_sto
 ## YouTube
 Songs play from YouTube links only; new IDs checked with YouTube oEmbed on 6 Dec 2026 (LFrKYjrIDs8 Rain Rain Go Away; rD6FRDd9Hew, yCjJyiqpAuU, vcUyDAO1Fk0, tbbKjDjMDok).
 
+## Printed cards
+- W8_photo_cards.pdf: 10 A4 landscape photo cards (sun, moon, stars, rainbow, rocket, astronaut, storm, flood, lightning, rain) made from the photos above, for the Jump on it relays.
+
 ## Chants
-Text chants (stage "chant") for now. Gemini music chants to be added after Gary approves them by ear.
+Call-and-response text chants (stage "chant"), lyrics agreed with Gary 7 Dec. Gemini sung versions to follow after Gary approves them by ear.
+
+## Rebuild 7 Dec 2026
+Question-led design, new words per lesson, Team A vs Team B scoreboard (w8/stages.js: swat, reveal, caller, score), research notes in the session summary.

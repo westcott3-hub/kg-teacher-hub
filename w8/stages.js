@@ -44,8 +44,8 @@ A.thsay=()=>{const it=thIt();T(S.th.rev?it.say:(TH().q||'Safe or not safe?'))};
 function thHTML(){const it=thIt(),O=S.th,n=TH().items.length;
  const dots=`<div class="sxdots">${TH().items.map((_,j)=>`<i class="${j===O.i?'on':''}"></i>`).join('')}</div>`;
  const badge=O.rev?`<div class="thb ${it.ok?'ok':'no'}"><div class="ic">${it.ok?'\u{1F44D}':'\u{1F44E}'}</div><div class="tx">${it.ok?'Safe!':'Not safe!'}</div></div>`:'';
- return`<div class="thw"><div class="thq">${esc(TH().q||'Safe or not safe?')}</div><div class="thp" onclick="act('thsay')"><img class="bgb" src="${it.img}"><img class="fg" src="${it.img}">${badge}</div>${O.rev?`<div class="thcap">${esc(it.say)}</div>`:`<div class="thr"><div>\u{1F44D}</div><div>\u{1F44E}</div></div>`}${dots}</div>`}
-function thCtl(B){const O=S.th,n=TH().items.length;return B('&#9664; Back','thn',-1,'g')+(O.rev?B('Say it','thsay','','o'):B('Show answer','threv','','y'))+B(O.i<n-1?'Next &#9654;':'Done','thn',1,O.rev?'y':'g')+`<span class="lab">${O.i+1} / ${n} · ${O.rev?'':'Thumbs up = safe, thumbs down = not safe'}</span>`}
+ return wsBar()+`<div class="thw"><div class="thq">${esc(TH().q||'Safe or not safe?')}</div><div class="thp" onclick="act('thsay')"><img class="bgb" src="${it.img}"><img class="fg" src="${it.img}">${badge}</div>${O.rev?`<div class="thcap">${esc(it.say)}</div>`:`<div class="thr"><div>\u{1F44D}</div><div>\u{1F44E}</div></div>`}${dots}</div>`}
+function thCtl(B){const O=S.th,n=TH().items.length;return B('&#9664; Back','thn',-1,'g')+(O.rev?B('Say it','thsay','','o'):B('Show answer','threv','','y'))+B(O.i<n-1?'Next &#9654;':'Done','thn',1,O.rev?'y':'g')+wsBtns(B)+`<span class="lab">${O.i+1} / ${n} · ${O.rev?'':'Thumbs up = safe, thumbs down = not safe'}</span>`}
 
 /* ---------- countdown: rocket ---------- */
 const CD=()=>L.countdown;
@@ -63,7 +63,7 @@ function cdHTML(){const O=S.cd;
 function cdCtl(B){const O=S.cd;return B(O.n===null||O.go?'Start countdown':'Counting...','cdstart','','y')+B('Blast off now','cdgo','','o')+B('Again','cdreset','','g')+`<span class="lab">Children crouch, count 10 to 1 with the screen, then jump.</span>`}
 
 /* Week 8 lessons only: smaller card word so longer words (WEATHER, LIGHTNING) fit */
-try{if(/^w8_/.test(new URLSearchParams(location.search).get('t')||''))document.head.insertAdjacentHTML('beforeend','<style>.sxc .w{font-size:150px;-webkit-text-stroke:16px #B91C1C}.sxc .tx{max-width:860px}</style>')}catch(e){}
+try{if(/^w8_/.test(new URLSearchParams(location.search).get('t')||''))document.head.insertAdjacentHTML('beforeend','<style>.sxc .w{font-size:150px;-webkit-text-stroke:16px #B91C1C}.sxc .tx{max-width:860px}.panel{padding:14px 44px!important;max-width:1560px}.cline{font-size:46px!important;-webkit-text-stroke:7px var(--ink)!important;line-height:1.15!important;margin:4px 0!important}.cline small{font-size:24px!important}.thp{width:800px!important;height:450px!important}.thr div{width:130px!important;height:130px!important;font-size:86px!important}.thq{font-size:56px!important}.thw{gap:10px!important}</style>')}catch(e){}
 /* ---------- team scoreboard (Team A vs Team B, carried across the week on the teacher laptop) ---------- */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .wsb{position:absolute;top:120px;left:22px;z-index:9;display:flex;flex-direction:column;gap:10px}
@@ -136,19 +136,31 @@ function rvCtl(B){const O=S.rv;const it=O.i>=0?RV().items[O.order[O.i]]:null;ret
 setInterval(()=>{try{if(cur().res!=='reveal'||!S.rv||S.rv.i<0)return;const s=rvScale(S.rv);document.querySelectorAll('.rvimg').forEach(e=>e.style.transform='scale('+s.toFixed(3)+')')}catch(e){}},120);
 
 /* ---------- score: today's points and the week total ---------- */
-GI.score=function(){wsLoad();const a=S.ws.ta,b=S.ws.tb;T(a===b?"It's a draw! Well done, everyone!":'Team '+(a>b?'A':'B')+' wins today! Well done, everyone!');FX('win');MD('happy')};
-function scHTML(){wsLoad();const W=S.ws,la=W.ta>W.tb,lb=W.tb>W.ta;return`<div class="scw"><div class="t">${W.ta===W.tb?"It's a draw!":'Team '+(la?'A':'B')+' wins today!'}</div><div class="scr"><div class="a ${la?'lead':''}"><div class="l">Team A</div><div class="n">${W.ta}</div><div class="w">This week: ${W.A}</div></div><div class="b ${lb?'lead':''}"><div class="l">Team B</div><div class="n">${W.tb}</div><div class="w">This week: ${W.B}</div></div></div></div>`}
+GI.score=function(){wsLoad();const a=S.ws.ta,b=S.ws.tb,W=S.ws;T(L.weekEnd?(W.A===W.B?"It's a draw this week! Well done, everyone!":'Team '+(W.A>W.B?'A':'B')+' wins the week! Well done, everyone!'):(a===b?"It's a draw! Well done, everyone!":'Team '+(a>b?'A':'B')+' wins today! Well done, everyone!'));FX('win');MD('happy')};
+function scHTML(){wsLoad();const W=S.ws,la=W.ta>W.tb,lb=W.tb>W.ta;const wk=L.weekEnd?(W.A===W.B?"It's a draw this week!":'Team '+(W.A>W.B?'A':'B')+' wins the week! \u{1F3C6}'):'';return`<div class="scw">${wk?`<div class="t" style="background:#FFC83D">${wk}</div>`:''}<div class="t">${W.ta===W.tb?"It's a draw today!":'Team '+(la?'A':'B')+' wins today!'}</div><div class="scr"><div class="a ${la?'lead':''}"><div class="l">Team A</div><div class="n">${W.ta}</div><div class="w">This week: ${W.A}</div></div><div class="b ${lb?'lead':''}"><div class="l">Team B</div><div class="n">${W.tb}</div><div class="w">This week: ${W.B}</div></div></div></div>`}
 function scCtl(B){return B('Say the winner','scsay','','y')+wsBtns(B)+B('Reset the week (new topic)','wsreset','','g')+`<span class="lab">The week total is saved on this laptop.</span>`}
 A.scsay=()=>{GI.score()};
 
+/* ---------- caller: relay with printed floor cards. Cloud calls a word, children race to jump on the card, teacher scores ---------- */
+const CL=()=>L.caller;
+document.head.insertAdjacentHTML('beforeend',`<style>.clw{display:flex;flex-direction:column;align-items:center;gap:16px}.clp{width:760px;height:430px;border-radius:34px;overflow:hidden;border:12px solid #fff;box-shadow:0 18px 0 #9ec9ea;background:#fff}.clp img{width:100%;height:100%;object-fit:cover}.clq{font:700 220px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:20px #16324F;paint-order:stroke fill}</style>`);
+GI.caller=function(){wsLoad();S.cr={w:null,rev:0,n:0};T(CL().intro||'Line up in your teams!');MD('think')};
+A.clnext=()=>{const W=CL().words,O=S.cr;let w;do{w=W[Math.floor(Math.random()*W.length)]}while(W.length>1&&w===O.w);S.cr={w,rev:0,n:O.n+1};T((CL().say&&CL().say[w])||w);MD('windy')};
+A.clsay=()=>{const O=S.cr;if(O.w)T((CL().say&&CL().say[O.w])||O.w)};
+A.clrev=()=>{const O=S.cr;if(!O.w)return;O.rev=1;FX('good');MD('happy')};
+function clHTML(){const O=S.cr;
+ if(!O.w)return wsBar()+`<div class="cdw"><div class="swq">${esc(CL().head||'Jump on it!')}</div><div class="swq" style="font-size:44px">${esc(CL().how||'Cards on the floor. One player from each team. Listen, then jump on the right card!')}</div><div class="cdrk">\u{1F998}</div></div>`;
+ return wsBar()+`<div class="clw"><div class="swq">${O.rev?esc((CL().say&&CL().say[O.w])||O.w):'Listen... jump!'}</div>${O.rev?`<div class="clp"><img src="${(L.pics&&L.pics[O.w])||''}"></div>`:'<div class="clq">?</div>'}</div>`}
+function clCtl(B){const O=S.cr;return B(O.w?'Next call ▶':'First call','clnext','','y')+B('Say it again','clsay','','g')+B('Show the picture','clrev','','o')+wsBtns(B)+`<span class="lab">Call ${O.n}${O.w&&VIEW==='teacher'?' · <b>'+esc(O.w)+'</b>':''}</span>`}
+
 /* ---------- wiring ---------- */
-const R={thumbs:thHTML,countdown:cdHTML,swat:swHTML,reveal:rvHTML,score:scHTML},CT={thumbs:thCtl,countdown:cdCtl,swat:swCtl,reveal:rvCtl,score:scCtl};
-GB.thumbs=[['Show answer','threv'],['Next','thn',1]];GB.countdown=[['Start','cdstart']];GB.swat=[['Next call','swnext']];GB.reveal=[['Next photo','rvnext']];GB.score=[];
-DATA.RES_NAME.thumbs='Safe or not safe?';DATA.RES_NAME.countdown='Rocket countdown';DATA.RES_NAME.swat='Swat race';DATA.RES_NAME.reveal='Slow reveal';DATA.RES_NAME.score='Team scores';
-const _sh=stageHTML;stageHTML=function(){const r=SR();if(R[r]){if(r==='thumbs'&&!S.th)GI.thumbs();if(r==='countdown'&&!S.cd)GI.countdown();if(r==='swat'&&!S.sw)GI.swat();if(r==='reveal'&&!S.rv)GI.reveal();return scene()+clouds()+prog()+`<div class="main">${R[r]()}</div>`}return _sh()};
+const R={thumbs:thHTML,countdown:cdHTML,swat:swHTML,reveal:rvHTML,score:scHTML,caller:clHTML},CT={thumbs:thCtl,countdown:cdCtl,swat:swCtl,reveal:rvCtl,score:scCtl,caller:clCtl};
+GB.thumbs=[['Show answer','threv'],['Next','thn',1]];GB.countdown=[['Start','cdstart']];GB.swat=[['Next call','swnext']];GB.reveal=[['Next photo','rvnext']];GB.score=[];GB.caller=[['Next call','clnext'],['Show','clrev']];
+DATA.RES_NAME.thumbs='Safe or not safe?';DATA.RES_NAME.countdown='Rocket countdown';DATA.RES_NAME.swat='Swat race';DATA.RES_NAME.reveal='Slow reveal';DATA.RES_NAME.score='Team scores';DATA.RES_NAME.caller='Jump on it (cards)';
+const _sh=stageHTML;stageHTML=function(){const r=SR();if(R[r]){if(r==='thumbs'&&!S.th)GI.thumbs();if(r==='countdown'&&!S.cd)GI.countdown();if(r==='swat'&&!S.sw)GI.swat();if(r==='reveal'&&!S.rv)GI.reveal();if(r==='caller'&&!S.cr)GI.caller();return scene()+clouds()+prog()+`<div class="main">${R[r]()}</div>`}return _sh()};
 const _ctl=ctl;ctl=function(){const r=SR();if(CT[r]){const B=(t,a,p,c)=>`<button class="b ${c||''}" onclick="act('${a}'${p!==undefined&&p!==''?','+JSON.stringify(p).replace(/"/g,"&quot;"):''})">${t}</button>`;$('ctl').innerHTML=CT[r](B);return}_ctl()};
-const NEED={th:'thumbs',cd:'countdown',sw:'swat',rv:'reveal'};
-const _act=act;act=function(a,p,fromNet){if(A[a]){if(VIEW==='student'){send({type:'act',a,p});return}const need=NEED[(a.match(/^(th|cd|sw|rv)/)||[])[1]];if(need&&cur().res!==need)return;A[a](p);push();return}if(a==='goto'){EP++;cdStop()}return _act(a,p,fromNet)};
+const NEED={th:'thumbs',cd:'countdown',sw:'swat',rv:'reveal',cl:'caller'};
+const _act=act;act=function(a,p,fromNet){if(A[a]){if(VIEW==='student'){send({type:'act',a,p});return}const need=NEED[(a.match(/^(th|cd|sw|rv|cl)/)||[])[1]];if(need&&cur().res!==need)return;A[a](p);push();return}if(a==='goto'){EP++;cdStop()}return _act(a,p,fromNet)};
 const _mount=mount;mount=function(root){_mount(root);try{if(R[SR()]&&MV)MV.style.display='none'}catch(e){}};
 const _draw=draw;draw=function(){const r=SR(),root=VIEW==='student'?$('sv'):$('pv');
  if(r==='countdown'&&root&&S.cd&&S.cd.go){const k=S.st+'/go/'+S.cd.k;if(root.dataset.cdk===k&&root.querySelector('.cdv video')){if(VIEW==='teacher'){stHL();ctl()}return}_draw();root.dataset.cdk=k;return}
