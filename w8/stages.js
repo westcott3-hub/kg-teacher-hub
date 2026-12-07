@@ -166,3 +166,21 @@ const _draw=draw;draw=function(){const r=SR(),root=VIEW==='student'?$('sv'):$('p
  if(r==='countdown'&&root&&S.cd&&S.cd.go){const k=S.st+'/go/'+S.cd.k;if(root.dataset.cdk===k&&root.querySelector('.cdv video')){if(VIEW==='teacher'){stHL();ctl()}return}_draw();root.dataset.cdk=k;return}
  if(root)root.dataset.cdk='';_draw()};
 })();
+
+/* Week 8 only (7 Dec review): Day or night? match and Simon says feed the Team A / B week scoreboard */
+(function(){
+if(typeof L==='undefined'||typeof S==='undefined')return;
+let w8=false;try{w8=/^w8_/.test(new URLSearchParams(location.search).get('t')||'')}catch(e){}
+if(!w8)return;
+const WK='kgW8score';
+const add=(t,n)=>{let o={A:0,B:0};try{const j=JSON.parse(localStorage.getItem(WK)||'{}');o={A:+j.A||0,B:+j.B||0}}catch(e){}
+ o[t]=Math.max(0,o[t]+n);try{localStorage.setItem(WK,JSON.stringify(o))}catch(e){}
+ if(S.ws){S.ws.A=o.A;S.ws.B=o.B;if(t==='A')S.ws.ta+=n;else S.ws.tb+=n}else S.ws={A:o.A,B:o.B,ta:t==='A'?n:0,tb:t==='B'?n:0}};
+const _act=act;act=function(a,p,fromNet){
+ if((a==='pmL'||a==='pmR')&&VIEW==='teacher'){const O=S.pm,b=O&&O.teams&&O.sc?O.sc.slice():null;const r=_act(a,p,fromNet);const N=S.pm;
+  if(b&&N&&N.sc){if(N.sc[0]>b[0])add('A',N.sc[0]-b[0]);if(N.sc[1]>b[1])add('B',N.sc[1]-b[1])}return r}
+ return _act(a,p,fromNet)};
+const _ctl=ctl;ctl=function(){_ctl();try{if(SR()==='touchme'&&VIEW==='teacher'){const c=$('ctl');if(c&&!c.querySelector('[data-w8ws]'))c.insertAdjacentHTML('beforeend',
+ `<button class="b o" data-w8ws onclick="act('wsp','A')">+1 Team A</button><button class="b o" data-w8ws onclick="act('wsp','B')">+1 Team B</button>`)}}catch(e){}};
+GB.touchme=(GB.touchme||[]).concat([['+1 Team A','wsp','A'],['+1 Team B','wsp','B']]);
+})();

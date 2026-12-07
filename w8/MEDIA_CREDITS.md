@@ -38,3 +38,8 @@ Songs play from YouTube links only; new IDs checked with YouTube oEmbed on 6 Dec
 
 ## Rebuild 7 Dec 2026
 Question-led design, new words per lesson, Team A vs Team B scoreboard (w8/stages.js: swat, reveal, caller, score), research notes in the session summary.
+
+## Review fixes 7 Dec 2026
+- New Pexels photos (Pexels licence): thunder (dark clouds, no lightning, so Tuesday's "thunder" no longer uses Friday's storm photo): Enrique, pexels.com/photo/32637595 · owl (night item in Day or night?, replaces brushing teeth): Derek Keats, /photo/32617503 · safe_family (Is it safe?, replaces safe_hand, which shows a flooded street): Alena Darmel, /photo/7642091
+- safe_hand.jpg is no longer used (kept, not deleted).
+- W8_checklist.pdf: printable goodbye-check sheet (blank names, 40 rows), made for these lessons.
