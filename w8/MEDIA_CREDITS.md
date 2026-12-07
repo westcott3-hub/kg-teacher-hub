@@ -43,3 +43,7 @@ Question-led design, new words per lesson, Team A vs Team B scoreboard (w8/stage
 - New Pexels photos (Pexels licence): thunder (dark clouds, no lightning, so Tuesday's "thunder" no longer uses Friday's storm photo): Enrique, pexels.com/photo/32637595 · owl (night item in Day or night?, replaces brushing teeth): Derek Keats, /photo/32617503 · safe_family (Is it safe?, replaces safe_hand, which shows a flooded street): Alena Darmel, /photo/7642091
 - safe_hand.jpg is no longer used (kept, not deleted).
 - W8_checklist.pdf: printable goodbye-check sheet (blank names, 40 rows), made for these lessons.
+
+## Look-and-feel fixes 7 Dec 2026 (second pass)
+- sunny (photo, clear beach day): Nothing Ahead, pexels.com/photo/20108081 · sunny.mp4: Pexels video 7850096 (children on a sunny beach, 6 s, 960x540, no audio). Replace the old sunny photo/clip (sun behind big clouds, too close to "cloudy").
+- sun (photo, sun high in a blue sky): Tuğba, pexels.com/photo/27679978 · sun.mp4: Pexels video 14158723 (sun through leaves, 6 s, 960x540, no audio). Replace sky/media/real/real-sun (a sunset, which reads as evening in Day or night?). sky/ files are unchanged; only the Week 8 lessons use the new ones.

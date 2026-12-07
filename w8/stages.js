@@ -113,7 +113,7 @@ A.swsay=()=>{const O=S.sw;if(O.call)T((SW().say&&SW().say[O.call])||O.call)};
 A.swhit=p=>{const O=S.sw;if(!O.call||O.win)return;const [side,i]=String(p).split(':');if(O.lock[side])return;const w=(side==='A'?O.a:O.b)[+i];
  if(w===O.call){O.win=side;O.hit=side+':'+i;wsAdd(side,1);FX('good');MD('happy');T('Team '+side+'! '+((SW().say&&SW().say[w])||w))}
  else{O.bad[side+':'+i]=1;O.lock[side]=1;FX('oops');const ep=EP,k=O.n;setTimeout(()=>{if(ep===EP&&S.sw&&S.sw.n===k){S.sw.lock[side]=0;push()}},1200)}};
-function swPanel(side,arr){const O=S.sw;return`<div class="swp ${side==='A'?'a':'b'} ${O.lock[side]?'lock':''}"><div class="hd">Team ${side}</div>${arr.map((w,i)=>{const k=side+':'+i;return`<div class="swc ${O.hit===k?'ok':''} ${O.bad[k]?'no':''}" onclick="act('swhit','${k}')"><img src="${(L.pics&&L.pics[w])||''}"></div>`}).join('')}${O.win===side?'<div class="swwin">⭐ +1</div>':''}</div>`}
+function swPanel(side,arr){const O=S.sw;return`<div class="swp ${side==='A'?'a':'b'} ${O.lock[side]?'lock':''}"><div class="hd">Team ${side}</div>${arr.map((w,i)=>{const k=side+':'+i;return`<div class="swc ${O.hit===k?'ok':''} ${O.bad[k]?'no':''}" onpointerdown="event.preventDefault();act('swhit','${k}')" style="touch-action:none"><img src="${(L.pics&&L.pics[w])||''}"></div>`}).join('')}${O.win===side?'<div class="swwin">⭐ +1</div>':''}</div>`}
 function swHTML(){const O=S.sw;
  if(!O.call)return wsBar()+`<div class="cdw"><div class="swq">${esc(SW().head||'Swat race!')}</div><div class="swq" style="font-size:44px">One player from each team. Listen, then tap your side first!</div><div class="cdrk">\u{1F3C6}</div></div>`;
  const q=O.win?`Team ${O.win}! ${esc((SW().say&&SW().say[O.call])||O.call)}`:(SW().q?esc(SW().q):'Listen!');
@@ -183,4 +183,7 @@ const _act=act;act=function(a,p,fromNet){
 const _ctl=ctl;ctl=function(){_ctl();try{if(SR()==='touchme'&&VIEW==='teacher'){const c=$('ctl');if(c&&!c.querySelector('[data-w8ws]'))c.insertAdjacentHTML('beforeend',
  `<button class="b o" data-w8ws onclick="act('wsp','A')">+1 Team A</button><button class="b o" data-w8ws onclick="act('wsp','B')">+1 Team B</button>`)}}catch(e){}};
 GB.touchme=(GB.touchme||[]).concat([['+1 Team A','wsp','A'],['+1 Team B','wsp','B']]);
+const _sh=stageHTML;stageHTML=function(){const h=_sh();try{if(SR()==='intro'){let o={A:0,B:0};try{const j=JSON.parse(localStorage.getItem(WK)||'{}');o={A:+j.A||0,B:+j.B||0}}catch(e){}
+ if(o.A+o.B>0){const lead=o.A===o.B?'Who will win today?':'Team '+(o.A>o.B?'A':'B')+' is winning. Who wins today?';return h+`<div class="wsb w8wk"><span class="a">Team A ⭐ ${o.A}</span><span class="b">Team B ⭐ ${o.B}</span><span class="q">${lead}</span></div>`}}}catch(e){}return h};
+document.head.insertAdjacentHTML('beforeend','<style>.wsb.w8wk{top:auto;bottom:22px;left:22px;gap:6px}.wsb.w8wk span{font-size:28px;padding:1px 18px}.wsb.w8wk .q{font-size:22px;color:#16324F}</style>');
 })();

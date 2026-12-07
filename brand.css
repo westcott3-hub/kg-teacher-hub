@@ -84,3 +84,5 @@
 @media(max-width:900px),(max-height:500px){#cls.full.noctl #snav{left:60px!important}}
 /* Short laptop screens (1366x768): keep the Start button above the motto bar */
 @media (max-height:820px){#start{gap:4px!important;padding-top:14px!important}#start video{max-height:13vh!important}#start h1{font-size:clamp(40px,7vw,64px)!important}#start ul{font-size:15px!important;line-height:1.4!important;margin:4px 0!important}#start p{margin:4px 0!important}}
+/* YouTube stages: the song name is already in the Choose a video bar; the title under the video ran into the motto bar (7 Dec 2026) */
+.main:has(iframe) .t2{display:none}

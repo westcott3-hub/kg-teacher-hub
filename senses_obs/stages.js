@@ -99,12 +99,12 @@ function sxLand(){const it=sxNow();if(!it)return;
 GI.sx=function(){S.sx={i:0,rev:0,k:(S.sx?S.sx.k:0)+1};sxLand()};
 function sxHTML(){const st=cur(),it=sxNow(),n=st.seq.length,i=S.sx.i;
  const dots=`<div class="sxdots">${st.seq.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`;
- if(it.t==='card')return`<div class="sxc" onclick="act('sxsay')"><div class="ph"><img src="${img(it.pic)}"></div><div class="tx"><div class="q">${it.pre||'Now... our'}</div><div class="w">${it.word}!</div><div class="e">${EMO[it.part]||''}</div></div></div>${dots}`;
+ if(it.t==='card')return`<div class="sxc" onclick="act('sxsay')"><div class="ph"><img src="${img(it.pic)}"></div><div class="tx"><div class="q">${it.pre||'Now... our'}</div><div class="w">${/[!?.]$/.test(it.word)?it.word:it.word+'!'}</div><div class="e">${EMO[it.part]||''}</div></div></div>${dots}`;
  if(it.mys&&!S.sx.rev)return`<div class="sxmy"><div class="big">${EMO.ears}</div><div class="t">Listen! What is it?</div><div><button onclick="event.stopPropagation();act('sxsnd')">&#9654; Play sound</button><button onclick="event.stopPropagation();act('sxrev')">Show it!</button></div></div>${dots}`;
  const useV=it.vid&&(!it.img||S.sx.v);const ph=it.img||img(it.w);const src=useV?`<video class="sxv" src="${it.vid}" autoplay muted loop playsinline preload="auto"></video>`:`<img class="bgb" src="${ph}"><img class="fg" src="${ph}">`;
  const part=st.seq.slice(0,i+1).reverse().find(x=>x.t==='card');
  const fc=it.face?`<div class="fc">${FACE[it.face]}</div>`:'';
- return`<div class="sxm" onclick="act('sxsay')">${src}${part?`<div class="chip">${EMO[part.part]||''} ${part.part}</div>`:''}${fc}</div><div class="sxcap">${esc(it.say)}</div>${dots}`}
+ return`<div class="sxm" onclick="act('sxsay')">${src}${(()=>{const ch=it.chip!==undefined?it.chip:(L.chipItem?((EMO[it.w]||'')+' '+it.w):(part?(EMO[part.part]||'')+' '+part.part:''));return ch?`<div class="chip">${ch}</div>`:''})()}${fc}</div><div class="sxcap">${esc(it.say)}</div>${dots}`}
 function sxCtl(B){const st=cur(),it=sxNow(),i=S.sx.i,n=st.seq.length;
  return B('&#9664; Back','sxn',-1,'g')+(it.mys&&!S.sx.rev?B('Play sound','sxsnd','','o')+B('Show it!','sxrev','','y'):B('Say it','sxsay','','o')+(it.snd?B('Play sound','sxsnd','','g'):'')+(it.vid&&it.img?B(S.sx.v?'Show photo':'Play video','sxvid','','g'):''))+B(i<n-1?'Next &#9654;':'Done','sxn',1,i<n-1?'y':'g')+`<span class="lab">${i+1} / ${n}</span>`}
 const A={};
