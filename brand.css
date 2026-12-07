@@ -86,3 +86,19 @@
 @media (max-height:820px){#start{gap:4px!important;padding-top:14px!important}#start video{max-height:13vh!important}#start h1{font-size:clamp(40px,7vw,64px)!important}#start ul{font-size:15px!important;line-height:1.4!important;margin:4px 0!important}#start p{margin:4px 0!important}}
 /* YouTube stages: the song name is already in the Choose a video bar; the title under the video ran into the motto bar (7 Dec 2026) */
 .main:has(iframe) .t2,.main:has(video) > .t2,.main:has(video) .t2{display:none}
+
+/* ===== UX pass 5 (7 Dec 2026): lesson buttons always on screen in full screen - a bar across the top, no gear drawer ===== */
+#cls.full{flex-direction:column!important;justify-content:flex-start!important;gap:0!important}
+#cls.full #pv{margin:auto!important}
+#cls.full #ctlbtn,#cls.full #ctlhd{display:none!important}
+#cls.full:not(.noctl) #ctl{order:-1!important;display:flex!important;position:relative!important;flex:none!important;width:100%!important;box-sizing:border-box;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px!important;padding:8px 12px!important;margin:0!important;max-height:none!important;overflow:visible!important;background:#16324F!important;border:0!important;border-bottom:3px solid #FFD23F!important;box-shadow:none!important;z-index:12!important;animation:none!important;inset:auto!important}
+#cls.full:not(.noctl) #ctl .b{width:auto!important;margin:0!important;font-size:17px!important;padding:9px 16px!important;min-height:46px!important;text-align:center!important;border-radius:14px!important}
+#cls.full:not(.noctl) #ctl .lab{display:inline!important;color:#fff!important;font-size:14px!important}
+#cls.full:not(.noctl) #ctl .mpbtn,#cls.full:not(.noctl) #ctl select{width:auto!important;max-width:40vw!important;font-size:16px!important}
+#cls.full:not(.noctl) #ctl a{color:#FFD23F!important;font-size:15px!important}
+#cls.full #snav{left:88px!important}
+@media(max-width:900px),(max-height:500px){
+ #cls.full:not(.noctl) #ctl{padding:4px 8px!important;gap:6px!important}
+ #cls.full:not(.noctl) #ctl .b{font-size:13px!important;padding:5px 9px!important;min-height:32px!important;border-radius:10px!important}
+ #cls.full:not(.noctl) #ctl .lab{display:none!important}
+ #cls.full #snav{left:60px!important}}
