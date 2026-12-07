@@ -1595,7 +1595,20 @@ const WEEK_TOPICS={
     17:"JKL Story & Review",
     18:"Review 2 — GHIJKL Song & Game",
     19:"Revision & Phonics Activities",
-    20:"Final Phonics Assessment"
+    20:"Final Phonics Assessment",
+    // Semester 2 (internal weeks 28-39). " | " = 1st | 2nd Phonics lesson of the week (K1A: Wed P6 | Fri P5). Book (OPW1) finished by Wk 16; Wk 17 spare.
+    28:"Letter S (pp. 64–65) | Letter T (pp. 66–67)",
+    29:"Christmas week: Ss and Tt games (no new letter; K1A has no Phonics: Wed 16 holiday, Fri 18 Christmas show)",
+    30:"Letter U (pp. 68–69) | Letter V (pp. 70–71)",
+    31:"Unit 7 review + story (pp. 72–73) | Review 3 (Mm–Rr): song + listening (pp. 60–61)",
+    32:"Review 3: match + game (pp. 62–63) | Letter W (pp. 74–75)",
+    33:"Letter X (pp. 76–77) | Letter Y (pp. 78–79)",
+    34:"Letter Z (pp. 80–81) | Chinese New Year activity (Fri 5 Feb): letter games if there is a lesson",
+    35:"Unit 8 review + story (pp. 82–83) | Review 4: song + listening (pp. 84–85)",
+    36:"Review 4: match + game (pp. 86–87) | The Alphabet Song (p. 88) + certificate",
+    37:"Spare: missed reviews or stories | Spare: whole-alphabet games",
+    38:"Phonics assessment",
+    39:"Phonics assessment"
   },
   Math:{
     1:"Number 1 — trace, color 1 ball",
@@ -1705,7 +1718,8 @@ const WEEK_TOPICS={
     17:"STREAMSS Activities",
     18:"STREAMSS Review",
     19:"Test",
-    20:"Test"
+    20:"Test",
+    28:"Tue: The Weather | Wed: Sky and Space | Fri: Stay Safe!"
   },
   "Play & Learn":{
     1:"First Name — what's your name, I am ___",
@@ -1997,6 +2011,7 @@ function getWeekTopic(subject,weekNum,cls){
 }
 function _getWeekTopicRaw(subject,weekNum,cls){
   if(!weekNum||!subject)return null;
+  if(cls&&/\//.test(String(cls)))return null; // IEP classes (K1/1, K2/2...) use their own books (e.g. Super Safari): no MLP topics
   const isMLP_K3=cls==='K3A'||cls==='K3B';
   const isK2=cls==='K2A'||cls==='K2B'||cls==='K2/1'||cls==='K2/2'||cls==='K2/3';
   const isK3=cls==='K3A'||cls==='K3B'||cls==='K3/1'||cls==='K3/2'||cls==='K3/3'||cls==='K3/4';

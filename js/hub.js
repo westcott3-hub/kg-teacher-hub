@@ -180,11 +180,14 @@ function hubTopic(sub,weekNum,cls){
 // Topic text -> Lesson Builder lesson id. English P&P lessons are matched by unit + pages (one lesson per week).
 const HUB_PP_LESSONS=[[/Unit 7\b.*Clothes/i,"pp1_u7a"],[/Unit 8\b.*pp\. 94-96/i,"pp1_u8a"]];
 function hubLessonId(cls,sub,topic){
-  if(!/^K1/.test(String(cls||"").trim()))return null;
+  if(!/^K1[AB]$/.test(String(cls||"").trim()))return null; // MLP K1 only (IEP K1/1-3 use other books)
   const sb=String(sub||""),tp=String(topic||"");
   if(!/English|Phonics|Integration|Science|Play|Math/.test(sb))return null;
-  if(/Phonics/.test(sb)){const m=tp.match(/Letter ([A-DO-Z])\b/);return m?"phonics_"+m[1].toLowerCase():null;}
+  if(/Phonics/.test(sb)){const m=tp.match(/^Letter ([A-Z])\b/);return m?"phonics_"+m[1].toLowerCase():null;}
   if(/English/.test(sb)&&/Unit [0-9]/.test(tp)){const hit=HUB_PP_LESSONS.find(x=>x[0].test(tp));return hit?hit[1]:null;}
+  if(/^The Weather\b/.test(tp))return "w8_weather";
+  if(/^Sky and Space\b/.test(tp))return "w8_daynight";
+  if(/^Stay Safe\b/.test(tp))return "w8_storm";
   if(/zoo/i.test(tp))return "zoo";
   if(/farm|animals/i.test(tp))return "farm";
   if(/weather|rainy|sunny|windy|cloudy|outdoors/i.test(tp))return "weather";
@@ -194,6 +197,13 @@ function hubLessonId(cls,sub,topic){
   if(/classroom|things around|pencil|crayon|chair|table|bag|clock/i.test(tp))return "things";
   return null;
 }
+// A week topic can hold one part per lesson, split by " | ": "Tue: ..." parts go by weekday, plain parts go by the order of that class's lessons in the week.
+function hubSeg(t,cls,sub,day,idx){t=String(t||"");if(t.indexOf(" | ")<0)return t;const parts=t.split(" | ").map(x=>x.trim());
+  const dp=parts.find(p=>p.slice(0,4)===String(day).slice(0,3)+":");if(dp)return dp.slice(4).trim();
+  if(parts.some(p=>/^(Mon|Tue|Wed|Thu|Fri):/.test(p)))return t;
+  const tt=getTimetableForCls(cls)[cls]||{};let n=0;
+  for(const d of HUB_DAYS){const arr=tt[d]||[];for(let i=0;i<arr.length;i++){const p=arr[i];if(!p||p.sub!==sub)continue;if(d===day&&i===idx)return parts[Math.min(n,parts.length-1)];n++;}}
+  return t;}
 // Builder page for a lesson (Lessons tab)
 function hubLessonUrl(cls,sub,topic){const id=hubLessonId(cls,sub,topic);return id?LESSON_BUILDER_URL+"?t="+id:null;}
 // Straight into the lesson player (Today, My week): 40-minute lesson, standard mix
@@ -205,7 +215,7 @@ function hubLessons(name,dayName,weekNum){
     const tt=getTimetableForCls(cls)[cls]||{};const periods=getPeriodsForCls(cls);
     (tt[dayName]||[]).forEach((p,i)=>{
       if(p&&periods[i]&&hubNorm(p.teacher)===key)
-        out.push({cls,sub:p.sub,p:periods[i],idx:i,day:dayName,topic:hubTopic(p.sub,weekNum,cls)});
+        out.push({cls,sub:p.sub,p:periods[i],idx:i,day:dayName,topic:hubSeg(hubTopic(p.sub,weekNum,cls),cls,p.sub,dayName,i)});
     });
   });
   Object.keys(TIMETABLE_HELP||{}).forEach(tn=>{

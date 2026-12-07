@@ -12,16 +12,16 @@
 //  • Expired notices can stay; they are filtered out automatically.
 // ══════════════════════════════════════════════════════════════════════════════
 
-const NOTICES_UPDATED="2026-12-01";
+const NOTICES_UPDATED="2026-12-07";
 
 const NOTICES=[
-  {id:16,posted:"2026-12-01",src:"HR",cat:"rule",until:"2026-12-04",pin:true,
-   title:"Dress code this week: Wed 2 and Fri 4 Dec",
-   body:"• Wednesday 2 December: campaign for traditional Thai clothing (UNESCO cultural heritage). Teachers are encouraged to wear Thai dress or clothes with Thai fabric patterns. No Thai clothes? Wear polite casual as usual.\n• Friday 4 December: ceremony for His Majesty King Bhumibol Adulyadej's birthday (5 December). Wear school uniform (women: skirt and green suit) instead of the Friday shirt. No uniform? Wear a polite shirt with a black skirt or black trousers."},
+  {id:16,posted:"2026-12-07",src:"HR",cat:"action",until:"2026-12-11",pin:true,
+   title:"Dress code this week: Tue 8, Wed 9 and Fri 11 Dec",
+   body:"Christmas activities start this week, so HR has changed the dress code to keep things comfortable:\n• Tuesday 8 December: Sports Day shirt 2026.\n• Wednesday 9 December: red or green shirt (Christmas theme).\n• Friday 11 December: navy blue 125th Anniversary shirt."},
 
   {id:17,posted:"2026-11-27",src:"KG office",cat:"action",until:"2026-12-18",pin:true,
    title:"KG Christmas activities: 9, 14 and 18 December",
-   body:"Early Years Christmas activity \"Together We – Give\" (Regina Chalet Building).\n• Wed 9 Dec – church visit: students arrive at Del Rosario Church 07:50–08:20, watch the Nativity play at 08:20, and foreign teachers lead the children in singing \"Joy to the World\" at about 08:45. Back to the KG building by 09:20. Dress: PE uniform / white-and-blue sports shirt.\n• Mon 14 Dec – Christmas Fair games in the KG building (6 booths): Pre-K and K1 08:30–09:45, K2 10:00–11:00, K3 11:00–12:00. Dress: Sports Day colour shirt / white-and-blue sports shirt. Booth teams are listed in the Christmas order (MLP Kindergarten LINE group, 1 Dec): check which booth you're on.\n• Fri 18 Dec – Christmas show and ACS Lucky Draw: opening 08:10, class performances 08:30–09:05 (K1 at 08:35), Lucky Draw 09:15–09:45, gift exchange and meal 10:00–13:00, games with parents 13:00–14:00. Dress: smart festive Christmas outfit.\n• No school on 7, 10 and 16 December. School reopens Monday 4 January 2027."},
+   body:"Early Years Christmas activity \"Together We – Give\" (Regina Chalet Building).\n• Wed 9 Dec – church visit: students arrive at Del Rosario Church 07:50–08:20, watch the Nativity play at 08:20, and foreign teachers lead the children in singing \"Joy to the World\" at about 08:45 (bring a red Christmas hat if you have one). Back to the KG building by 09:20. Dress: PE uniform / white-and-blue sports shirt.\n• Mon 14 Dec – Christmas Fair games in the KG building (6 booths): Pre-K and K1 08:30–09:45, K2 10:00–11:00, K3 11:00–12:00. Dress: Sports Day colour shirt / white-and-blue sports shirt. Booth teams are listed in the Christmas order (MLP Kindergarten LINE group, 1 Dec): check which booth you're on.\n• Fri 18 Dec – Christmas show and ACS Lucky Draw: opening 08:10, class performances 08:30–09:05 (K1 at 08:35), Lucky Draw 09:15–09:45, gift exchange and meal 10:00–13:00, games with parents 13:00–14:00. Dress: smart festive Christmas outfit.\n• No school on 7, 10 and 16 December. School reopens Monday 4 January 2027."},
 
   {id:14,posted:"2026-11-25",src:"HR",cat:"action",until:"2026-12-19",pin:true,
    title:"Staff Christmas Party moved to Sat 19 Dec (evening)",
