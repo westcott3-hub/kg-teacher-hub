@@ -172,6 +172,8 @@ const _draw=draw;draw=function(){const r=SR(),root=VIEW==='student'?$('sv'):$('p
 if(typeof L==='undefined'||typeof S==='undefined')return;
 let w8=false;try{w8=/^w8_/.test(new URLSearchParams(location.search).get('t')||'')}catch(e){}
 if(!w8)return;
+/* Gary 7 Dec: no robot (browser) voice in Week 8 - the teacher speaks. Lily recordings, sounds, clips and chants still play. */
+try{window.speechSynthesis.speak=function(){}}catch(e){}
 const WK='kgW8score';
 const add=(t,n)=>{let o={A:0,B:0};try{const j=JSON.parse(localStorage.getItem(WK)||'{}');o={A:+j.A||0,B:+j.B||0}}catch(e){}
  o[t]=Math.max(0,o[t]+n);try{localStorage.setItem(WK,JSON.stringify(o))}catch(e){}
