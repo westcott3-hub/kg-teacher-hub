@@ -31,6 +31,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .cdv video,.cdv img{width:100%;height:100%;object-fit:cover;display:block}
 .cdgo{font:700 110px Fredoka,sans-serif;color:#fff;-webkit-text-stroke:16px #B91C1C;paint-order:stroke fill;animation:pop .5s}
 .cdrk{font-size:200px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+.swcall{font:700 72px Fredoka,sans-serif;color:#fff;background:#16324F;border-radius:46px;padding:2px 44px 8px;margin:6px 0;animation:pop .4s}
+.swbt{display:flex;gap:16px;margin:6px 0 10px}.swbt button{font:700 36px Fredoka,sans-serif;border:0;border-radius:40px;padding:8px 28px;cursor:pointer;background:#fff;color:#16324F;box-shadow:0 6px 0 rgba(0,0,0,.2)}.swbt button.y{background:#FFC83D}
 .ltw{display:flex;flex-direction:column;align-items:center;gap:16px;animation:sxin .45s ease-out}
 .ltq{font:700 64px Fredoka,sans-serif;color:var(--ink);background:rgba(255,255,255,.9);border-radius:46px;padding:4px 40px}
 .ltf{position:relative;width:1010px;height:568px;border-radius:36px;overflow:hidden;border:12px solid #fff;box-shadow:0 18px 0 #9ec9ea,0 30px 60px rgba(20,50,90,.3);background:#000;cursor:pointer}
@@ -129,9 +131,10 @@ A.swhit=p=>{const O=S.sw;if(!O.call||O.win)return;const [side,i]=String(p).split
  else{O.bad[side+':'+i]=1;O.lock[side]=1;FX('oops');const ep=EP,k=O.n;setTimeout(()=>{if(ep===EP&&S.sw&&S.sw.n===k){S.sw.lock[side]=0;push()}},1200)}};
 function swPanel(side,arr){const O=S.sw;return`<div class="swp ${side==='A'?'a':'b'} ${O.lock[side]?'lock':''}"><div class="hd">Team ${side}</div>${arr.map((w,i)=>{const k=side+':'+i;return`<div class="swc ${O.hit===k?'ok':''} ${O.bad[k]?'no':''}" onpointerdown="event.preventDefault();act('swhit','${k}')" style="touch-action:none"><img src="${(L.pics&&L.pics[w])||''}"></div>`}).join('')}${O.win===side?'<div class="swwin">⭐ +1</div>':''}</div>`}
 function swHTML(){const O=S.sw;
- if(!O.call)return wsBar()+`<div class="cdw"><div class="swq">${esc(SW().head||'Swat race!')}</div><div class="swq" style="font-size:44px">One player from each team. Listen, then tap your side first!</div><div class="cdrk">\u{1F3C6}</div></div>`;
+ if(!O.call)return wsBar()+`<div class="cdw"><div class="swq">${esc(SW().head||'Swat race!')}</div><div class="swq" style="font-size:44px">One player from each team. Listen, then tap your side first!</div><div class="cdrk">\u{1F3C6}</div><div class="swbt"><button class="y" onclick="event.stopPropagation();act('swnext')">\u25B6 First call</button></div></div>`;
  const q=O.win?`Team ${O.win}! ${esc((SW().say&&SW().say[O.call])||O.call)}`:(SW().q?esc(SW().q):'Listen!');
- return wsBar()+`<div style="display:flex;flex-direction:column;align-items:center"><div class="swq">${q}</div><div class="sww">${swPanel('A',O.a)}${swPanel('B',O.b)}</div></div>`}
+ const callT=esc((SW().say&&SW().say[O.call])||O.call);
+ return wsBar()+`<div style="display:flex;flex-direction:column;align-items:center"><div class="swq">${q}</div>${O.win?'':`<div class="swcall">${callT}</div>`}<div class="swbt"><button onclick="event.stopPropagation();act('swsay')">\u{1F50A} Again</button><button class="y" onclick="event.stopPropagation();act('swnext')">\u25B6 Next call</button></div><div class="sww">${swPanel('A',O.a)}${swPanel('B',O.b)}</div></div>`}
 function swCtl(B){const O=S.sw;return B(O.call?'Next call ▶':'First call','swnext','','y')+B('Say it again','swsay','','g')+wsBtns(B)+`<span class="lab">${O.win?'Winner stays on: Team '+O.win+'. ':''}Call ${O.n}${O.call&&VIEW==='teacher'?' · answer: <b>'+esc(O.call)+'</b>':''}</span>`}
 
 /* ---------- reveal: a zoomed-in photo slowly zooms out; first team to say the sentence scores ---------- */
