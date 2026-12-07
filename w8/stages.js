@@ -31,21 +31,35 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .cdv video,.cdv img{width:100%;height:100%;object-fit:cover;display:block}
 .cdgo{font:700 110px Fredoka,sans-serif;color:#fff;-webkit-text-stroke:16px #B91C1C;paint-order:stroke fill;animation:pop .5s}
 .cdrk{font-size:200px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+.ltw{display:flex;flex-direction:column;align-items:center;gap:16px;animation:sxin .45s ease-out}
+.ltq{font:700 64px Fredoka,sans-serif;color:var(--ink);background:rgba(255,255,255,.9);border-radius:46px;padding:4px 40px}
+.ltf{position:relative;width:1010px;height:568px;border-radius:36px;overflow:hidden;border:12px solid #fff;box-shadow:0 18px 0 #9ec9ea,0 30px 60px rgba(20,50,90,.3);background:#000;cursor:pointer}
+.ltf img.sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.6s ease,filter 1.6s ease}
+.ltf.night img.dy{opacity:0;filter:brightness(.2)}.ltf.day img.nt{opacity:0}
+.ltf .dim{position:absolute;inset:0;background:#0b1230;opacity:0;transition:opacity 1.6s ease;pointer-events:none}.ltf.night .dim{opacity:.25}
+.ltf .ans{position:absolute;left:0;right:0;top:26px;text-align:center;font:700 100px Fredoka,sans-serif;color:#fff;-webkit-text-stroke:15px #16324F;paint-order:stroke fill;animation:pop .5s}
+.ltf .rt{position:absolute;right:24px;bottom:24px;width:330px;border-radius:24px;overflow:hidden;border:8px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:pop .5s}
+.ltf .rt img{width:100%;height:200px;object-fit:cover;display:block}
+.ltbt{position:absolute;left:24px;bottom:22px;display:flex;gap:14px}
+.ltbt button{font:700 40px Fredoka,sans-serif;border:0;border-radius:40px;padding:10px 30px;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.25)}
+.ltbt .dn{background:#16324F;color:#fff}.ltbt .up{background:#FFC83D;color:#16324F}.ltbt .sh{background:#fff;color:#16324F}
+.ltcap{font:700 46px Fredoka,sans-serif;color:var(--ink);background:rgba(255,255,255,.92);border-radius:36px;padding:4px 30px;max-width:1300px;text-align:center}
 </style>`);
 
 /* ---------- thumbs: Safe or not safe? ---------- */
-const TH=()=>L.thumbs;
+const TH=()=>(cur()&&cur().thumbs)||L.thumbs;
 const thIt=()=>TH().items[S.th.i];
-GI.thumbs=function(){S.th={i:0,rev:0,k:(S.th?S.th.k:0)+1};T(TH().q||'Safe or not safe?');MD('think')};
+const thW=()=>{const it=thIt();if(it&&it.w&&typeof Tv==='function')Tv(it.w,250)};
+GI.thumbs=function(){S.th={i:0,rev:0,k:(S.th?S.th.k:0)+1};T(TH().q||'Safe or not safe?');MD('think');thW()};
 const A={};
-A.thn=p=>{const n=TH().items.length,j=S.th.i+p;if(j<0)return;if(j>=n){nextSt(1);return}S.th={i:j,rev:0,k:S.th.k+1};T(TH().q||'Safe or not safe?');MD('think')};
+A.thn=p=>{const n=TH().items.length,j=S.th.i+p;if(j<0)return;if(j>=n){nextSt(1);return}S.th={i:j,rev:0,k:S.th.k+1};T(TH().q||'Safe or not safe?');MD('think');thW()};
 A.threv=()=>{const it=thIt();S.th.rev=1;FX(it.ok?'good':'oops');MD(it.ok?'happy':'sad');T(it.say)};
-A.thsay=()=>{const it=thIt();T(S.th.rev?it.say:(TH().q||'Safe or not safe?'))};
-function thHTML(){const it=thIt(),O=S.th,n=TH().items.length;
+A.thsay=()=>{const it=thIt();T(S.th.rev?it.say:(TH().q||'Safe or not safe?'));if(!S.th.rev)thW()};
+function thHTML(){const it=thIt(),O=S.th,n=TH().items.length;try{const LM=window.LOCALMEDIA=window.LOCALMEDIA||{},vk='vox:'+window.CURTOPIC,mp=LM[vk]=LM[vk]||{};TH().items.forEach(x=>{if(x.au&&x.w){const k=String(x.w).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(!mp[k])mp[k]=x.au}})}catch(e){}
  const dots=`<div class="sxdots">${TH().items.map((_,j)=>`<i class="${j===O.i?'on':''}"></i>`).join('')}</div>`;
- const badge=O.rev?`<div class="thb ${it.ok?'ok':'no'}"><div class="ic">${it.ok?'\u{1F44D}':'\u{1F44E}'}</div><div class="tx">${it.ok?'Safe!':'Not safe!'}</div></div>`:'';
- return wsBar()+`<div class="thw"><div class="thq">${esc(TH().q||'Safe or not safe?')}</div><div class="thp" onclick="act('thsay')"><img class="bgb" src="${it.img}"><img class="fg" src="${it.img}">${badge}</div>${O.rev?`<div class="thcap">${esc(it.say)}</div>`:`<div class="thr"><div>\u{1F44D}</div><div>\u{1F44E}</div></div>`}${dots}</div>`}
-function thCtl(B){const O=S.th,n=TH().items.length;return B('&#9664; Back','thn',-1,'g')+(O.rev?B('Say it','thsay','','o'):B('Show answer','threv','','y'))+B(O.i<n-1?'Next &#9654;':'Done','thn',1,O.rev?'y':'g')+wsBtns(B)+`<span class="lab">${O.i+1} / ${n} · ${O.rev?'':'Thumbs up = safe, thumbs down = not safe'}</span>`}
+ const badge=O.rev?`<div class="thb ${it.ok?'ok':'no'}"><div class="ic">${it.ok?'\u{1F44D}':'\u{1F44E}'}</div><div class="tx">${it.ok?(TH().yes||'Safe!'):(TH().no||'Not safe!')}</div></div>`:'';
+ return (TH().teams===false?'':wsBar())+`<div class="thw"><div class="thq">${esc(TH().q||'Safe or not safe?')}</div><div class="thp" onclick="act('thsay')"><img class="bgb" src="${it.img}"><img class="fg" src="${it.img}">${badge}<div class="ltbt">${it.w?`<button class="sh" onclick="event.stopPropagation();act('thsay')">\u{1F50A} Listen</button>`:''}${O.rev?`<button class="up" onclick="event.stopPropagation();act('thn',1)">\u25B6 Next</button>`:`<button class="up" onclick="event.stopPropagation();act('threv')">\u2753 Answer</button>`}</div></div>${O.rev?`<div class="thcap">${esc(it.say)}</div>`:`<div class="thr"><div>\u{1F44D}</div><div>\u{1F44E}</div></div>`}${dots}</div>`}
+function thCtl(B){const O=S.th,n=TH().items.length;return B('&#9664; Back','thn',-1,'g')+(O.rev?B('Say it','thsay','','o'):B('Show answer','threv','','y'))+B(O.i<n-1?'Next &#9654;':'Done','thn',1,O.rev?'y':'g')+(TH().teams===false?'':wsBtns(B))+`<span class="lab">${O.i+1} / ${n} · ${O.rev?'':(TH().hint||'Thumbs up = safe, thumbs down = not safe')}</span>`}
 
 /* ---------- countdown: rocket ---------- */
 const CD=()=>L.countdown;
@@ -154,13 +168,27 @@ function clHTML(){const O=S.cr;
 function clCtl(B){const O=S.cr;return B(O.w?'Next call ▶':'First call','clnext','','y')+B('Say it again','clsay','','g')+B('Show the picture','clrev','','o')+wsBtns(B)+`<span class="lab">Call ${O.n}${O.w&&VIEW==='teacher'?' · <b>'+esc(O.w)+'</b>':''}</span>`}
 
 /* ---------- wiring ---------- */
-const R={thumbs:thHTML,countdown:cdHTML,swat:swHTML,reveal:rvHTML,score:scHTML,caller:clHTML},CT={thumbs:thCtl,countdown:cdCtl,swat:swCtl,reveal:rvCtl,score:scCtl,caller:clCtl};
+/* ---------- light: lights off / lights on - Is it day or night? (no sounds: the screen goes dark or bright) ---------- */
+const LT=()=>L.light;
+const ltSide=()=>LT()[S.lt.d];
+GI.light=function(){S.lt={d:'day',rev:0,r:0,k:(S.lt?S.lt.k:0)+1};T(LT().q||'Is it day or night?');MD('happy')};
+A.ltgo=d=>{S.lt={d,rev:0,r:0,k:S.lt.k+1};T(LT().q||'Is it day or night?');MD(d==='night'?'sleep':'happy')};
+A.ltrev=()=>{const sd=ltSide();if(!S.lt.rev){S.lt.rev=1;FX('good');T(sd.say);return}S.lt.r=(S.lt.r+1)%sd.rt.length;T(sd.rt[S.lt.r].say)};
+A.ltsay=()=>{const sd=ltSide();T(S.lt.rev?(S.lt.r?sd.rt[S.lt.r].say:sd.say):(LT().q||'Is it day or night?'))};
+A.ltnext=()=>{nextSt(1)};
+function ltHTML(){const O=S.lt,sd=ltSide(),rt=sd.rt[O.r]||sd.rt[0];
+ const other=O.d==='day'?'night':'day';
+ const btn=`<div class="ltbt"><button class="${O.d==='day'?'dn':'up'}" onclick="event.stopPropagation();act('ltgo','${other}')">${O.d==='day'?'\u{1F319} Lights off':'☀️ Lights on'}</button><button class="sh" onclick="event.stopPropagation();act('ltrev')">${O.rev?'▶ Next photo':'❓ Answer'}</button></div>`;
+ return`<div class="ltw"><div class="ltq">${esc(LT().q||'Is it day or night?')}</div><div class="ltf ${O.d}" onclick="act('ltsay')"><img class="sc dy" src="${LT().day.img}"><img class="sc nt" src="${LT().night.img}"><div class="dim"></div>${O.rev?`<div class="ans">${esc(sd.ans)}</div><div class="rt"><img src="${rt.img}"></div>`:''}${btn}</div>${O.rev?`<div class="ltcap">${esc(O.r?rt.say:sd.say)}</div>`:''}</div>`}
+function ltCtl(B){const O=S.lt;return B(O.d==='day'?'Lights off (night)':'Lights on (day)','ltgo',O.d==='day'?'night':'day','o')+B(O.rev?'Next photo':'Show answer','ltrev','','y')+B('Say it','ltsay','','g')+B('Next stage &#9654;','ltnext','','g')+`<span class="lab">${O.d==='day'?'Day':'Night'} · children call out first, then press Show answer</span>`}
+
+const R={light:ltHTML,thumbs:thHTML,countdown:cdHTML,swat:swHTML,reveal:rvHTML,score:scHTML,caller:clHTML},CT={light:ltCtl,thumbs:thCtl,countdown:cdCtl,swat:swCtl,reveal:rvCtl,score:scCtl,caller:clCtl};
 GB.thumbs=[['Show answer','threv'],['Next','thn',1]];GB.countdown=[['Start','cdstart']];GB.swat=[['Next call','swnext']];GB.reveal=[['Next photo','rvnext']];GB.score=[];GB.caller=[['Next call','clnext'],['Show','clrev']];
-DATA.RES_NAME.thumbs='Safe or not safe?';DATA.RES_NAME.countdown='Rocket countdown';DATA.RES_NAME.swat='Swat race';DATA.RES_NAME.reveal='Slow reveal';DATA.RES_NAME.score='Team scores';DATA.RES_NAME.caller='Jump on it (cards)';
-const _sh=stageHTML;stageHTML=function(){const r=SR();if(R[r]){if(r==='thumbs'&&!S.th)GI.thumbs();if(r==='countdown'&&!S.cd)GI.countdown();if(r==='swat'&&!S.sw)GI.swat();if(r==='reveal'&&!S.rv)GI.reveal();if(r==='caller'&&!S.cr)GI.caller();return scene()+clouds()+prog()+`<div class="main">${R[r]()}</div>`}return _sh()};
+DATA.RES_NAME.thumbs='Safe or not safe?';DATA.RES_NAME.light='Light switch: day or night';DATA.RES_NAME.countdown='Rocket countdown';DATA.RES_NAME.swat='Swat race';DATA.RES_NAME.reveal='Slow reveal';DATA.RES_NAME.score='Team scores';DATA.RES_NAME.caller='Jump on it (cards)';
+const _sh=stageHTML;stageHTML=function(){const r=SR();if(R[r]){if(r==='thumbs'&&!S.th)GI.thumbs();if(r==='light'&&!S.lt)GI.light();if(r==='countdown'&&!S.cd)GI.countdown();if(r==='swat'&&!S.sw)GI.swat();if(r==='reveal'&&!S.rv)GI.reveal();if(r==='caller'&&!S.cr)GI.caller();return scene()+clouds()+prog()+`<div class="main">${R[r]()}</div>`}return _sh()};
 const _ctl=ctl;ctl=function(){const r=SR();if(CT[r]){const B=(t,a,p,c)=>`<button class="b ${c||''}" onclick="act('${a}'${p!==undefined&&p!==''?','+JSON.stringify(p).replace(/"/g,"&quot;"):''})">${t}</button>`;$('ctl').innerHTML=CT[r](B);return}_ctl()};
-const NEED={th:'thumbs',cd:'countdown',sw:'swat',rv:'reveal',cl:'caller'};
-const _act=act;act=function(a,p,fromNet){if(A[a]){if(VIEW==='student'){send({type:'act',a,p});return}const need=NEED[(a.match(/^(th|cd|sw|rv|cl)/)||[])[1]];if(need&&cur().res!==need)return;A[a](p);push();return}if(a==='goto'){EP++;cdStop()}return _act(a,p,fromNet)};
+const NEED={lt:'light',th:'thumbs',cd:'countdown',sw:'swat',rv:'reveal',cl:'caller'};
+const _act=act;act=function(a,p,fromNet){if(A[a]){if(VIEW==='student'){send({type:'act',a,p});return}const need=NEED[(a.match(/^(lt|th|cd|sw|rv|cl)/)||[])[1]];if(need&&cur().res!==need)return;A[a](p);push();return}if(a==='goto'){EP++;cdStop()}return _act(a,p,fromNet)};
 const _mount=mount;mount=function(root){_mount(root);try{if(R[SR()]&&MV)MV.style.display='none'}catch(e){}};
 const _draw=draw;draw=function(){const r=SR(),root=VIEW==='student'?$('sv'):$('pv');
  if(r==='countdown'&&root&&S.cd&&S.cd.go){const k=S.st+'/go/'+S.cd.k;if(root.dataset.cdk===k&&root.querySelector('.cdv video')){if(VIEW==='teacher'){stHL();ctl()}return}_draw();root.dataset.cdk=k;return}

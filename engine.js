@@ -137,7 +137,7 @@ function buildStages(L,method,minutes,seed){
  for(let i=1;i<out.length;i++){if(out[i].res===out[i-1].res&&out[i].res!=='clips'&&out[i].res!=='wbk'){out.splice(i,1);i--}}
  // keep 2D and 3D apart: 3D "solids" comes after all the 2D work, just before the goodbye stages
  {const si=out.findIndex(x=>x.res==='solids');if(si>=0&&L.pics2d){let e=out.length;while(e>0&&(out[e-1].kind==='timetogo'||out[e-1].res==='bye'))e--;if(si<e-1){const s=out.splice(si,1)[0];const prev=out[e-2];s.phase=prev.phase;s.frame=prev.frame;out.splice(e-1,0,s)}}}
- return out}
+ return window.lessonExtras?lessonExtras(L,out):out}
 // ---- editing: swap / remove / add inside a method stage ----
 const SONGK=['greet','songs','yt','chant','timetogo'];
 const KO={greet:['greet','songs','yt','chant','hello','scene'],hook:['hello','scene'],letter:['letter'],mouth:['mouth'],words:['words'],visit:['walk3d','zoomap','explore','spin','solids','real','scene'],act:['mime','wheel','chant','songs'],song:['songs','yt','chant','greet'],chant:['chant','yt','songs'],recog:POOL.recog,say:POOL.say,recall:POOL.recall,produce:POOL.produce,assess:POOL.assess,bye:['bye'],bye1:['timetogo','greet']};
