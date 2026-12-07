@@ -36,6 +36,7 @@ window.EXTRA_LESSONS.w8_daynight={
  theme:{bg:SM+"img/bg.jpg",scene:"meadow",deco:"none",sky:["#4C9BE8","#A9D8FF","#EAF6FF"],hills:["#B5E48C","#8BD17C","#62BC6A"]},
  yt:SONGS,
  chant:["What's in the sky? I see the sun! It's day, it's day! Hooray!","What's in the sky? I see the moon! It's night, it's night! Shh...","What's in the sky? I see the stars! Twinkle, twinkle, twinkle!","Good morning! Good morning! I go to school!","Good night! Good night! I go to sleep..."],
+ chant2:{title:"Sky and space chant",sing:'w8/audio/chant-sky-sing.mp3',turn:'w8/audio/chant-sky-turn.mp3',parts:["sun", "moon", "stars", "school", "sleep"],lines:[[5.06, 14.36], [16.22, 24.86], [26.94, 35.64], [36.76, 46.36], [47.76, 56.4]],len:58.5,credit:'Made with Gemini for this lesson'},
  chantActions:["Big sun with your arms, then hands up.","Hands by your cheek, finger on lips.","Twinkle your fingers.","Walk on the spot with a backpack.","Hands by your cheek, slow and quiet."],
  reveal:{head:"Recap quiz: Tuesday's weather!",q:"How's the weather?",intro:"Remember Tuesday? Hands up when you know!",dur:12,zoom:7,items:[
    {img:WI+'real-rainy.jpg',say:"It's rainy!"},{img:R+'hot.jpg',say:"It's hot!"},{img:WI+'real-windy.jpg',say:"It's windy!"},{img:R+'cold.jpg',say:"It's cold!"},{img:R+'lightning.jpg',say:"Lightning!"},{img:R+'coat.jpg',say:"It's cold! I need my coat!"}]},
@@ -72,8 +73,8 @@ window.EXTRA_LESSONS.w8_daynight={
    steps:[S("Rocket: hands together above your head, shoot up.","A rocket! Whoosh!"),S("Astronaut: put on a big helmet with your hands, float slowly.","An astronaut!"),S("Mix them: you do the action, they say the word; then the other way round.")],watch:"Say each word three times. 'Astronaut': clap the three beats as-tro-naut.",short:"One clip each."},
   {name:"Twinkle, Twinkle, Little Star",phase:"Development",kind:"yt",pur:"song",mood:"happy",min:3,res:"yt",
    steps:[S("Play Twinkle, Twinkle, Little Star. Twinkle your fingers and point up."),S("Stop the song after 'How I wonder what you are'. Ask a team: What's in the sky?")],watch:"Use the pause trick.",short:"One verse."},
-  {name:"Day and night chant (call and response)",phase:"Development",kind:"chant",pur:"chant",mood:"happy",min:2,res:"chant",
-   steps:[S("You say the question, the class says the answer with the action.","What's in the sky? / I see the sun!"),S("Second time: Team A answers lines 1, 3, 5; Team B lines 2 and 4. Best team gets a point.")],watch:"Listen for 'I see the...'.",short:"Once through."},
+  {name:"Day and night chant",phase:"Development",kind:"chant2",pur:"chant",mood:"happy",min:2,res:"chant2",
+   steps:[S("Press Sing along: everyone sings with the actions.","What's in the sky? I see the sun!"),S("Then press Your turn: the answer words go quiet, so the children shout them. Teams can take alternate lines for a point."),S("Slow makes it easier the first time.")],watch:"Listen for the answer words in Your turn.",short:"Sing along once."},
   {name:"Game: Day or night? (teams)",phase:"Production",kind:"pmatch",pur:"recog",mood:"think",min:4,res:"pmatch",
    steps:[S("Teams take turns. A child taps DAY or NIGHT, then a picture that goes with it.","Is it day or night?"),S("Point only if the child also says the sentence.","It's night! I go to sleep."),S("Round 2 (button): four more pictures.")],watch:"Team points show on the match screen; add them on the scoreboard with +1.",short:"Round 1 only."},
   {name:"Rocket countdown",phase:"Production",kind:"countdown",pur:"act",mood:"windy",min:2,res:"countdown",

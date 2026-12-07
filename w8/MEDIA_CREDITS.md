@@ -33,7 +33,8 @@ Songs play from YouTube links only; new IDs checked with YouTube oEmbed on 6 Dec
 - W8_photo_cards.pdf: 10 A4 landscape photo cards (sun, moon, stars, rainbow, rocket, astronaut, storm, flood, lightning, rain) made from the photos above, for the Jump on it relays.
 
 ## Chants
-Call-and-response text chants (stage "chant"), lyrics agreed with Gary 7 Dec. Gemini sung versions to follow after Gary approves them by ear.
+- w8/audio/chant-{weather,sky,storm}-sing.mp3: made with Google Gemini music for these lessons (7 Dec 2026), approved by Gary by ear. Lyrics agreed with Gary; words checked with Whisper (small.en). Weather = take 2 (take 1 spelled out "H-O-T"); sky trimmed at 58.5 s; storm on-screen lines matched to the recording.
+- *-turn.mp3: same tracks with the answer words lowered to 12% (Whisper word timestamps) for Your turn.
 
 ## Rebuild 7 Dec 2026
 Question-led design, new words per lesson, Team A vs Team B scoreboard (w8/stages.js: swat, reveal, caller, score), research notes in the session summary.
