@@ -51,16 +51,17 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ---------- thumbs: Safe or not safe? ---------- */
 const TH=()=>(cur()&&cur().thumbs)||L.thumbs;
 const thIt=()=>TH().items[S.th.i];
+const thQ=()=>{const it=thIt();return (it&&it.q)||TH().q||'Safe or not safe?'};/* per-picture question (review lessons mix letters) */
 const thW=()=>{const it=thIt();if(it&&it.w&&typeof Tv==='function')Tv(it.w,250)};
-GI.thumbs=function(){S.th={i:0,rev:0,k:(S.th?S.th.k:0)+1};T(TH().q||'Safe or not safe?');MD('think');thW()};
+GI.thumbs=function(){S.th={i:0,rev:0,k:(S.th?S.th.k:0)+1};T(thQ());MD('think');thW()};
 const A={};
-A.thn=p=>{const n=TH().items.length,j=S.th.i+p;if(j<0)return;if(j>=n){nextSt(1);return}S.th={i:j,rev:0,k:S.th.k+1};T(TH().q||'Safe or not safe?');MD('think');thW()};
+A.thn=p=>{const n=TH().items.length,j=S.th.i+p;if(j<0)return;if(j>=n){nextSt(1);return}S.th={i:j,rev:0,k:S.th.k+1};T(thQ());MD('think');thW()};
 A.threv=()=>{const it=thIt();S.th.rev=1;FX(it.ok?'good':'oops');MD(it.ok?'happy':'sad');T(it.say)};
-A.thsay=()=>{const it=thIt();T(S.th.rev?it.say:(TH().q||'Safe or not safe?'));if(!S.th.rev)thW()};
+A.thsay=()=>{const it=thIt();T(S.th.rev?it.say:thQ());if(!S.th.rev)thW()};
 function thHTML(){const it=thIt(),O=S.th,n=TH().items.length;try{const LM=window.LOCALMEDIA=window.LOCALMEDIA||{},vk='vox:'+window.CURTOPIC,mp=LM[vk]=LM[vk]||{};TH().items.forEach(x=>{if(x.au&&x.w){const k=String(x.w).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(!mp[k])mp[k]=x.au}})}catch(e){}
  const dots=`<div class="sxdots">${TH().items.map((_,j)=>`<i class="${j===O.i?'on':''}"></i>`).join('')}</div>`;
  const badge=O.rev?`<div class="thb ${it.ok?'ok':'no'}"><div class="ic">${it.ok?'\u{1F44D}':'\u{1F44E}'}</div><div class="tx">${it.ok?(TH().yes||'Safe!'):(TH().no||'Not safe!')}</div></div>`:'';
- return (TH().teams===false?'':wsBar())+`<div class="thw"><div class="thq">${esc(TH().q||'Safe or not safe?')}</div><div class="thp" onclick="act('thsay')"><img class="bgb" src="${it.img}"><img class="fg" src="${it.img}">${badge}<div class="ltbt">${it.w?`<button class="sh" onclick="event.stopPropagation();act('thsay')">\u{1F50A} Listen</button>`:''}${O.rev?`<button class="up" onclick="event.stopPropagation();act('thn',1)">\u25B6 Next</button>`:`<button class="up" onclick="event.stopPropagation();act('threv')">\u2753 Answer</button>`}</div></div>${O.rev?`<div class="thcap">${esc(it.say)}</div>`:`<div class="thr"><div>\u{1F44D}</div><div>\u{1F44E}</div></div>`}${dots}</div>`}
+ return (TH().teams===false?'':wsBar())+`<div class="thw"><div class="thq">${esc(thQ())}</div><div class="thp" onclick="act('thsay')"><img class="bgb" src="${it.img}"><img class="fg" src="${it.img}">${badge}<div class="ltbt">${it.w?`<button class="sh" onclick="event.stopPropagation();act('thsay')">\u{1F50A} Listen</button>`:''}${O.rev?`<button class="up" onclick="event.stopPropagation();act('thn',1)">\u25B6 Next</button>`:`<button class="up" onclick="event.stopPropagation();act('threv')">\u2753 Answer</button>`}</div></div>${O.rev?`<div class="thcap">${esc(it.say)}</div>`:`<div class="thr"><div>\u{1F44D}</div><div>\u{1F44E}</div></div>`}${dots}</div>`}
 function thCtl(B){const O=S.th,n=TH().items.length;return B('&#9664; Back','thn',-1,'g')+(O.rev?B('Say it','thsay','','o'):B('Show answer','threv','','y'))+B(O.i<n-1?'Next &#9654;':'Done','thn',1,O.rev?'y':'g')+(TH().teams===false?'':wsBtns(B))+`<span class="lab">${O.i+1} / ${n} · ${O.rev?'':(TH().hint||'Thumbs up = safe, thumbs down = not safe')}</span>`}
 
 /* ---------- countdown: rocket ---------- */
