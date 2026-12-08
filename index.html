@@ -47,9 +47,8 @@ select.add{width:calc(100% - 20px);margin:6px 10px 10px;font-size:13px;padding:7
 select:disabled{opacity:.6;cursor:not-allowed}
 </style></head><body><header class="hdr"><div class="hdr-in"><img src="acs_logo.png" alt="ACS"><div><div class="t1">KG Lesson Builder</div><div class="t2">Assumption College Sriracha</div></div><span class="pill">Kindergarten</span></div></header><div class="w"><h1>Build a lesson</h1><p class="s">Pick the options, then change any activity inside each stage. You get a lesson player link and a lesson plan.</p>
 <div class="card">
-<div id="lbx"></div>
 <div id="feat" class="feat" style="display:none"></div>
-<div class="row" style="display:none"><div><label for="t">Topic</label><select id="t"></select></div><div><label for="l">Level</label><select id="l"><option>K1 (age 3)</option><option disabled>K2 (coming soon)</option><option disabled>K3 (coming soon)</option></select></div></div>
+<div class="row"><div><label for="t">Topic</label><select id="t"></select></div><div><label for="l">Level</label><select id="l"><option>K1 (age 3)</option><option disabled>K2 (coming soon)</option><option disabled>K3 (coming soon)</option></select></div></div>
 <div class="row"><div><label for="min">Lesson time</label><select id="min"><option value="30">30 minutes</option><option value="40" selected>40 minutes</option></select></div>
 <div><label for="m">Teaching method</label><select id="m"></select></div></div>
 <div class="mt" id="mt"></div>
@@ -64,7 +63,7 @@ select:disabled{opacity:.6;cursor:not-allowed}
 <script src="senses_obs/lesson.js"></script><script src="opw1_rev/lesson.js"></script><script src="opw2/u1/lesson.js"></script><script src="opw2/u2/lesson.js"></script><script src="opw2/r1/lesson.js"></script><script src="opw2/u3/lesson.js"></script><script src="opw2/u4/lesson.js"></script><script src="opw2/r2/lesson.js"></script><script src="opw2/u5/lesson.js"></script><script src="opw2/u6/lesson.js"></script><script src="opw2/r3/lesson.js"></script><script src="opw2/u7/lesson.js"></script><script src="opw2/u8/lesson.js"></script><script src="opw2/r4/lesson.js"></script><script src="pp1_u8a/lesson.js"></script><script src="sky/lesson.js"></script><script src="w8/weather.js"></script><script src="w8/daynight.js"></script><script src="w8/storm.js"></script><script src="lesson-extras.js"></script><script src="engine.js"></script><script src="themes.js"></script>
 <script>
 const $=i=>document.getElementById(i);
-const TN={sky:'In the Sky: sun, moon, stars and storms',w8_weather:'Week 8 · 1 (Tue): The Weather',w8_daynight:'Week 8 · 2 (Wed): Sky and Space, day and night',w8_storm:'Week 8 · 3 (Fri): Stay Safe! Storms and floods',pp1_u7a:'Pippa and Pop 1 · U7 · 1: Clothes, song and new words',pp1_u7b:'Pippa and Pop 1 · U7 · 2: Letter i and Tommy\'s T-shirt',pp1_u7c:'Pippa and Pop 1 · U7 · 3: I\'ve got... (clothes)',pp1_u7d:'Pippa and Pop 1 · U7 · 4: Rough and smooth, review',pp1_u8a:'Pippa and Pop 1 · U8 · 1: Transport, song and new words',farm:'Farm animals',weather:'Weather',zoo:'At the zoo',opw1_r1a:'Phonics: Review 1 (A–F) · Part 1: song and listening',opw1_r1b:'Phonics: Review 1 (A–F) · Part 2: match and game',opw1_r2a:'Phonics: Review 2 (G–L) · Part 1: song and listening',opw1_r2b:'Phonics: Review 2 (G–L) · Part 2: match and game',opw1_r3a:'Phonics: Review 3 (M–R) · Part 1: song and listening',opw1_r3b:'Phonics: Review 3 (M–R) · Part 2: match and game',opw1_r4a:'Phonics: Review 4 (S–Z) · Part 1: song and listening',opw1_r4b:'Phonics: Review 4 (S–Z) · Part 2: match and game',phonics_a:'Phonics: Letter A',phonics_b:'Phonics: Letter B',phonics_c:'Phonics: Letter C',phonics_d:'Phonics: Letter D',phonics_e:'Phonics: Letter E',phonics_f:'Phonics: Letter F',phonics_g:'Phonics: Letter G',phonics_h:'Phonics: Letter H',phonics_i:'Phonics: Letter I',phonics_j:'Phonics: Letter J',phonics_k:'Phonics: Letter K',phonics_l:'Phonics: Letter L',phonics_m:'Phonics: Letter M',phonics_n:'Phonics: Letter N',phonics_o:'Phonics: Letter O',phonics_p:'Phonics: Letter P',phonics_q:'Phonics: Letter Q',phonics_r:'Phonics: Letter R',phonics_s:'Phonics: Letter S',phonics_t:'Phonics: Letter T',phonics_u:'Phonics: Letter U',phonics_v:'Phonics: Letter V',phonics_w:'Phonics: Letter W',phonics_x:'Phonics: Letter X',phonics_y:'Phonics: Letter Y',phonics_z:'Phonics: Letter Z',shapes:'Shapes: flat and 3D (magnetic tiles)',things:'Things around us: my classroom (3D)',senses:'Five senses: my body (K1)',senses_k2:'Five senses: in the garden (K2)',senses_k3:'Five senses: sense-sational garden (K3)'};
+const TN={sky:'In the Sky: sun, moon, stars and storms (Integration · Seasons and Natural Disasters)',w8_weather:'Week 8 · Lesson 1 (Tue): The Weather: How\'s the weather? What do you need? + thunder, lightning',w8_daynight:'Week 8 · Lesson 2 (Wed): Sky and Space: What\'s in the sky? Day or night? + rocket, astronaut',w8_storm:'Week 8 · Lesson 3 (Fri): Stay Safe! What can you hear? Is it safe? + storm, flood, Stay inside!',pp1_u7a:'Pippa and Pop 1 · Unit 7 · Lesson 1: Clothes: song and new words',pp1_u7b:'Pippa and Pop 1 · Unit 7 · Lesson 2: Letter i and Tommy\'s T-shirt',pp1_u7c:'Pippa and Pop 1 · Unit 7 · Lesson 3: I\'ve got... dress, skirt, trousers, T-shirt',pp1_u7d:'Pippa and Pop 1 · Unit 7 · Lesson 4: Rough and smooth, review and project',pp1_u8a:'Pippa and Pop 1 · Unit 8 · Lesson 1: Transport: song and new words (I can see a bus)',farm:'Farm animals',weather:'Weather',zoo:'At the zoo',opw1_r1a:'Phonics: Review 1 (A–F) · Part 1: song and listening',opw1_r1b:'Phonics: Review 1 (A–F) · Part 2: match and game',opw1_r2a:'Phonics: Review 2 (G–L) · Part 1: song and listening',opw1_r2b:'Phonics: Review 2 (G–L) · Part 2: match and game',opw1_r3a:'Phonics: Review 3 (M–R) · Part 1: song and listening',opw1_r3b:'Phonics: Review 3 (M–R) · Part 2: match and game',opw1_r4a:'Phonics: Review 4 (S–Z) · Part 1: song and listening',opw1_r4b:'Phonics: Review 4 (S–Z) · Part 2: match and game',phonics_a:'Phonics: Letter A',phonics_b:'Phonics: Letter B',phonics_c:'Phonics: Letter C',phonics_d:'Phonics: Letter D',phonics_e:'Phonics: Letter E',phonics_f:'Phonics: Letter F',phonics_g:'Phonics: Letter G',phonics_h:'Phonics: Letter H',phonics_i:'Phonics: Letter I',phonics_j:'Phonics: Letter J',phonics_k:'Phonics: Letter K',phonics_l:'Phonics: Letter L',phonics_m:'Phonics: Letter M',phonics_n:'Phonics: Letter N',phonics_o:'Phonics: Letter O',phonics_p:'Phonics: Letter P',phonics_q:'Phonics: Letter Q',phonics_r:'Phonics: Letter R',phonics_s:'Phonics: Letter S',phonics_t:'Phonics: Letter T',phonics_u:'Phonics: Letter U',phonics_v:'Phonics: Letter V',phonics_w:'Phonics: Letter W',phonics_x:'Phonics: Letter X',phonics_y:'Phonics: Letter Y',phonics_z:'Phonics: Letter Z',shapes:'Shapes: flat and 3D (magnetic tiles)',things:'Things around us: my classroom (3D)',senses:'Five senses: my body (K1)',senses_k2:'Five senses: in the garden (K2)',senses_k3:'Five senses: sense-sational garden (K3)'};
 TN.senses_obs='My Five Senses (K1, 40 min)';
 TN.opw2_r1a="K2 Phonics: Review 1 (Units 1-2) · Part 1: song, rhyme and blend";TN.opw2_r1b="K2 Phonics: Review 1 (Units 1-2) · Part 2: read, match and game";TN.opw2_r2a="K2 Phonics: Review 2 (Units 3-4) · Part 1: song, rhyme and blend";TN.opw2_r2b="K2 Phonics: Review 2 (Units 3-4) · Part 2: read, match and game";TN.opw2_u2a="K2 Phonics: Unit 2 · ad, ag (dad, pad, bag, rag)";TN.opw2_u2b="K2 Phonics: Unit 2 · ap (cap, map, nap, tap)";TN.opw2_u2c="K2 Phonics: Unit 2 · at (bat, rat, hat, mat)";TN.opw2_u2d="K2 Phonics: Unit 2 · review and story (A Day with Dad)";TN.opw2_u3a="K2 Phonics: Unit 3 · e (web, egg, vet, ten)";TN.opw2_u3b="K2 Phonics: Unit 3 · et (jet, net, wet, pet)";TN.opw2_u3c="K2 Phonics: Unit 3 · en, ed (hen, pen, red, bed)";TN.opw2_u3d="K2 Phonics: Unit 3 · review and story (My Pet Hen)";TN.opw2_u4a="K2 Phonics: Unit 4 · i (hip, ink, zip, in)";TN.opw2_u4b="K2 Phonics: Unit 4 · ip (lip, tip, sip, rip)";TN.opw2_u4c="K2 Phonics: Unit 4 · ib, id (bib, rib, kid, lid)";TN.opw2_u4d="K2 Phonics: Unit 4 · review and story (The Kid)";
 TN.opw2_u5a="K2 Phonics: Unit 5 · in (pin, fin, bin, win)";TN.opw2_u5b="K2 Phonics: Unit 5 · ig (fig, wig, big, dig)";TN.opw2_u5c="K2 Phonics: Unit 5 · it, ix (pit, hit, six, mix)";TN.opw2_u5d="K2 Phonics: Unit 5 · review and story (Help!)";TN.opw2_u6a="K2 Phonics: Unit 6 · o (fox, log, ox, rod)";TN.opw2_u6b="K2 Phonics: Unit 6 · ot (pot, hot, cot, dot)";TN.opw2_u6c="K2 Phonics: Unit 6 · op (top, mop, hop, pop)";TN.opw2_u6d="K2 Phonics: Unit 6 · review and story (The Fox)";TN.opw2_r3a="K2 Phonics: Review 3 (Units 5-6) · Part 1: song, rhyme and blend";TN.opw2_r3b="K2 Phonics: Review 3 (Units 5-6) · Part 2: read, match and game";TN.opw2_u7a="K2 Phonics: Unit 7 · u (sun, up, jug, hug)";TN.opw2_u7b="K2 Phonics: Unit 7 · ug (bug, rug, mug)";TN.opw2_u7c="K2 Phonics: Unit 7 · ud, up (bud, mud, pup, cup)";TN.opw2_u7d="K2 Phonics: Unit 7 · review and story (The Mud)";TN.opw2_u8a="K2 Phonics: Unit 8 · ut (nut, hut, cut)";TN.opw2_u8b="K2 Phonics: Unit 8 · ub, um (cub, tub, gum, hum)";TN.opw2_u8c="K2 Phonics: Unit 8 · un (bun, run, fun)";TN.opw2_u8d="K2 Phonics: Unit 8 · review and story (Friends)";TN.opw2_r4a="K2 Phonics: Review 4 (Units 7-8) · Part 1: song, rhyme and blend";TN.opw2_r4b="K2 Phonics: Review 4 (Units 7-8) · Part 2: read, match and game";
@@ -91,72 +90,4 @@ function ed(op){ED.push(op);upd()}
 if(window.KGT){const tp=KGT.picker(()=>{document.documentElement.dataset.theme=KGT.active();thFx();upd()});tp.style.cssText='width:100%;max-width:340px;font-size:16px;padding:10px 12px;border-radius:12px';$('thx').appendChild(tp);$('throw').style.display='';document.documentElement.dataset.theme=KGT.active()}
 let TFX=null;function thFx(){if(TFX){TFX.remove();TFX=null}if(window.KGT)TFX=KGT.page(document.body,{w:innerWidth,h:innerHeight,flakes:50,tint:'rgba(140,175,215,'});if(TFX)TFX.style.zIndex='-1'}thFx();
 upd();
-</script><script>
-/* ===== Lesson browser (8 Dec 2026): level tabs, search, grouped tiles with short names. Drives the hidden #t select. ===== */
-(function(){
-const has=k=>typeof LESSONS!=='undefined'&&LESSONS[k];
-const full=k=>(TN&&TN[k])||(LESSONS[k]&&LESSONS[k].title)||k;
-const T=(k,t,sub)=>({k,t,sub});
-const L1='abcdefghijklmnopqrstuvwxyz'.split('');
-const k1ph=[];L1.forEach(c=>{k1ph.push(T('phonics_'+c,c.toUpperCase()+c));const r={f:1,l:2,r:3,z:4}[c];if(r){k1ph.push(T('opw1_r'+r+'a','Review '+r,'song'));k1ph.push(T('opw1_r'+r+'b','Review '+r,'game'))}});
-const k2=[];const UN={1:'short a',2:'short a',3:'short e',4:'short i',5:'short i',6:'short o',7:'short u',8:'short u'};
-for(let u=1;u<=8;u++){const row=[];'abcd'.split('').forEach(x=>{const k='opw2_u'+u+x;if(!has(k))return;const f=full(k);
-  const m=f.match(/Unit \d+ · (.+?) \((.+)\)$/);if(x==='d'){const st=(f.match(/\((.+)\)$/)||[])[1]||'Story';row.push(T(k,'Story',st))}else if(m)row.push(T(k,m[1],m[2]));else row.push(T(k,x))});
-  k2.push({h:'Unit '+u+' · '+UN[u],items:row});
-  if(u%2===0){const r=u/2;k2.push({h:'Review '+r+' (Units '+(u-1)+'-'+u+')',items:[T('opw2_r'+r+'a','Part 1','song, rhyme, blend'),T('opw2_r'+r+'b','Part 2','read, match, game')],rev:1})}}
-const LV={
- K1:[{h:'Phonics · Oxford Phonics World 1',grid:k1ph,cls:'abc'},
-     {h:'English · Pippa and Pop 1',items:[T('pp1_u7a','U7 · 1','Clothes words'),T('pp1_u7b','U7 · 2','Letter i'),T('pp1_u7c','U7 · 3',"I've got..."),T('pp1_u7d','U7 · 4','Review'),T('pp1_u8a','U8 · 1','Transport')]},
-     {h:'Integration',items:[T('w8_weather','W8 · 1','Weather'),T('w8_daynight','W8 · 2','Day and night'),T('w8_storm','W8 · 3','Stay safe'),T('sky','In the sky',''),T('senses_obs','My five senses','observation'),T('senses','Five senses','my body')]},
-     {h:'Topics',items:[T('zoo','Zoo',''),T('farm','Farm',''),T('weather','Weather',''),T('things','Things around us',''),T('shapes','Shapes','')]}],
- K2:[{h:'Phonics · Oxford Phonics World 2',units:k2},{h:'Integration',items:[T('senses_k2','Five senses','in the garden')]}],
- K3:[{h:'Integration',items:[T('senses_k3','Five senses','sense-sational garden')]}]};
-const lvOf=k=>{for(const l in LV)for(const g of LV[l]){const all=(g.grid||g.items||[]).concat(...(g.units||[]).map(u=>u.items));if(all.some(x=>x.k===k))return l}return 'K1'};
-const css=`<style>
-#lbx{margin-bottom:18px}
-#lbx+.feat{margin-top:4px}
-.lbt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.lbt .lv{font:800 16px Nunito,sans-serif;padding:9px 22px;border-radius:999px;border:2px solid #d9e2ec;background:#fff;color:#16324F;cursor:pointer}
-.lbt .lv.on{background:#B91C1C;border-color:#B91C1C;color:#fff}
-.lbt .lv small{font-weight:700;opacity:.75;margin-left:4px}
-.lbt input{flex:1;min-width:180px;font:600 15px Nunito,sans-serif;padding:10px 14px;border-radius:12px;border:2px solid #d9e2ec}
-.lbg{border:1px solid #e3e9f0;border-radius:14px;padding:10px 12px 12px;margin-bottom:10px;background:#fbfcfe}
-.lbg h4{margin:0 0 8px;font:800 14px Nunito,sans-serif;color:#5a7084;text-transform:uppercase;letter-spacing:.4px;display:flex;justify-content:space-between}
-.lbg h4 span{font-weight:700;text-transform:none;letter-spacing:0}
-.lbw{display:flex;flex-wrap:wrap;gap:6px}
-.lbu{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;align-items:center;margin:4px 0}
-.lbu .uh{font:800 13px Nunito,sans-serif;color:#16324F}
-.lbu.rv .uh{color:#B91C1C}
-.lbc{font:800 15px Nunito,sans-serif;color:#16324F;background:#fff;border:2px solid #d9e2ec;border-radius:10px;padding:6px 12px;cursor:pointer;text-align:left;line-height:1.15}
-.lbc small{display:block;font-weight:600;font-size:11.5px;color:#6b7f92}
-.lbc:hover{border-color:#2E7CC4}
-.lbc.on{background:#16324F;border-color:#16324F;color:#fff}.lbc.on small{color:#cfe0f1}
-.abc .lbc{min-width:44px;text-align:center;font-size:17px;padding:7px 8px}
-.abc .lbc.rv,.lbu.rv .lbc{border-color:#f3c0c0;background:#fff6f6}.abc .lbc.rv{font-size:13px;min-width:0}
-.abc .lbc.on,.lbu.rv .lbc.on{background:#B91C1C;border-color:#B91C1C;color:#fff}
-.lbsel{font:700 14px Nunito,sans-serif;color:#16324F;background:#eef5fb;border-radius:10px;padding:9px 12px}
-.lbsel b{color:#B91C1C}
-.lbx-empty{color:#6b7f92;font-weight:700;padding:6px}
-@media(max-width:600px){.lbu{grid-template-columns:1fr}.lbu .uh{margin-top:6px}}
-</style>`;
-document.head.insertAdjacentHTML('beforeend',css);
-const box=document.getElementById('lbx');let LVL=lvOf($('t').value),Q='';
-function chip(x,extra){if(!has(x.k))return'';const on=$('t').value===x.k;return`<button type="button" class="lbc ${extra||''} ${on?'on':''}" title="${full(x.k).replace(/"/g,'&quot;')}" onclick="lbPick('${x.k}')">${x.t}${x.sub?`<small>${x.sub}</small>`:''}</button>`}
-function render(){const lv=Object.keys(LV);const cnt=l=>LV[l].reduce((n,g)=>n+(g.grid||g.items||[]).concat(...(g.units||[]).map(u=>u.items)).filter(x=>has(x.k)).length,0);
- let h=`<div class="lbt">${lv.map(l=>`<button type="button" class="lv ${l===LVL&&!Q?'on':''}" onclick="lbLv('${l}')">${l}<small>${cnt(l)}</small></button>`).join('')}<input id="lbq" placeholder="Search lessons (e.g. fox, review, weather)" value="${Q.replace(/"/g,'&quot;')}" oninput="lbQ(this.value)"></div>`;
- if(Q){const q=Q.toLowerCase();const hits=[];for(const l of lv)for(const g of LV[l]){const all=(g.grid||g.items||[]).concat(...(g.units||[]).map(u=>u.items));all.forEach(x=>{if(has(x.k)&&(full(x.k)+' '+x.t+' '+(x.sub||'')+' '+l).toLowerCase().includes(q))hits.push(x)})}
-  h+=`<div class="lbg"><h4>Search results<span>${hits.length}</span></h4><div class="lbw">${hits.map(x=>chip(Object.assign({},x,{sub:full(x.k)}))).join('')||'<div class="lbx-empty">No lessons match.</div>'}</div></div>`}
- else LV[LVL].forEach(g=>{
-  if(g.grid){h+=`<div class="lbg"><h4>${g.h}<span>tap a letter</span></h4><div class="lbw ${g.cls||''}">${g.grid.map(x=>chip(x.sub?{k:x.k,t:x.t+' '+x.sub}:x,x.sub?'rv':'')).join('')}</div></div>`}
-  else if(g.units){h+=`<div class="lbg"><h4>${g.h}</h4>${g.units.map(u=>`<div class="lbu ${u.rev?'rv':''}"><div class="uh">${u.h}</div><div class="lbw">${u.items.map(x=>chip(x)).join('')}</div></div>`).join('')}</div>`}
-  else{const it=g.items.map(x=>chip(x)).join('');if(it)h+=`<div class="lbg"><h4>${g.h}</h4><div class="lbw">${it}</div></div>`}});
- h+=`<div class="lbsel">Selected: <b>${full($('t').value)}</b></div>`;box.innerHTML=h;
- if(Q){const i=document.getElementById('lbq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
-window.lbPick=k=>{$('t').value=k;LVL=lvOf(k);Q='';$('t').onchange();render()};
-window.lbLv=l=>{LVL=l;Q='';render()};
-window.lbQ=v=>{Q=v.trim()?v:'';render()};
-const old=$('t').onchange;$('t').onchange=function(){old&&old();render()};
-render();
-})();
-</script>
-</body></html>
+</script></body></html>
