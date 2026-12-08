@@ -90,4 +90,49 @@ function ed(op){ED.push(op);upd()}
 if(window.KGT){const tp=KGT.picker(()=>{document.documentElement.dataset.theme=KGT.active();thFx();upd()});tp.style.cssText='width:100%;max-width:340px;font-size:16px;padding:10px 12px;border-radius:12px';$('thx').appendChild(tp);$('throw').style.display='';document.documentElement.dataset.theme=KGT.active()}
 let TFX=null;function thFx(){if(TFX){TFX.remove();TFX=null}if(window.KGT)TFX=KGT.page(document.body,{w:innerWidth,h:innerHeight,flakes:50,tint:'rgba(140,175,215,'});if(TFX)TFX.style.zIndex='-1'}thFx();
 upd();
-</script></body></html>
+</script><script>
+/* ===== Step-by-step lesson picker (8 Dec 2026): Level -> Subject -> Unit -> Lesson, short names. Drives the hidden #t select. ===== */
+(function(){
+const R=[];const add=(lv,sj,un,k,nm)=>R.push({lv,sj,un,k,nm});
+// K1 Phonics (OPW1): letters in book order with the Reviews where the book has them
+[['A–F','abcdef',1],['G–L','ghijkl',2],['M–R','mnopqr',3],['S–Z','stuvwxyz',4]].forEach(([u,ls,r])=>{const un='Letters '+u;
+ ls.split('').forEach(c=>add('K1','Phonics (Oxford Phonics World 1)',un,'phonics_'+c,'Letter '+c.toUpperCase()));
+ add('K1','Phonics (Oxford Phonics World 1)',un,'opw1_r'+r+'a','Review '+r+' · song and listening');add('K1','Phonics (Oxford Phonics World 1)',un,'opw1_r'+r+'b','Review '+r+' · match and game')});
+// K1 English (Pippa and Pop 1)
+[['pp1_u7a','1 · Clothes words'],['pp1_u7b',"2 · Letter i, Tommy's T-shirt"],['pp1_u7c',"3 · I've got... (clothes)"],['pp1_u7d','4 · Review and project']].forEach(([k,n])=>add('K1','English (Pippa and Pop 1)','Unit 7 · Clothes',k,n));
+add('K1','English (Pippa and Pop 1)','Unit 8 · Transport','pp1_u8a','1 · Transport words');
+// K1 Integration
+add('K1','Integration','Week 8 · Weather and seasons','w8_weather','1 · The weather (Tue)');add('K1','Integration','Week 8 · Weather and seasons','w8_daynight','2 · Sky and space (Wed)');add('K1','Integration','Week 8 · Weather and seasons','w8_storm','3 · Stay safe (Fri)');
+add('K1','Integration','Week 8 · Weather and seasons','sky','In the sky');
+add('K1','Integration','Five senses','senses_obs','My five senses (observation)');add('K1','Integration','Five senses','senses','My body');
+// K1 Topics
+[['zoo','Zoo'],['farm','Farm animals'],['weather','Weather'],['things','Things around us'],['shapes','Shapes']].forEach(([k,n])=>add('K1','Topics','All topics',k,n));
+// K2 Phonics (OPW2): units + reviews in book order, names from the lesson list
+const UN={1:'short a',2:'short a',3:'short e',4:'short i',5:'short i',6:'short o',7:'short u',8:'short u'};
+for(let u=1;u<=8;u++){'abcd'.split('').forEach(x=>{const k='opw2_u'+u+x,t=(TN&&TN[k])||'';const m=t.match(/Unit \d+ · (.+?) \((.+)\)$/);
+  add('K2','Phonics (Oxford Phonics World 2)','Unit '+u+' · '+UN[u],k,x==='d'?'Story · '+((t.match(/\((.+)\)$/)||[])[1]||''):(m?m[1]+' – '+m[2]:k))});
+ if(u%2===0){const r=u/2,un='Review '+r+' (Units '+(u-1)+'–'+u+')';add('K2','Phonics (Oxford Phonics World 2)',un,'opw2_r'+r+'a','Part 1 · song, rhyme and blend');add('K2','Phonics (Oxford Phonics World 2)',un,'opw2_r'+r+'b','Part 2 · read, match and game')}}
+add('K2','Integration','Five senses','senses_k2','In the garden');
+add('K3','Integration','Five senses','senses_k3','Sense-sational garden');
+// anything not placed above still appears (Other)
+const placed=new Set(R.map(r=>r.k));Object.keys(LESSONS).forEach(k=>{if(!placed.has(k))add((LESSONS[k].level||'K1').slice(0,2),'Other','Other lessons',k,(TN&&TN[k])||LESSONS[k].title||k)});
+const rows=R.filter(r=>LESSONS[r.k]);
+const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+const tRow=$('t').closest('.row');tRow.style.display='none';
+tRow.insertAdjacentHTML('beforebegin','<div class="row" id="pick"><div><label for="pl">Level</label><select id="pl"></select></div><div><label for="ps">Subject</label><select id="ps"></select></div></div><div class="row" id="pick2"><div><label for="pu">Unit / week</label><select id="pu"></select></div><div><label for="pn">Lesson</label><select id="pn"></select></div></div>');
+const fill=(id,vals,sel,lab)=>{const s=$(id);s.innerHTML='';vals.forEach(v=>s.add(new Option(lab?lab(v):v,v)));if(sel!==undefined&&vals.includes(sel))s.value=sel};
+function sync(fromK){const k=fromK||$('t').value;const cur=rows.find(r=>r.k===k)||rows[0];
+ fill('pl',uniq(rows.map(r=>r.lv)),cur.lv);
+ fill('ps',uniq(rows.filter(r=>r.lv===cur.lv).map(r=>r.sj)),cur.sj);
+ fill('pu',uniq(rows.filter(r=>r.lv===cur.lv&&r.sj===cur.sj).map(r=>r.un)),cur.un);
+ const ls=rows.filter(r=>r.lv===cur.lv&&r.sj===cur.sj&&r.un===cur.un);fill('pn',ls.map(r=>r.k),cur.k,v=>ls.find(r=>r.k===v).nm)}
+function pick(k){if($('t').value!==k){$('t').value=k;$('t').onchange()}sync(k)}
+$('pl').onchange=()=>{const r=rows.find(r=>r.lv===$('pl').value);pick(r.k)};
+$('ps').onchange=()=>{const r=rows.find(r=>r.lv===$('pl').value&&r.sj===$('ps').value);pick(r.k)};
+$('pu').onchange=()=>{const r=rows.find(r=>r.lv===$('pl').value&&r.sj===$('ps').value&&r.un===$('pu').value);pick(r.k)};
+$('pn').onchange=()=>pick($('pn').value);
+const QL=new URLSearchParams(location.search).get('l');
+if(QL&&!new URLSearchParams(location.search).get('t')){const r=rows.find(r=>r.lv===QL);if(r)pick(r.k);else sync()}else sync();
+})();
+</script>
+</body></html>
