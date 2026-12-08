@@ -117,20 +117,86 @@ add('K3','Integration','Five senses','senses_k3','Sense-sational garden');
 // anything not placed above still appears (Other)
 const placed=new Set(R.map(r=>r.k));Object.keys(LESSONS).forEach(k=>{if(!placed.has(k))add((LESSONS[k].level||'K1').slice(0,2),'Other','Other lessons',k,(TN&&TN[k])||LESSONS[k].title||k)});
 const rows=R.filter(r=>LESSONS[r.k]);
+/* book pages for search: OPW1 letter lessons (SB page + next, WB page) and OPW1 review workbook pages */
+const OP1={a:[4,2],b:[6,3],c:[8,4],d:[12,6],e:[14,7],f:[16,8],g:[24,12],h:[26,13],i:[28,14],j:[32,16],k:[34,17],l:[36,18],m:[44,22],n:[46,23],o:[48,24],p:[52,26],q:[54,27],r:[56,28],s:[64,32],t:[66,33],u:[68,34],v:[70,35],w:[74,37],x:[76,38],y:[78,39],z:[80,40]};
+const RWB={1:[10,11],2:[20,21],3:[30,31],4:[42,43]};
+const rng=(a,b)=>{const o=[];for(let i=+a;i<=+(b||a);i++)o.push(i);return o};
+rows.forEach(r=>{const L=LESSONS[r.k]||{},sub=L.sub||'';r.sb=[];r.wb=[];r.book='';
+ const m=sub.match(/pp?\. (\d+)(?:-(\d+))?/);if(m)r.sb=rng(m[1],m[2]);
+ const w=sub.match(/Workbook pp?\. (\d+)(?:-(\d+))?/);if(w)r.wb=rng(w[1],w[2]);
+ const c=(r.k.match(/^phonics_([a-z])$/)||[])[1];if(c&&OP1[c]){r.sb=[OP1[c][0],OP1[c][0]+1];r.wb=[OP1[c][1]]}
+ const rv=(r.k.match(/^opw1_r(\d)/)||[])[1];if(rv&&!r.wb.length)r.wb=RWB[rv].slice();
+ r.book=/^opw2/.test(r.k)?'OPW2':/^(phonics_|opw1)/.test(r.k)?'OPW1':/^pp1/.test(r.k)?'Pippa and Pop 1':'';
+ r.hay=[r.lv,r.sj,r.un,r.nm,r.book==='Pippa and Pop 1'?'pp1 p&p pp':'',r.book,(TN&&TN[r.k])||'',L.title||'',sub,(L.vocab||L.words||[]).join(' ')].join(' ').toLowerCase();
+ r.vw=(L.vocab||L.words||[]).map(x=>String(x).toLowerCase())});
+const pages=r=>[r.sb.length?(r.book?r.book+' ':'')+(r.sb.length>1?'pp. '+r.sb[0]+'–'+r.sb[r.sb.length-1]:'p. '+r.sb[0]):'',r.wb.length?'Workbook '+(r.wb.length>1?'pp. '+r.wb[0]+'–'+r.wb[r.wb.length-1]:'p. '+r.wb[0]):''].filter(Boolean).join(' · ');
 const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
 const tRow=$('t').closest('.row');tRow.style.display='none';
-tRow.insertAdjacentHTML('beforebegin','<div class="row" id="pick"><div><label for="pl">Level</label><select id="pl"></select></div><div><label for="ps">Subject</label><select id="ps"></select></div></div><div class="row" id="pick2"><div><label for="pu">Unit / week</label><select id="pu"></select></div><div><label for="pn">Lesson</label><select id="pn"></select></div></div>');
+tRow.insertAdjacentHTML('beforebegin','<div class="lpk"><div class="lpk-hd"><b>Choose a lesson</b><span>Search, or use the four boxes</span></div><div class="lpk-s"><span class="ic">&#128269;</span><input id="lq" type="search" autocomplete="off" placeholder="Search: a word (fox), a sound (-ug), Unit 3, Review 2, page 45, workbook 13, weather..." aria-label="Search lessons"><div id="lres" class="lres" hidden></div></div><div class="row" id="pick"><div><label for="pl">Level</label><select id="pl"></select></div><div><label for="ps">Subject</label><select id="ps"></select></div></div><div class="row" id="pick2"><div><label for="pu">Unit / week</label><select id="pu"></select></div><div><label for="pn">Lesson</label><select id="pn"></select></div></div><div class="lsel" id="lsel"></div></div>');
+try{const fe=document.getElementById('feat'),pk=document.querySelector('.lpk');if(fe&&pk)pk.after(fe)}catch(e){}
 const fill=(id,vals,sel,lab)=>{const s=$(id);s.innerHTML='';vals.forEach(v=>s.add(new Option(lab?lab(v):v,v)));if(sel!==undefined&&vals.includes(sel))s.value=sel};
 function sync(fromK){const k=fromK||$('t').value;const cur=rows.find(r=>r.k===k)||rows[0];
  fill('pl',uniq(rows.map(r=>r.lv)),cur.lv);
  fill('ps',uniq(rows.filter(r=>r.lv===cur.lv).map(r=>r.sj)),cur.sj);
  fill('pu',uniq(rows.filter(r=>r.lv===cur.lv&&r.sj===cur.sj).map(r=>r.un)),cur.un);
- const ls=rows.filter(r=>r.lv===cur.lv&&r.sj===cur.sj&&r.un===cur.un);fill('pn',ls.map(r=>r.k),cur.k,v=>ls.find(r=>r.k===v).nm)}
+ const ls=rows.filter(r=>r.lv===cur.lv&&r.sj===cur.sj&&r.un===cur.un);fill('pn',ls.map(r=>r.k),cur.k,v=>ls.find(r=>r.k===v).nm);
+ const pg=pages(cur);$('lsel').innerHTML='<span class="cr">'+[cur.lv,cur.sj,cur.un].map(esc).join(' &rsaquo; ')+'</span><b>'+esc(cur.nm)+'</b>'+(pg?'<span class="pg">&#128214; '+esc(pg)+'</span>':'')}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function pick(k){if($('t').value!==k){$('t').value=k;$('t').onchange()}sync(k)}
 $('pl').onchange=()=>{const r=rows.find(r=>r.lv===$('pl').value);pick(r.k)};
 $('ps').onchange=()=>{const r=rows.find(r=>r.lv===$('pl').value&&r.sj===$('ps').value);pick(r.k)};
 $('pu').onchange=()=>{const r=rows.find(r=>r.lv===$('pl').value&&r.sj===$('ps').value&&r.un===$('pu').value);pick(r.k)};
 $('pn').onchange=()=>pick($('pn').value);
+/* ---- search ---- */
+function find(q){q=q.trim().toLowerCase();if(!q)return[];
+ let m,want=null;
+ if((m=q.match(/^(?:wb|workbook|work book)\s*(?:pp?|page|pg)?\.?\s*(\d+)$/)))want={wb:+m[1]};
+ else if(q!=='pp1'&&(m=q.match(/^(?:p|pp|pg|page|sb|book|student book)\.?\s*(\d+)$/)))want={sb:+m[1]};
+ else if((m=q.match(/^(\d+)$/)))want={any:+m[1]};
+ const out=[];
+ rows.forEach(r=>{let sc=0;
+  if(want){if(want.wb!==undefined&&r.wb.includes(want.wb))sc=3;if(want.sb!==undefined&&r.sb.includes(want.sb))sc=3;
+   if(want.any!==undefined){if(r.sb.includes(want.any)||r.wb.includes(want.any))sc=3;else if(new RegExp('\\b(unit|review|week|u)\\s*'+want.any+'\\b').test(r.hay))sc=2}}
+  else{let rest=q,ok=true;const un=(r.un+' '+r.nm).toLowerCase();
+   rest=rest.replace(/\b(unit|review|week|lesson|u)\s*([0-9]+)\b/g,(x,kw,n)=>{if(!new RegExp('\\b'+(kw==='u'?'unit':kw)+'\\s*'+n+'\\b').test(un))ok=false;else sc+=4;return ' '});
+   rest=rest.replace(/\bletter\s+([a-z])\b/g,(x,n)=>{if(r.nm.toLowerCase()!=='letter '+n)ok=false;else sc+=4;return ' '});
+   rest=rest.replace(/(^|\s)-([a-z]{1,3})\b/g,(x,s,f)=>{const fam=new RegExp('(^|[ ,])'+f+'( |,|$)').test(r.nm.toLowerCase().split(' – ')[0]);if(!(fam||r.vw.some(w=>w.endsWith(f)&&w.length<=f.length+2)))ok=false;else sc+=fam?6:3;return ' '});
+   const ws=rest.split(/\s+/).filter(Boolean);
+   if(ok&&(sc||ws.length)&&ws.every(w=>r.hay.includes(w))){sc+=1;if(ws.some(w=>r.vw.includes(w)))sc+=3;if(ws.length&&r.nm.toLowerCase().includes(rest.trim()))sc+=2}else sc=0}
+  if(sc)out.push([sc,r])});
+ return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).slice(0,12)}
+let HI=0,RES=[];
+function hl(t,q){const w=q.trim().replace(/^-/,'');if(!w||/^\d|^(wb|workbook|p|pp|pg|page|sb)\b/i.test(q.trim()))return esc(t);return esc(t).replace(new RegExp('('+w.split(/\s+/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','ig'),'<mark>$1</mark>')}
+function showRes(){const q=$('lq').value;RES=find(q);const box=$('lres');
+ if(!q.trim()){box.hidden=true;return}
+ box.hidden=false;HI=Math.min(HI,Math.max(0,RES.length-1));
+ box.innerHTML=RES.length?RES.map((r,i)=>{const L=LESSONS[r.k]||{},vw=(L.vocab||L.words||[]).slice(0,6).join(', '),pg=pages(r);
+  return '<button type="button" class="lr'+(i===HI?' on':'')+'" data-k="'+r.k+'"><span class="lv">'+r.lv+'</span><span class="bd"><b>'+hl(r.nm,q)+'</b><span class="cr">'+esc(r.sj)+' &rsaquo; '+hl(r.un,q)+'</span>'+(pg||vw?'<span class="mt">'+(pg?'&#128214; '+esc(pg)+(vw?' · ':''):'')+(vw?hl(vw,q):'')+'</span>':'')+'</span></button>'}).join(''):'<div class="lnone">No lessons match. Try a word, a sound like -ug, Unit 3 or page 45.</div>';
+ box.querySelectorAll('.lr').forEach(b=>b.onmousedown=e=>{e.preventDefault();choose(b.dataset.k)})}
+function choose(k){pick(k);$('lq').value='';$('lres').hidden=true;$('lq').blur();const c=document.querySelector('.lpk');c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),700)}
+$('lq').oninput=()=>{HI=0;showRes()};
+$('lq').onfocus=showRes;$('lq').onblur=()=>setTimeout(()=>{$('lres').hidden=true},120);
+$('lq').onkeydown=e=>{if($('lres').hidden)return;if(e.key==='ArrowDown'){HI=Math.min(RES.length-1,HI+1);showRes();e.preventDefault()}else if(e.key==='ArrowUp'){HI=Math.max(0,HI-1);showRes();e.preventDefault()}else if(e.key==='Enter'){if(RES[HI])choose(RES[HI].k);e.preventDefault()}else if(e.key==='Escape'){$('lq').value='';$('lres').hidden=true}};
+document.head.insertAdjacentHTML('beforeend',`<style>
+.lpk{border:1px solid #e3e9f0;background:#f7fafd;border-radius:16px;padding:14px 16px 12px;margin-bottom:16px;transition:box-shadow .3s}
+.lpk.flash{box-shadow:0 0 0 4px rgba(185,28,28,.25)}
+.lpk-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.lpk-hd b{font:800 17px Nunito,sans-serif;color:#16324F}.lpk-hd span{font:600 13px Nunito,sans-serif;color:#6b7f92}
+.lpk-s{position:relative;margin-bottom:12px}
+.lpk-s .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;opacity:.6;pointer-events:none}
+.lpk-s input{width:100%;box-sizing:border-box;font:600 16px Nunito,sans-serif;padding:13px 14px 13px 42px;border-radius:12px;border:2px solid #d9e2ec;background:#fff;outline:none}
+.lpk-s input:focus{border-color:#B91C1C}
+.lres{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid #d9e2ec;border-radius:14px;box-shadow:0 18px 40px rgba(22,50,79,.18);max-height:420px;overflow:auto;padding:6px}
+.lr{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer;font-family:Nunito,sans-serif}
+.lr.on,.lr:hover{background:#eef5fb}
+.lr .lv{flex:none;font:800 12px Nunito,sans-serif;color:#fff;background:#16324F;border-radius:6px;padding:3px 7px;margin-top:2px}
+.lr .bd{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lr b{font-size:15.5px;color:#16324F}.lr .cr{font-size:12.5px;color:#5a7084;font-weight:700}.lr .mt{font-size:12.5px;color:#6b7f92}
+.lr mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}
+.lnone{padding:12px;color:#6b7f92;font-weight:700}
+.lpk .row{margin-bottom:10px}
+.lsel{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;background:#fff;border:1px dashed #cfdbe7;border-radius:12px;padding:9px 12px;font:600 13px Nunito,sans-serif;color:#5a7084}
+.lsel b{font-size:15px;color:#B91C1C}.lsel .pg{color:#16324F}
+</style>`);
 const QL=new URLSearchParams(location.search).get('l');
 if(QL&&!new URLSearchParams(location.search).get('t')){const r=rows.find(r=>r.lv===QL);if(r)pick(r.k);else sync()}else sync();
 })();
