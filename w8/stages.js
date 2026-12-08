@@ -22,7 +22,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .thb .ic{font-size:230px;line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:pop .5s}
 .thb .tx{font:700 96px Fredoka,sans-serif;color:#fff;-webkit-text-stroke:14px #16324F;paint-order:stroke fill}
 .thb.ok .tx{-webkit-text-stroke-color:#1b7a34}.thb.no .tx{-webkit-text-stroke-color:#B91C1C}
-.thr{display:flex;gap:60px}.thr div{font-size:120px;background:#fff;border-radius:50%;width:170px;height:170px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 0 #9ec9ea}
+.thr{display:flex;gap:60px}
+.thr .thk{cursor:pointer;transition:transform .15s}.thr .thk:hover{transform:scale(1.08)}.thr .thk:active{transform:scale(.94)}.thr .thk.no{animation:thshake .45s;background:#FFE1E1!important;box-shadow:0 10px 0 #e8a0a0!important}
+@keyframes thshake{0%,100%{transform:none}20%{transform:translateX(-14px)}40%{transform:translateX(14px)}60%{transform:translateX(-9px)}80%{transform:translateX(9px)}}.thr div{font-size:120px;background:#fff;border-radius:50%;width:170px;height:170px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 0 #9ec9ea}
 .thcap{font:700 46px Fredoka,sans-serif;color:var(--ink);background:rgba(255,255,255,.9);border-radius:36px;padding:4px 30px;max-width:1300px;text-align:center}
 .cdw{display:flex;flex-direction:column;align-items:center;gap:10px}
 .cdn{font:700 420px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:26px #B91C1C;paint-order:stroke fill;text-shadow:0 18px 0 #7f1414;animation:pop .35s}
@@ -55,13 +57,14 @@ const thQ=()=>{const it=thIt();return (it&&it.q)||TH().q||'Safe or not safe?'};/
 const thW=()=>{const it=thIt();if(it&&it.w&&typeof Tv==='function')Tv(it.w,250)};
 GI.thumbs=function(){S.th={i:0,rev:0,k:(S.th?S.th.k:0)+1};T(thQ());MD('think');thW()};
 const A={};
-A.thn=p=>{const n=TH().items.length,j=S.th.i+p;if(j<0)return;if(j>=n){nextSt(1);return}S.th={i:j,rev:0,k:S.th.k+1};T(thQ());MD('think');thW()};
-A.threv=()=>{const it=thIt();S.th.rev=1;FX(it.ok?'good':'oops');MD(it.ok?'happy':'sad');T(it.say)};
+A.thn=p=>{const n=TH().items.length,j=S.th.i+p;if(j<0)return;if(j>=n){nextSt(1);return}S.th={i:j,rev:0,k:S.th.k+1,bad:0};T(thQ());MD('think');thW()};
+A.threv=()=>{const it=thIt();S.th.rev=1;FX('good');MD('happy');T(it.say)};/* showing the answer is never 'wrong': no oops sound for a correct thumbs-down */
+A.thpick=p=>{const it=thIt();if(!it||S.th.rev)return;const up=+p===1;if(up===!!it.ok){S.th.rev=1;S.th.pk=up?1:0;FX('good');MD('happy');T(it.say)}else{S.th.wp=up?1:0;S.th.bad=(S.th.bad||0)+1;FX('oops');MD('sad');T('Try again!')}};
 A.thsay=()=>{const it=thIt();T(S.th.rev?it.say:thQ());if(!S.th.rev)thW()};
 function thHTML(){const it=thIt(),O=S.th,n=TH().items.length;try{const LM=window.LOCALMEDIA=window.LOCALMEDIA||{},vk='vox:'+window.CURTOPIC,mp=LM[vk]=LM[vk]||{};TH().items.forEach(x=>{if(x.au&&x.w){const k=String(x.w).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(!mp[k])mp[k]=x.au}})}catch(e){}
  const dots=`<div class="sxdots">${TH().items.map((_,j)=>`<i class="${j===O.i?'on':''}"></i>`).join('')}</div>`;
  const badge=O.rev?`<div class="thb ${it.ok?'ok':'no'}"><div class="ic">${it.ok?'\u{1F44D}':'\u{1F44E}'}</div><div class="tx">${it.ok?(TH().yes||'Safe!'):(TH().no||'Not safe!')}</div></div>`:'';
- return (TH().teams===false?'':wsBar())+`<div class="thw"><div class="thq">${esc(thQ())}</div><div class="thp" onclick="act('thsay')"><img class="bgb" src="${it.img}"><img class="fg" src="${it.img}">${badge}<div class="ltbt">${it.w?`<button class="sh" onclick="event.stopPropagation();act('thsay')">\u{1F50A} Listen</button>`:''}${O.rev?`<button class="up" onclick="event.stopPropagation();act('thn',1)">\u25B6 Next</button>`:`<button class="up" onclick="event.stopPropagation();act('threv')">\u2753 Answer</button>`}</div></div>${O.rev?`<div class="thcap">${esc(it.say)}</div>`:`<div class="thr"><div>\u{1F44D}</div><div>\u{1F44E}</div></div>`}${dots}</div>`}
+ return (TH().teams===false?'':wsBar())+`<div class="thw"><div class="thq">${esc(thQ())}</div><div class="thp" onclick="act('thsay')"><img class="bgb" src="${it.img}"><img class="fg" src="${it.img}">${badge}<div class="ltbt">${it.w?`<button class="sh" onclick="event.stopPropagation();act('thsay')">\u{1F50A} Listen</button>`:''}${O.rev?`<button class="up" onclick="event.stopPropagation();act('thn',1)">\u25B6 Next</button>`:`<button class="up" onclick="event.stopPropagation();act('threv')">\u2753 Answer</button>`}</div></div>${O.rev?`<div class="thcap">${esc(it.say)}</div>`:`<div class="thr"><div class="thk ${O.bad&&O.wp===1?'no':''}" data-k="${O.bad||0}" onclick="act('thpick',1)" title="Thumbs up">\u{1F44D}</div><div class="thk ${O.bad&&O.wp===0?'no':''}" data-k="${O.bad||0}" onclick="act('thpick',0)" title="Thumbs down">\u{1F44E}</div></div>`}${dots}</div>`}
 function thCtl(B){const O=S.th,n=TH().items.length;return B('&#9664; Back','thn',-1,'g')+(O.rev?B('Say it','thsay','','o'):B('Show answer','threv','','y'))+B(O.i<n-1?'Next &#9654;':'Done','thn',1,O.rev?'y':'g')+(TH().teams===false?'':wsBtns(B))+`<span class="lab">${O.i+1} / ${n} · ${O.rev?'':(TH().hint||'Thumbs up = safe, thumbs down = not safe')}</span>`}
 
 /* ---------- countdown: rocket ---------- */
