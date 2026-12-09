@@ -123,11 +123,14 @@ A.sxsay=()=>{const it=sxNow();if(!it)return;if(it.mys&&!S.sx.rev){FX(it.snd);ret
 const TP=()=>(L.touch&&L.touch.parts)||L.words;
 const tSay=p=>(L.touch&&L.touch.say&&L.touch.say[p])||('Touch your '+p+'!');
 GI.touchme=function(){S.tm={p:null,trick:null,rev:0,easy:S.tm?S.tm.easy:0,auto:0,n:0,win:0};T((L.touch&&L.touch.intro)||'Stand up!');MD('windy')};
+const tmBody=()=>!(L.touch&&L.touch.say&&Object.keys(L.touch.say).some(k=>k!=='hands'));
+function tmVoice(p){try{if(typeof lyUrl==='function'&&lyUrl(tSay(p)))return;const v=(L.touch&&L.touch.vox&&L.touch.vox[p])||p;if(typeof Tv==='function')Tv(v,150)}catch(e){}}
 let tmT=null,tmR=null;function tmStop(){clearInterval(tmT);clearTimeout(tmR);tmT=null}
 A.tmnext=()=>{const P=TP();let p;do{p=P[Math.floor(Math.random()*P.length)]}while(P.length>1&&p===S.tm.p);let tr;do{tr=P[Math.floor(Math.random()*P.length)]}while(tr===p);
- S.tm.p=p;S.tm.trick=tr;S.tm.rev=0;S.tm.win=0;S.tm.n++;T(tSay(p));MD('windy');
+ S.tm.p=p;S.tm.trick=tr;S.tm.rev=0;S.tm.win=0;S.tm.n++;T(tSay(p));MD('windy');tmVoice(p);
  if(S.tm.auto){clearTimeout(tmR);const k=S.tm.n;const ep=EP;tmR=setTimeout(()=>{if(ep===EP&&S.tm&&S.tm.n===k&&S.tm.auto){S.tm.rev=1;push()}},S.tm.auto===2?2200:3200)}};
 A.tmrev=()=>{if(!S.tm.p)return;S.tm.rev=1;FX('good');T(S.tm.p+'!')};
+A.tmagain=()=>{if(!S.tm.p)return;T(tSay(S.tm.p));tmVoice(S.tm.p)};
 A.tmeasy=()=>{S.tm.easy=S.tm.easy?0:1};
 A.tmauto=()=>{S.tm.auto=(S.tm.auto+1)%3;tmStop();if(S.tm.auto){const ms=S.tm.auto===2?4500:6500;tmT=setInterval(()=>{if(cur().res!=='touchme'||!S.tm.auto||S.tm.win){tmStop();return}act('tmnext')},ms);act('tmnext')}};
 A.tmwin=()=>{tmStop();S.tm.auto=0;S.tm.win=1;win();FX('win');MD('happy');T((L.touch&&L.touch.winner)||'We have a winner!')};
@@ -135,9 +138,9 @@ A.tmreset=()=>{tmStop();GI.touchme()};
 function tmHTML(){const O=S.tm;
  if(O.win)return`<div class="tmwin"><div class="cup">\u{1F3C6}</div><div class="tmw">Winner!</div><div class="tmn">Well done, everyone!</div></div>`;
  if(!O.p)return`<div class="tmh">${(L.touch&&L.touch.head)||'Touch your...!'}</div><div class="tmgrid">${TP().map(p=>`<div><img src="${img(p)}">${p}</div>`).join('')}</div><div class="tmn" style="margin-top:22px">Stand up! Listen carefully!</div>`;
- const show=O.easy||O.rev,tip=VIEW==='teacher'&&!O.rev?`<div class="tmtip">Trick: say <b>${O.p}</b>, point to your <b>${O.trick}</b></div>`:'';
- return`<div class="tmh" style="font-size:84px;margin-bottom:14px">${(L.touch&&L.touch.head)||(O.p==='hands'&&L.touch&&L.touch.say&&L.touch.say.hands?'Show me your...':'Touch your...')}</div><div class="tmbig">${show?`<div class="tmcard"><img src="${img(O.p)}"></div><div class="tmw">${O.p}!</div>`:`<div class="tmq">?</div><div class="tmbig" style="flex-direction:column;gap:20px"><div class="tmw" style="font-size:120px">Listen!</div><button onclick="event.stopPropagation();act('tmrev')">Show answer</button></div>`}</div><div class="tmn">Call ${O.n}</div>${tip}`}
-function tmCtl(B){const O=S.tm;return B(O.p?'Next call &#9654;':'Start: first call','tmnext','','y')+B('Show answer','tmrev','',O.rev?'g':'o')+B(O.easy?'Easy: picture on':'Hard: picture hidden','tmeasy','','g')+B(['Auto: off','Auto: slow','Auto: fast'][O.auto],'tmauto','',O.auto?'y':'g')+B('Winner! \u{1F3C6}','tmwin','','o')+B('Restart','tmreset','','g')+(O.p&&!O.rev?`<span class="lab">Trick: point to your <b>${O.trick}</b></span>`:'')}
+ const show=O.easy||O.rev,tip=VIEW==='teacher'&&!O.rev?`<div class="tmtip">${tmBody()?`Trick: say <b>${O.p}</b>, point to your <b>${O.trick}</b>`:`Trick: say <b>${O.p}</b>, but you do the <b>${O.trick}</b> action`}</div>`:'';
+ return`<div class="tmh" style="font-size:84px;margin-bottom:14px">${(L.touch&&L.touch.head)||(O.p==='hands'&&L.touch&&L.touch.say&&L.touch.say.hands?'Show me your...':tmBody()?'Touch your...':'Show me!')}</div><div class="tmbig">${show?`<div class="tmcard"><img src="${img(O.p)}"></div><div class="tmw">${O.p}!</div>`:`<div class="tmq">?</div><div class="tmbig" style="flex-direction:column;gap:20px"><div class="tmw" style="font-size:120px">Listen!</div><button onclick="event.stopPropagation();act('tmrev')">Show answer</button></div>`}</div><div class="tmn">Call ${O.n}</div>${tip}`}
+function tmCtl(B){const O=S.tm;return B(O.p?'Next call &#9654;':'Start: first call','tmnext','','y')+B('Show answer','tmrev','',O.rev?'g':'o')+B(O.easy?'Easy: picture on':'Hard: picture hidden','tmeasy','','g')+B(['Auto: off','Auto: slow','Auto: fast'][O.auto],'tmauto','',O.auto?'y':'g')+B('Winner! \u{1F3C6}','tmwin','','o')+B('Restart','tmreset','','g')+B('Say it again','tmagain','','g')+(O.p&&!O.rev?`<span class="lab">${tmBody()?`Trick: point to your <b>${O.trick}</b>`:`Trick: you do the <b>${O.trick}</b> action`}</span>`:'')}
 
 /* ---------- pmatch: Match it! ---------- */
 const MX=()=>L.match;
