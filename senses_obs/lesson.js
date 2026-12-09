@@ -60,7 +60,7 @@ window.EXTRA_LESSONS.senses_obs={
  week:"7",unit:"7",unitName:"Five Senses",date:"Friday 4 December 2026",cls:"K1A",
  objective:"Children can name eyes, ears, nose, mouth and hands, say what each one does (I see, I hear, I smell, I taste, I touch) and match each sense to a real thing.",
  objectives:["Name the five body parts: eyes, ears, nose, mouth, hands.","Say what each one does: see, hear, smell, taste, touch.","Match a body part to a real thing (nose → flower, ears → bell).","Follow a spoken command and touch the right body part."],
- vocab:["eyes","ears","nose","mouth","hands","see","hear","smell","taste","touch","head","tummy","knees","toes","shoulders"],
+ vocab:["eyes","ears","nose","mouth","hands","see","hear","smell","taste","touch"],
  structures:["I see with my eyes.","I hear with my ears.","I smell with my nose.","I taste with my mouth.","I touch with my hands.","Touch your nose!"],
  prep:["Open the Lesson Builder, choose 'My Five Senses' and press Open lesson player","Press 'Open student screen' and drag that window onto the TV; press Full screen","Test the sound before the class arrives (Cloud's voice, the chant, one YouTube song)","Clear a space on the carpet so every child can stand up and move","Optional: stickers or stamps for the end of the lesson"],
  materials:["Laptop, TV and speakers","Real photos and short videos","Five Senses chant","Songs: hello, Five Senses, cool down, goodbye","Stickers or stamps"],
@@ -93,7 +93,7 @@ window.EXTRA_LESSONS.senses_obs={
   say:{rainbow:"I see a rainbow with my eyes!",bell:"I hear a bell with my ears!",flower:"I smell a flower with my nose!",lemon:"I taste a lemon with my mouth!","teddy bear":"I touch a teddy bear with my hands!",
    butterfly:"I see a butterfly with my eyes!",drum:"I hear a drum with my ears!",cookie:"I smell cookies with my nose!",apple:"I taste an apple with my mouth!","ice cube":"I touch ice with my hands!"},
   sayAlt:{"cookie|mouth":"I taste a cookie with my mouth!","apple|nose":"I smell an apple with my nose!"}},
- touch:{parts:["eyes","ears","nose","mouth","hands","head","tummy","knees","toes","shoulders"],
+ touch:{parts:["eyes","ears","nose","mouth","hands"],
   say:{hands:"Show me your hands!"},intro:"Stand up! Let's play Touch your...!",winner:"We have a winner!"},
  fixed:[
   {name:"Hello song",phase:"Intro",kind:"greet",pur:"greet",mood:"hello",min:3,res:"yt",ytBank:"greet",

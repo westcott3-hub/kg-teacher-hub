@@ -15,3 +15,7 @@ Crops from the school-licensed Pupil's Book p. 102 (nine-cars, ten-bikes).
 Book pages/audio (pp. 97–105, tracks 61–70) from media-lib/pp1 (already in the builder).
 Word/line recordings (pp1_u8/vox) cut from book tracks 64–69. Lines with no recording stay silent (Lily list in notes/elevenlabs-todo.md).
 Reused: pp1_u8a road scene, mascot art, yt song bank.
+
+## 9 Dec 2026 audit fixes
+- img/light-red.jpg, img/light-yellow.jpg, img/num-7.jpg … num-10.jpg: Gemini (Google AI Pro), generated 9 Dec 2026. Replace earlier code-drawn cards.
+- img/light-green.jpg: copy of integ/real/greenlight.jpg (Pexels).

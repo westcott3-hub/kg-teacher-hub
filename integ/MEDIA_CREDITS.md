@@ -217,7 +217,7 @@ Photos and 6-second clips from Pexels (free licence), by file name and Pexels id
 - real/writeletter.mp4: https://www.pexels.com/video/7343467/
 - real/computer.mp4: https://www.pexels.com/video/854167/
 - real/greenlight.jpg, snail.jpg, videocall.jpg, type.jpg, click.jpg, listen.jpg: frames from the clips above
-- real/flag_jp.jpg: drawn
+- real/flag_jp.jpg: Gemini (Google AI Pro), 9 Dec 2026 (replaces a drawn flag).
 
 Sounds from Pixabay (free licence), trimmed to 4 s:
 

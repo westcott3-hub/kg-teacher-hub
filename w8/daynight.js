@@ -41,7 +41,7 @@ window.EXTRA_LESSONS.w8_daynight={
  chant:["What's in the sky? I see the sun! It's day, it's day! Hooray!","What's in the sky? I see the moon! It's night, it's night! Shh...","What's in the sky? I see the stars! Twinkle, twinkle, twinkle!","Good morning! Good morning! I go to school!","Good night! Good night! I go to sleep..."],
  chant2:{title:"Sky and space chant",sing:'w8/audio/chant-sky-sing.mp3',turn:'w8/audio/chant-sky-turn.mp3',parts:["sun", "moon", "stars", "school", "sleep"],lines:[[5.06, 14.36], [16.22, 24.86], [26.94, 35.64], [36.76, 46.36], [47.76, 56.4]],len:58.5,credit:'Made with Gemini for this lesson'},
  chantActions:["Big sun with your arms, then hands up.","Hands by your cheek, finger on lips.","Twinkle your fingers.","Walk on the spot with a backpack.","Hands by your cheek, slow and quiet."],
- reveal:{head:"Recap quiz: Tuesday's weather!",q:"How's the weather?",intro:"Remember Tuesday? Hands up when you know!",dur:12,zoom:7,items:[
+ reveal:{head:"Tuesday's weather!",q:"How's the weather?",intro:"Remember Tuesday? Hands up when you know!",dur:12,zoom:7,items:[
    {img:WI+'real-rainy.jpg',say:"It's rainy!"},{img:R+'hotseason.jpg',say:"It's hot!"},{img:WI+'real-windy.jpg',say:"It's windy!"},{img:R+'hat.jpg',say:"It's sunny! I need my hat!"},{img:R+'coat.jpg',say:"It's cold! I need my coat!"},{img:R+'thunder.jpg',say:"It's cloudy! Boom! Thunder!"}]},
  match:{q:"Is it day or night?",rounds:[
    [["day","sun"],["night","moon"],["day","school"],["night","sleep"]],
