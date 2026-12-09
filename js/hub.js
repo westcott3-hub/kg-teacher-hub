@@ -176,14 +176,34 @@ function hubTopic(sub,weekNum,cls){
   catch(e){return"";}
 }
 
-// ── LESSON BUILDER LINKS (K1 only) ────────────────────────────────────────────
+// ── LESSON BUILDER LINKS (K1 all subjects; K2A/B and K3A/B Phonics) ───────────
+// K2/K3 Phonics: Oxford Phonics World 2/3 lessons, matched by the week's words (2+ shared words), "story" -> that unit's story lesson, "Review N" -> review lesson.
+const HUB_OPW_VOC={"opw2_u1a":"cat ant yak ax","opw2_u1b":"ram jam yam dam","opw2_u1c":"fan man pan can","opw2_u2a":"dad pad bag rag","opw2_u2b":"cap map nap tap","opw2_u2c":"bat rat hat mat","opw2_u3a":"web egg vet ten","opw2_u3b":"jet net wet pet","opw2_u3c":"hen pen red bed","opw2_u4a":"hip ink zip in","opw2_u4b":"lip tip sip rip","opw2_u4c":"bib rib kid lid","opw2_u5a":"pin fin bin win","opw2_u5b":"fig wig big dig","opw2_u5c":"pit hit six mix","opw2_u6a":"fox log ox rod","opw2_u6b":"pot hot cot dot","opw2_u6c":"top mop hop pop","opw2_u7a":"sun up jug hug","opw2_u7b":"bug rug mug","opw2_u7c":"bud mud pup cup","opw2_u8a":"nut hut cut","opw2_u8b":"cub tub gum hum","opw2_u8c":"bun run fun","opw3_u1a":"tape cape cane mane","opw3_u1b":"game cake name lake","opw3_u1c":"gate wave skate cave","opw3_u2a":"kite pine ripe fine","opw3_u2b":"lime bike time hike","opw3_u2c":"five nine dive line","opw3_u3a":"home bone cone rope","opw3_u3b":"cube mute cute mule","opw3_u3c":"tube june tune rule","opw3_u4a":"rain nail tail wait","opw3_u4b":"bay day say pay","opw3_u4c":"sail mail hay may","opw3_u5a":"bee feet seed jeep","opw3_u5b":"leaf eat sea meat","opw3_u5c":"candy key happy money","opw3_u6a":"light night high right","opw3_u6b":"pie tie lie die","opw3_u6c":"spy sky cry my","opw3_u7a":"boat coat soap road","opw3_u7b":"bow row yellow pillow","opw3_u7c":"goat toad elbow window","opw3_u8a":"blue glue clue tuesday","opw3_u8b":"fruit suit new dew","opw3_u8c":"moon zoo food boot"};
+function hubOpwId(lv,text){
+  const t=String(text||"").toLowerCase(),b="opw"+lv;
+  const r=t.match(/review\s*(\d)/);if(r&&+r[1]>=1&&+r[1]<=4)return b+"_r"+r[1]+(/match|game|write/.test(t)?"b":"a");
+  const ws=new Set(t.split(/[^a-z]+/).filter(Boolean));let best=null,bs=1;
+  for(const k in HUB_OPW_VOC){if(k.indexOf(b+"_")!==0)continue;const n=HUB_OPW_VOC[k].split(" ").filter(w=>ws.has(w)).length;if(n>bs){bs=n;best=k;}}
+  if(best&&/story/.test(t))best=best.slice(0,-1)+"d";
+  return best;
+}
+function hubOpwText(cls,tp){ // topic label + that week's vocab from K2_TOPICS / K3_TOPICS
+  const T=/^K2/.test(cls)?(typeof K2_TOPICS!=="undefined"&&K2_TOPICS.Phonics):(typeof K3_TOPICS!=="undefined"&&K3_TOPICS.Phonics);
+  const L=T||[],i=L.findIndex(x=>x&&getTopicLabel(x,false)===tp),e=L[i];if(!e)return tp;
+  let x=tp+" "+(e.topic||"")+" "+(e.vocab||"");
+  if(e.unit==null&&!/story/i.test(x)){let u=0;for(let j=i-1;j>=0;j--)if(L[j]&&L[j].unit){u=L[j].unit;break;}
+    if(u)x+=" review "+Math.ceil(u/2)+(L[i-1]&&L[i-1].unit==null&&L[i-1].topic===e.topic?" game":"");}
+  return x;
+}
 // Topic text -> Lesson Builder lesson id. English P&P lessons are matched by unit + pages (one lesson per week).
 const HUB_PP_LESSONS=[[/Unit 7\b.*Clothes/i,"pp1_u7a"],[/Unit 8\b.*pp\. 94-96/i,"pp1_u8a"]];
 function hubLessonId(cls,sub,topic){
-  if(!/^K1[AB]$/.test(String(cls||"").trim()))return null; // MLP K1 only (IEP K1/1-3 use other books)
-  const sb=String(sub||""),tp=String(topic||"");
+  const c=String(cls||"").trim(),sb=String(sub||""),tp=String(topic||"");
+  if(/^K[23][AB]$/.test(c))return /Phonics/.test(sb)&&tp?hubOpwId(c[1],hubOpwText(c,tp)):null; // MLP K2/K3: Phonics only for now
+  if(!/^K1[AB]$/.test(c))return null; // IEP classes use other books
   if(!/English|Phonics|Integration|Science|Play|Math/.test(sb))return null;
-  if(/Phonics/.test(sb)){const m=tp.match(/^Letter ([A-Z])\b/);return m?"phonics_"+m[1].toLowerCase():null;}
+  if(/Phonics/.test(sb)){const m=tp.match(/^Letter ([A-Z])\b/);if(m)return "phonics_"+m[1].toLowerCase();
+    const r=tp.match(/^Review ([1-4])\b/);return r?"opw1_r"+r[1]+(/match/i.test(tp)?"b":"a"):null;}
   if(/English/.test(sb)&&/Unit [0-9]/.test(tp)){const hit=HUB_PP_LESSONS.find(x=>x[0].test(tp));return hit?hit[1]:null;}
   if(/^The Weather\b/.test(tp))return "w8_weather";
   if(/^Sky and Space\b/.test(tp))return "w8_daynight";
@@ -329,7 +349,7 @@ function hubLessonsView(){
   h.push('<section class="hub-card"><h2 class="hub-h2">'+T("lessonsTopics")+'</h2><div class="hub-ltop">'+TOP.map(t=>'<a href="'+hubE(u)+'?t='+t[0]+'" target="_blank" rel="noopener"><span class="i">'+t[1]+'</span><span class="n">'+hubE(t[2])+'</span></a>').join("")+'</div></section>');
   h.push('</div><div class="hub-colB">');
   h.push('<section class="hub-card hub-lessons"><a class="hub-btn hub-lbig" href="'+hubE(u)+'" target="_blank" rel="noopener">'+hubIcon("lessons",20)+' '+T("lessonsOpen")+'</a>');
-  h.push('<div class="hub-lklv">'+["K1","K2","K3"].map(l=>l==="K1"?'<a class="hub-lgo" href="'+hubE(u)+'?l='+l+'" target="_blank" rel="noopener">'+hubE(T("lessonsLevel",{l:l}))+'</a>':'<span class="hub-lgo soon">'+hubE(T("lessonsSoon",{l:l}))+'</span>').join("")+'</div>');
+  h.push('<div class="hub-lklv">'+["K1","K2","K3"].map(l=>'<a class="hub-lgo" href="'+hubE(u)+'?l='+l+'" target="_blank" rel="noopener">'+hubE(T("lessonsLevel",{l:l}))+'</a>').join("")+'</div>');
   h.push('<div class="hub-ltip">'+hubE(T("lessonsTip"))+'</div></section>');
   h.push('<section class="hub-card"><h2 class="hub-h2">'+T("lessonsHow")+'</h2><ol class="hub-lhow">'+[1,2,3].map(i=>'<li><b>'+i+'</b><span>'+hubE(T("lessonsStep"+i))+'</span></li>').join("")+'</ol></section>');
   h.push('</div></div>');
