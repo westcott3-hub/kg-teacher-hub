@@ -230,7 +230,7 @@ function hubLessons(name,dayName,weekNum){
     const tt=getTimetableForCls(cls)[cls]||{};const periods=getPeriodsForCls(cls);
     (tt[dayName]||[]).forEach((p,i)=>{
       if(p&&periods[i]&&hubNorm(p.teacher)===key)
-        out.push({cls,sub:p.sub,p:periods[i],idx:i,day:dayName,topic:hubSeg(hubTopic(p.sub,weekNum,cls),cls,p.sub,dayName,i)});
+        out.push({cls,sub:p.sub,p:periods[i],idx:i,day:dayName,wk:weekNum,topic:hubSeg(hubTopic(p.sub,weekNum,cls),cls,p.sub,dayName,i)});
     });
   });
   Object.keys(TIMETABLE_HELP||{}).forEach(tn=>{
@@ -456,12 +456,12 @@ function hubFilter(v){
     g.style.display=any?"":"none";
   });
 }
-function hubOpenLesson(cls,idx,day){
+function hubOpenLesson(cls,idx,day,wk){
   const period=((getTimetableForCls(cls)[cls]||{})[day]||[])[idx];
   const p=getPeriodsForCls(cls)[idx];
   if(!period||!p)return;
   S.cls=cls;
-  S.popup={type:"period",cls,periodIdx:idx,day,period,p};
+  S.popup={type:"period",cls,periodIdx:idx,day,period,p,wk:wk||0};
   render();
 }
 function hubOpenRes(sub,cls){
@@ -586,7 +586,7 @@ function hubLessonRow(l,state,showDay,obs){
   const ink=hubInk(l.sub);
   const tag=state==="now"?'<span class="hub-tag now">'+T("now").toUpperCase()+'</span>':state==="next"?'<span class="hub-tag next">'+T("nextTag")+'</span>':'';
   const meta=[hubE(l.cls),l.p.label,l.help?T("help"):""].filter(Boolean).join(" · ");
-  const click=l.help?'':' onclick="hubOpenLesson(\''+l.cls.split(",")[0].trim()+'\','+l.idx+',\''+l.day+'\')"';
+  const click=l.help?'':' onclick="hubOpenLesson(\''+l.cls.split(",")[0].trim()+'\','+l.idx+',\''+l.day+'\','+(l.wk||0)+')"';
   return '<button class="hub-lrow'+(obs?" isobs":"")+(state==="done"?" done":"")+(state==="now"?" isnow":"")+'"'+click+'>'
     +'<span class="tm"><b>'+l.p.start+'</b><i>'+l.p.end+'</i></span>'
     +'<span class="bar" style="background:'+subColor(l.sub)+'"></span>'
@@ -643,7 +643,7 @@ function hubToday(){
         h.push('<div class="main"><span class="bar" style="background:'+subColor(hero.sub)+'"></span><div><div class="sb" style="color:'+hubInk(hero.sub)+'">'+hubE(hubSub(hero.sub))+'</div><div class="mt">'+hubE(hero.cls)+' · '+T("period")+' '+hero.p.label.replace("P","")+(hero.topic?' · '+hubE(hero.topic):'')+'</div></div></div>');
         const _hu=hero.help?null:hubLessonPlay(hero.cls,hero.sub,hero.topic);
         h.push('<div class="acts">'+(_hu?'<button class="hub-btn" onclick="hubOpenBuilder(event,\''+_hu+'\')">&#9654; '+T("openLessonBig")+'</button>':'')+'<button class="hub-btn'+(_hu?' sec':'')+'" onclick="hubOpenRes(\''+hero.sub.replace(/'/g,"")+'\',\''+hero.cls+'\')">'+T("openResources")+'</button>'
-          +(hero.help?'':'<button class="hub-btn sec" onclick="hubOpenLesson(\''+hero.cls.split(",")[0].trim()+'\','+hero.idx+',\''+hero.day+'\')">'+T("details")+'</button>')+'</div>');
+          +(hero.help?'':'<button class="hub-btn sec" onclick="hubOpenLesson(\''+hero.cls.split(",")[0].trim()+'\','+hero.idx+',\''+hero.day+'\','+(hero.wk||0)+')">'+T("details")+'</button>')+'</div>');
         h.push('</section>');
       } else if(lessons.length){
         h.push('<section class="hub-card hub-done">'+hubIcon("check",22,"#1E7A46",2.4)+'<b>'+T("noMoreLessons")+'</b></section>');

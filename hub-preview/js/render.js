@@ -1391,7 +1391,14 @@ function renderPeriodPopup(){
     const resLevel=cls.startsWith('K3')?'K3':cls.startsWith('K2')?'K2':'K1';
     return(r.prog||'MLP')===resProg&&(r.level||'K1')===resLevel;
   });
-  const sw=getCurrentSchoolWeek();
+  const sw0=getCurrentSchoolWeek();const wkN=S.popup.wk||(sw0&&sw0.week)||0;
+  const sw=(typeof SCHOOL_WEEKS!=="undefined"&&SCHOOL_WEEKS.find(w=>w.week===wkN))||sw0;
+  // This lesson's own topic for that week (not the school-wide Integration theme), plus a link to its ready-made lesson
+  let topic="",lid=null;
+  try{topic=(typeof hubSeg==="function"&&typeof hubTopic==="function")?hubSeg(hubTopic(subj,wkN,cls),cls,subj,day,S.popup.periodIdx):"";}catch(e){topic="";}
+  try{lid=(typeof hubLessonId==="function")?hubLessonId(cls,subj,topic):null;}catch(e){lid=null;}
+  const _T=(k,d)=>{try{const v=typeof T==="function"?T(k):"";return v&&v!==k?v:d;}catch(e){return d;}};
+  const isInteg=/Integration/.test(subj||"");
 
   return`<div class="modal-bg" onclick="if(event.target===this){S.popup=null;render()}">
     <div class="modal-box" style="max-width:420px">
@@ -1405,8 +1412,13 @@ function renderPeriodPopup(){
         <button onclick="S.popup=null;render()" style="margin-left:auto;background:none;border:none;cursor:pointer;color:#94a3b8;font-size:1.1rem;padding:0">✕</button>
       </div>
 
-      ${sw?`<div style="background:#f0f9ff;border-radius:8px;padding:0.5rem 0.7rem;margin-bottom:0.75rem;font-size:0.72rem;color:#0369a1">
-        📚 ${sw.sem} · Week ${dispWk(sw.week)} · <strong>${sw.unit}</strong>
+      ${sw?`<div style="background:#f0f9ff;border-radius:8px;padding:0.5rem 0.7rem;margin-bottom:0.75rem;font-size:0.78rem;color:#0369a1">
+        📚 ${sw.sem} · Week ${dispWk(sw.week)}${isInteg&&!topic?` · <strong>${sw.unit}</strong>`:""}
+        ${topic?`<div style="margin-top:0.3rem;font-size:0.9rem;font-weight:700;color:#0f172a">${topic}</div>`:`<div style="margin-top:0.3rem;color:#64748b">No topic set for this lesson this week.</div>`}
+      </div>`:""}
+      ${lid?`<div style="display:flex;gap:0.5rem;margin-bottom:0.75rem">
+        <a class="btn" href="${LESSON_BUILDER_URL}player.html?m=ipdpc&min=40&s=1&t=${lid}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#B91C1C;color:#fff;text-decoration:none">▶ ${_T("openLessonBig","Open lesson")}</a>
+        <a class="btn" href="${LESSON_BUILDER_URL}plan.html?m=ipdpc&min=40&s=1&t=${lid}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#f1f5f9;color:#334155;text-decoration:none">${_T("lessonsPlan","Lesson plan")}</a>
       </div>`:""}
 
       ${matchedRes.length>0
