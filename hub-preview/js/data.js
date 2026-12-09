@@ -2021,7 +2021,15 @@ function getIntegrationTheme(weekNum){
   return w&&w.unit?w.unit:null;
 }
 // Wrapper: Integration falls back to the course-outline theme when no detailed entry exists (e.g. S2)
+// Integration lessons in the Lesson Builder, per week and level (MLP only). " | " = 1st | 2nd | 3rd Integration lesson of the week; "Tue:" etc. = by weekday.
+const INTEGRATION_LESSONS={
+  29:{K1:"Christmas and New Year",K2:"Christmas and New Year",K3:"Christmas and New Year"},
+  30:{K1:"Tue: Tools and Appliances 1 · Machines at home | Wed: Tools and Appliances 2 · Tools | Fri: Tools and Appliances 3 · Hot! Don't touch!",
+      K2:"Tools and Appliances 1 · What do we use it for? | Tools and Appliances 2 · Who uses it? | Tools and Appliances 3 · Where is it? Is it safe?",
+      K3:"Tools and Appliances 1 · How does it help us? | Tools and Appliances 2 · Tools and the people who use them | Tools and Appliances 3 · Before and now"}
+};
 function getWeekTopic(subject,weekNum,cls){
+  if(subject&&/Integration/.test(subject)&&!/\//.test(String(cls||""))){const m=String(cls||"").match(/^K([123])[AB]$/),e=INTEGRATION_LESSONS[weekNum];if(m&&e&&e['K'+m[1]])return e['K'+m[1]];}
   const t=_getWeekTopicRaw(subject,weekNum,cls);
   if(t||!subject||!/Integration/.test(subject))return t;
   const th=getIntegrationTheme(weekNum);

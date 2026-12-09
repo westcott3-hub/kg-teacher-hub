@@ -191,7 +191,9 @@ function hubOpwId(lv,text){
 const HUB_PP_LESSONS=[[/Unit 7\b.*Clothes/i,"pp1_u7a"],[/Unit 8\b.*pp\. 94-96/i,"pp1_u8a"]];
 function hubLessonId(cls,sub,topic){
   const c=String(cls||"").trim(),sb=String(sub||""),tp=String(topic||"");
-  if(/^K[23][AB]$/.test(c))return /Phonics/.test(sb)&&tp?hubOpwId(c[1],tp):null; // MLP K2/K3: Phonics only for now
+  const lv=(c.match(/^K([123])[AB]$/)||[])[1];
+  if(lv&&/Integration/.test(sb)){if(/Christmas and New Year/i.test(tp))return "xmas_k"+lv;const ta=tp.match(/Tools and Appliances ([123])/);if(ta)return "tools_k"+lv+"abc"[ta[1]-1];}
+  if(/^K[23][AB]$/.test(c))return /Phonics/.test(sb)&&tp?hubOpwId(c[1],tp):null; // MLP K2/K3: Phonics + the Integration lessons above
   if(!/^K1[AB]$/.test(c))return null; // IEP classes use other books
   if(!/English|Phonics|Integration|Science|Play|Math/.test(sb))return null;
   if(/Phonics/.test(sb)){const m=tp.match(/^Letter ([A-Z])\b/);if(m)return "phonics_"+m[1].toLowerCase();
