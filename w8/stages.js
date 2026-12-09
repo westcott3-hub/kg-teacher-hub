@@ -144,7 +144,8 @@ function swCtl(B){const O=S.sw;return B(O.call?'Next call ▶':'First call','swn
 /* ---------- reveal: a zoomed-in photo slowly zooms out; first team to say the sentence scores ---------- */
 const RV=()=>L.reveal;
 GI.reveal=function(){wsLoad();S.rv={i:-1,t0:0,pe:null,ans:0,order:shf2(RV().items.map((_,j)=>j)),ox:50,oy:50};T(RV().intro||'What is it? Look carefully!');MD('think')};
-A.rvnext=()=>{const O=S.rv;const i=O.i+1;if(i>=O.order.length){nextSt(1);return}S.rv=Object.assign({},O,{i,t0:Date.now()+400,pe:null,ans:0,ox:20+Math.round(Math.random()*60),oy:25+Math.round(Math.random()*50)});T(RV().q||"What's the weather?");MD('think')};
+A.rvnext=()=>{const O=S.rv;const i=O.i+1;if(i>=O.order.length){nextSt(1);return}S.rv=Object.assign({},O,{i,t0:Date.now()+400,pe:null,ans:0,ox:20+Math.round(Math.random()*60),oy:25+Math.round(Math.random()*50)});T(RV().q||"What's the weather?");MD('think');const _it=RV().items[S.rv.order[i]];if(_it&&_it.snd)setTimeout(()=>{try{playSfx(_it.snd)}catch(e){}},1200)};
+A.rvsnd=()=>{const O=S.rv;if(O.i<0)return;const it=RV().items[O.order[O.i]];if(it&&it.snd)playSfx(it.snd)};
 A.rvstop=()=>{const O=S.rv;if(O.i<0||O.ans)return;if(O.pe===null||O.pe===undefined){O.pe=Math.max(0,Date.now()-O.t0)}else{O.t0=Date.now()-O.pe;O.pe=null}};
 A.rvwin=t=>{const O=S.rv;if(O.i<0)return;const it=RV().items[O.order[O.i]];O.ans=1;O.pe=null;if(t)wsAdd(t,1);FX('good');MD('happy');T((t?'Team '+t+'! ':'')+it.say)};
 const rvEl=O=>O.pe!==null&&O.pe!==undefined?O.pe:Math.max(0,Date.now()-O.t0);
@@ -153,7 +154,7 @@ function rvHTML(){const O=S.rv;
  if(O.i<0)return wsBar()+`<div class="cdw"><div class="swq">${esc(RV().head||'Slow reveal!')}</div><div class="swq" style="font-size:44px">Look carefully. Put your hand up and say the sentence!</div><div class="cdrk">\u{1F50D}</div></div>`;
  const it=RV().items[O.order[O.i]];
  return wsBar()+`<div class="rvw"><div class="swq">${esc(RV().q||"What's the weather?")}</div><div class="rvb"><img class="rvimg" src="${it.img}" style="transform-origin:${O.ox}% ${O.oy}%;transform:scale(${rvScale(O).toFixed(3)})">${O.ans?`<div class="rvans">${esc(it.say)}</div>`:''}</div><div class="sxdots">${O.order.map((_,j)=>`<i class="${j===O.i?'on':''}"></i>`).join('')}</div></div>`}
-function rvCtl(B){const O=S.rv;const it=O.i>=0?RV().items[O.order[O.i]]:null;return B(O.i<0?'Start: first photo':'Next photo ▶','rvnext','','y')+(O.i>=0&&!O.ans?B(O.pe!==null&&O.pe!==undefined?'Carry on zooming':'Pause (hand up!)','rvstop','','g')+B('Team A got it','rvwin','A','o')+B('Team B got it','rvwin','B','o')+B('Show answer','rvwin','','g'):'')+`<span class="lab">${it&&VIEW==='teacher'?'Answer: <b>'+esc(it.say)+'</b>':''}</span>`}
+function rvCtl(B){const O=S.rv;const it=O.i>=0?RV().items[O.order[O.i]]:null;return B(O.i<0?'Start: first photo':'Next photo ▶','rvnext','','y')+(O.i>=0&&!O.ans?B(O.pe!==null&&O.pe!==undefined?'Carry on zooming':'Pause (hand up!)','rvstop','','g')+B('Team A got it','rvwin','A','o')+B('Team B got it','rvwin','B','o')+B('Show answer','rvwin','','g')+(it&&it.snd?B('Play sound','rvsnd','','g'):''):'')+`<span class="lab">${it&&VIEW==='teacher'?'Answer: <b>'+esc(it.say)+'</b>':''}</span>`}
 setInterval(()=>{try{if(cur().res!=='reveal'||!S.rv||S.rv.i<0)return;const s=rvScale(S.rv);document.querySelectorAll('.rvimg').forEach(e=>e.style.transform='scale('+s.toFixed(3)+')')}catch(e){}},120);
 
 /* ---------- score: today's points and the week total ---------- */
