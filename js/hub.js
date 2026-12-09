@@ -194,7 +194,10 @@ function hubLessonId(cls,sub,topic){
   if(!/^K1[AB]$/.test(c))return null; // IEP classes use other books
   if(!/English|Phonics|Integration|Science|Play|Math/.test(sb))return null;
   if(/Phonics/.test(sb)){const m=tp.match(/^Letter ([A-Z])\b/);if(m)return "phonics_"+m[1].toLowerCase();
-    const r=tp.match(/^Review ([1-4])\b/);return r?"opw1_r"+r[1]+(/match/i.test(tp)?"b":"a"):null;}
+    const r=tp.match(/^Review ([1-4])\b/);if(r)return "opw1_r"+r[1]+(/match/i.test(tp)?"b":"a");
+    const us=tp.match(/^Unit ([1-8]) review \+ story/i);if(us)return "opw1_s"+us[1];
+    const ls=tp.match(/^(ABC|DEF|GHI|JKL|MNO|PQR|STUV|WXYZ) Story/);if(ls)return "opw1_s"+(["ABC","DEF","GHI","JKL","MNO","PQR","STUV","WXYZ"].indexOf(ls[1])+1);
+    return null;}
   if(/English/.test(sb)&&/Unit [0-9]/.test(tp)){const hit=HUB_PP_LESSONS.find(x=>x[0].test(tp));return hit?hit[1]:null;}
   if(/^The Weather\b/.test(tp))return "w8_weather";
   if(/^Sky and Space\b/.test(tp))return "w8_daynight";
@@ -337,7 +340,7 @@ function hubLessonsView(){
   }
   // Topics ready for K1
   const TOP=[["senses_obs","&#128065;&#65039;","Five Senses","My Five Senses"],["zoo","&#129409;","At the zoo","Zoo"],["farm","&#128004;","Farm animals","Farm"],["weather","&#9925;","Weather","Weather"],["things","&#9999;&#65039;","Things around us","Things"],["shapes","&#128311;","Shapes: flat and 3D","Shapes"],["pp1_u7a","&#128085;","Clothes (Pippa and Pop 1, Unit 7)","Clothes"],["pp1_u8a","&#128652;","Transport (Pippa and Pop 1, Unit 8)","Transport"],["sky","&#127769;","In the sky: sun, moon, stars, storms","Sky"],["phonics_a","&#128292;","Phonics: letters A–Z","Phonics"]];
-  const PH=[["phonics_a","K1","OPW1 · A–Z + reviews",34],["opw2_u1a","K2","OPW2 · short vowels",40],["opw3_u1a","K3","OPW3 · long vowels",40]];
+  const PH=[["phonics_a","K1","OPW1 · A–Z, stories + reviews",42],["opw2_u1a","K2","OPW2 · short vowels",40],["opw3_u1a","K3","OPW3 · long vowels",40]];
   h.push('<section class="hub-card"><h2 class="hub-h2">'+T("lessonsPhon")+'</h2><div class="hub-ltop">'+PH.map(t=>'<a href="'+hubE(u)+'?t='+t[0]+'" target="_blank" rel="noopener"><span class="i">'+t[1]+'</span><span class="n">'+hubE(t[2])+' · '+hubE(T("lessonsPhonN",{n:t[3]}))+'</span></a>').join("")+'</div></section>');
   h.push('<section class="hub-card"><h2 class="hub-h2">'+T("lessonsTopics")+'</h2><div class="hub-ltop">'+TOP.map(t=>'<a href="'+hubE(u)+'?t='+t[0]+'" target="_blank" rel="noopener"><span class="i">'+t[1]+'</span><span class="n">'+hubE(t[2])+'</span></a>').join("")+'</div></section>');
   h.push('</div><div class="hub-colB">');
