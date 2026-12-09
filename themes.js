@@ -26,7 +26,7 @@ const THEMES={
   }}
 };
 const ORDER=['auto','off','christmas'];
-function topicKey(t){t=t||'';if(t.startsWith('phonics_'))return 'phonics';if(t.startsWith('senses'))return 'senses';if(t.startsWith('pp1_u8'))return 'transport';if(t.startsWith('pp1_'))return 'clothes';return t}
+function topicKey(t){t=t||'';if(t.startsWith('phonics_'))return 'phonics';if(t.startsWith('senses'))return 'senses';if(t.startsWith('pp1_u8'))return 'transport';if(t.startsWith('pp1_u9'))return 'park';if(t.startsWith('pp1_'))return 'clothes';return t}
 function byDate(d){d=d||new Date();const v=(d.getMonth()+1)*100+d.getDate();for(const k in THEMES){const a=THEMES[k].auto;if(!a)continue;const s=a[0]*100+a[1],e=a[2]*100+a[3];if(s<=e?(v>=s&&v<=e):(v>=s||v<=e))return k}return 'off'}
 function choice(){let q=null;try{q=new URLSearchParams(location.search).get('th')}catch(e){}if(q&&(q in THEMES||q==='off'||q==='auto'))return q;let c=null;try{c=localStorage.getItem('kgTheme')}catch(e){}return c&&(c in THEMES||c==='off')?c:'auto'}
 function plainTopic(){try{const t=new URLSearchParams(location.search).get('t');const E=window.EXTRA_LESSONS||{};return !!(t&&E[t]&&E[t].plain)}catch(e){return false}}

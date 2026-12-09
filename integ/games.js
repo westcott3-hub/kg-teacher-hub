@@ -58,6 +58,20 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .parow{display:flex;gap:22px;justify-content:center}.parow div{cursor:pointer;border-radius:26px;overflow:hidden;border:8px solid #fff;box-shadow:0 8px 0 #9ec9ea;width:var(--pw,250px);height:calc(var(--pw,250px)*.72);background:#fff}.parow div.on{border-color:#FFC83D;transform:scale(1.06)}
 .parow img{width:100%;height:100%;object-fit:cover}
 .pat{font:700 120px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:14px #16324F;paint-order:stroke fill}
+.rcpill{position:absolute;left:50%;top:104px;transform:translateX(-50%);z-index:20;font:700 46px Fredoka,sans-serif;color:#fff;background:#8E6CF0;border-radius:40px;padding:2px 34px 6px;box-shadow:0 6px 0 rgba(0,0,0,.18);pointer-events:none}
+.omw{display:flex;flex-direction:column;align-items:center;gap:20px;animation:sxin .45s ease-out}
+.omg{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;background:rgba(255,255,255,.9);border-radius:40px;padding:26px 34px}
+.omi{object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}.omi.fly{animation:omfly .8s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes omfly{0%{transform:translate(600px,-500px) rotate(40deg) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.omn{font:700 200px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:16px #16324F;paint-order:stroke fill;position:absolute;right:120px;top:300px;animation:pop .45s}
+.miw{display:flex;flex-direction:column;align-items:center;gap:18px;animation:sxin .45s ease-out}
+.mip{position:relative;width:760px;height:520px;border-radius:34px;overflow:hidden;border:12px solid #fff;box-shadow:0 16px 0 #9ec9ea;background:#fff;cursor:pointer;perspective:1600px}
+.mih{position:absolute;top:0;bottom:0;width:50%;background-size:200% 100%;background-repeat:no-repeat}
+.mih.l{left:0;background-position:0 0}.mih.r{right:0;background-position:100% 0;transform-origin:left center;transform:rotateY(-90deg);opacity:0;transition:transform 1s cubic-bezier(.3,.8,.3,1),opacity .3s}
+.mih.r.o{transform:none;opacity:1}
+.mic{position:absolute;right:0;top:0;bottom:0;width:50%;background:repeating-linear-gradient(45deg,#E8F4FF 0 30px,#D4EAFB 30px 60px);display:flex;align-items:center;justify-content:center;font:700 220px Fredoka,sans-serif;color:#9ec9ea;transition:opacity .4s}.mic.o{opacity:0;pointer-events:none}
+.mil{position:absolute;left:50%;top:0;bottom:0;border-left:8px dashed #2F8FE0;transform:translateX(-4px)}
+.mip .lab{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:700 84px Fredoka,sans-serif;color:#fff;-webkit-text-stroke:13px #16324F;paint-order:stroke fill;animation:pop .45s}
 </style>`);
 const A={},R={},CT={},INIT={};
 
@@ -72,7 +86,7 @@ A.sopick=b=>{const O=S.so,it=soIt();if(!it||O.ok)return;if(b===it.bin){O.ok=1;O.
 A.sorev=()=>{const it=soIt();A.sopick(it.bin)};
 A.sosay=()=>{const it=soIt();T(S.so.ok?it.say:(SO().q||'Where does it go?'));if(!S.so.ok)VW(it.w)};
 A.socd=()=>{stopT();const ep=EP;S.so.cd=3;S.so.pk=null;FX('tap');T('3, 2, 1... point!');TM=setInterval(()=>{if(ep!==EP||!S.so||cur().res!=='sort'){stopT();return}S.so.cd--;if(S.so.cd===0){S.so.cd=-1;FX('win')}else if(S.so.cd<-1){S.so.cd=0;stopT()}else if(S.so.cd>0)FX('tap');push()},900)};
-R.sort=()=>{const O=S.so,X=SO(),it=soIt(),bn=X.bins,bw=bn.length>2?440:540,n=X.items.length;
+R.sort=()=>{const O=S.so,X=SO(),it=soIt(),bn=X.bins,bw=bn.length>2?400:460,n=X.items.length;
  const bins=bn.map(b=>`<div class="sob ${b.img?'':'ni'} ${O.pk===b.id?(O.ok?'ok':'no'):''}" data-k="${O.bad||0}" style="--bw:${bw}px;--bc:${b.c||'#6FC7F7'}" onclick="act('sopick','${b.id}')">${b.img?`<img class="bi" src="${b.img}">`:''}<div class="bt">${esc(b.t)}</div><div class="in">${(O.inb[b.id]||[]).map(j=>`<img src="${X.items[j].img}">`).join('')}</div></div>`).join('');
  const dots=`<div class="sodots">${X.items.map((_,j)=>`<i class="${j===O.i?'on':j<O.i?'d':''}"></i>`).join('')}</div>`;
  const cd=O.cd>0?`<div class="socd">${O.cd}</div>`:O.cd<0?`<div class="socd pt">Point!</div>`:'';
@@ -117,10 +131,32 @@ R.pair=()=>{const O=S.pa,X=PA(),it=O.s>=0?X.items[O.s]:null;
  return`<div class="paw"><div class="gq">${esc(X.head||'Show your friend!')}</div><div class="pab">${esc(it?paQ(it):X.q.replace('{w}','...'))}</div>${O.a&&it?`<div class="paa">${esc(it.a)}</div>`:`<div class="gcap">${esc(it?'Answer!':(X.tip||'Tap a picture. Ask a child.'))}</div>`}${row}<div class="gbtn">${it&&!O.a?`<button class="y" onclick="act('paans')">&#128172; Answer</button>`:''}<button onclick="act('patime')">&#9201; Pairs: go!</button></div></div>`};
 CT.pair=B=>{const O=S.pa,X=PA();return (O.s>=0&&!O.a?B('Show the answer','paans','','y'):'')+(O.t?B('Stop','pastop','','o'):B('Pairs: go! ('+(X.sec||90)+'s)','patime','','y'))+`<span class="lab">${O.t?'Pairs talking':'Model with one child first: tap a picture, ask, show the answer'}</span>`};
 
+
+/* ---------- onemore (One more!): a group of one photo; the class counts; One more flies one in; the number shows only when T. presses Show number. No number words are voiced. ---------- */
+const OM=()=>cur().onemore;
+INIT.onemore=()=>{const X=OM();S.om={n:X.start||3,show:0,add:0,k:(S.om?S.om.k:0)+1};T(X.q||'How many? Count with me!');MD('think')};
+A.omplus=()=>{const X=OM(),O=S.om;if(O.n>=(X.max||8)){T('That is a lot! New group!');return}S.om={n:O.n+1,show:0,add:1,k:O.k+1};FX('tap');MD('happy');T('One more! How many now?')};
+A.omshow=()=>{S.om.show=1;FX('good');MD('happy');T(String(S.om.n)+'!')};
+A.omnew=()=>{const X=OM(),mx=(X.max||8)-1;let n;do{n=1+Math.floor(Math.random()*Math.min(mx,X.newMax||5))}while(n===S.om.n);S.om={n,show:0,add:0,k:S.om.k+1};FX('tap');MD('think');T(X.q||'How many? Count with me!')};
+R.onemore=()=>{const X=OM(),O=S.om,sz=O.n>6?150:180;
+ const items=[...Array(O.n)].map((_,i)=>`<img src="${X.img}" class="omi ${O.add&&i===O.n-1?'fly':''}" style="width:${sz}px;height:${sz}px">`).join('');
+ return`<div class="omw"><div class="gq">${esc(O.show?(O.n+'!'):(X.q||'How many? Count with me!'))}</div><div class="omg" style="max-width:${4*(sz+24)}px">${items}</div>${O.show?`<div class="omn">${O.n}</div>`:''}<div class="gbtn"><button class="y" onclick="act('omplus')">&#10133; One more!</button></div></div>`};
+CT.onemore=B=>{const O=S.om;return B('One more!','omplus','','y')+(O.show?'':B('Show number','omshow','','o'))+B('New group','omnew','','g')+`<span class="lab">${O.n} on screen · the class counts and says it, then press Show number</span>`};
+
+/* ---------- mirror (Make it the same): left half of a photo; the right half swings in; Is it the same on both sides? ---------- */
+const MI=()=>cur().mirror;
+INIT.mirror=()=>{S.mi={i:0,rev:0,k:(S.mi?S.mi.k:0)+1};T(MI().q||'Is it the same on both sides?');MD('think')};
+A.mirev=()=>{const it=MI().items[S.mi.i];S.mi.rev=1;FX(it.same?'good':'oops');MD(it.same?'happy':'think');T(it.say)};
+A.minext=p=>{const n=MI().items.length,j=S.mi.i+(+p||1);if(j<0||j>=n){if(j>=n){T('Well done!');FX('win')}return}S.mi={i:j,rev:0,k:S.mi.k+1};T(MI().q||'Is it the same on both sides?');MD('think')};
+A.misay=()=>{const it=MI().items[S.mi.i];T(S.mi.rev?it.say:(MI().q||'Is it the same on both sides?'))};
+R.mirror=()=>{const X=MI(),O=S.mi,it=X.items[O.i];
+ return`<div class="miw"><div class="gq">${esc(O.rev?it.say:(X.q||'Is it the same on both sides?'))}</div><div class="mip" onclick="act('mirev')"><div class="mih l" style="background-image:url('${it.img}')"></div><div class="mih r ${O.rev?'o':''}" style="background-image:url('${it.img}')"></div><div class="mic ${O.rev?'o':''}">?</div><div class="mil"></div>${O.rev?`<div class="lab">${esc(it.w)}</div>`:''}</div><div class="sodots">${X.items.map((_,j)=>`<i class="${j===O.i?'on':j<O.i?'d':''}"></i>`).join('')}</div></div>`};
+CT.mirror=B=>{const O=S.mi,n=MI().items.length;return B('&#9664; Back','minext',-1,'g')+(O.rev?B('Say it','misay','','g'):B('Show the other half','mirev','','y'))+B(O.i<n-1?'Next &#9654;':'Done','minext',1,O.rev?'y':'g')+`<span class="lab">${O.i+1} / ${n} · thumbs up = the same, thumbs down = not the same, before you show it</span>`};
+
 /* ---------- wiring ---------- */
-const NM={sort:'Sort it',guess:'Mime it',mdoors:'Mystery doors',pair:'Show your friend'},KEY={sort:'so',guess:'gu',mdoors:'md2',pair:'pa'};
+const NM={sort:'Sort it',guess:'Mime it',mdoors:'Mystery doors',pair:'Show your friend',onemore:'One more!',mirror:'Make it the same'},KEY={sort:'so',guess:'gu',mdoors:'md2',pair:'pa',onemore:'om',mirror:'mi'};
 for(const k in NM){DATA.RES_NAME[k]=NM[k];GB[k]=[];GI[k]=INIT[k]}
-const _sh=stageHTML;stageHTML=function(){gws();const r=SR();if(R[r]){if(!S[KEY[r]]||S[KEY[r]]._st!==S.st){INIT[r]();S[KEY[r]]._st=S.st}return scene()+clouds()+prog()+`<div class="main">${R[r]()}</div>`}return _sh()};
+const _sh=stageHTML;stageHTML=function(){gws();const r=SR();if(R[r]){if(!S[KEY[r]]||S[KEY[r]]._st!==S.st){INIT[r]();S[KEY[r]]._st=S.st}return scene()+clouds()+prog()+`<div class="main">${R[r]()}</div>`}const o=_sh();return cur().recap?o+'<div class="rcpill">&#8634; Remember these?</div>':o};
 const _ctl=ctl;ctl=function(){gws();const r=SR();if(CT[r]){const B=(t,a,p,c)=>`<button class="b ${c||''}" onclick="act('${a}'${p!==undefined&&p!==''?','+JSON.stringify(p).replace(/"/g,"&quot;"):''})">${t}</button>`;$('ctl').innerHTML=CT[r](B);return}_ctl()};
 const _act=act;act=function(a,p,fromNet){gws(a==='goto'?p:null);if(A[a]){if(VIEW==='student'){send({type:'act',a,p});return}const k=KEY[cur().res];if(!k||!S[k])return;A[a](p);if(S[k])S[k]._st=S.st;push();return}
  if(a==='goto'){EP++;stopT()}const out=_act(a,p,fromNet);
