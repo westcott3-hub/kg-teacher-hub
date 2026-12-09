@@ -25,7 +25,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .sxc{display:flex;align-items:center;gap:70px;animation:sxin .5s ease-out}
 .sxc .ph{width:540px;height:540px;border-radius:50%;overflow:hidden;border:16px solid #fff;box-shadow:0 18px 0 #FFC83D,0 30px 60px rgba(20,50,90,.3);background:#fff}
 .sxc .ph img{width:100%;height:100%;object-fit:cover}
-.sxc .tx{text-align:left}
+.sxc .tx{text-align:left;max-width:930px}
 .sxc .q{font:700 74px Fredoka,sans-serif;color:var(--ink)}
 .sxc .w{font:700 210px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:20px #B91C1C;paint-order:stroke fill;text-shadow:0 14px 0 #7f1414;letter-spacing:4px}
 .sxc .e{font-size:150px;line-height:1;margin-top:10px;animation:bob 2.4s ease-in-out infinite}
@@ -100,9 +100,10 @@ function sxLand(){const it=sxNow();if(!it)return;
  else if(it.mys){T('Listen! What is it?');MD('think');if(it.snd){const k=S.sx.k,ep=EP;setTimeout(()=>{if(ep===EP&&S.sx&&S.sx.k===k&&!S.sx.rev){FX(it.snd);push()}},1700)}}
  else{T(it.say);MD('happy');if(it.snd)FX(it.snd)}}
 GI.sx=function(){S.sx={i:0,rev:0,k:(S.sx?S.sx.k:0)+1};sxLand()};
+function sxFit(w){const t=String(w||''),lw=Math.max(...t.split(/\s+/).map(x=>x.length))+1;return Math.max(80,Math.min(210,Math.floor(880/(lw*0.78))))}
 function sxHTML(){const st=cur(),it=sxNow(),n=st.seq.length,i=S.sx.i;
  const dots=`<div class="sxdots">${st.seq.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`;
- if(it.t==='card')return`<div class="sxc" onclick="act('sxsay')"><div class="ph"><img src="${img(it.pic)}"></div><div class="tx"><div class="q">${it.pre||'Now... our'}</div><div class="w">${/[!?.]$/.test(it.word)?it.word:it.word+'!'}</div><div class="e">${EMO[it.part]||''}</div></div></div>${dots}`;
+ if(it.t==='card')return`<div class="sxc" onclick="act('sxsay')"><div class="ph"><img src="${img(it.pic)}"></div><div class="tx"><div class="q">${it.pre||'Now... our'}</div><div class="w" style="font-size:${sxFit(it.word)}px">${/[!?.]$/.test(it.word)?it.word:it.word+'!'}</div><div class="e">${EMO[it.part]||''}</div></div></div>${dots}`;
  if(it.mys&&!S.sx.rev)return`<div class="sxmy"><div class="big">${EMO.ears}</div><div class="t">Listen! What is it?</div><div><button onclick="event.stopPropagation();act('sxsnd')">&#9654; Play sound</button><button onclick="event.stopPropagation();act('sxrev')">Show it!</button></div></div>${dots}`;
  const useV=it.vid&&(!it.img||S.sx.v);const ph=it.img||img(it.w);const src=useV?`<video class="sxv" src="${it.vid}" autoplay muted loop playsinline preload="auto"></video>`:`<img class="bgb" src="${ph}"><img class="fg" src="${ph}">`;
  const part=st.seq.slice(0,i+1).reverse().find(x=>x.t==='card');
