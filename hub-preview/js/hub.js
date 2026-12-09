@@ -188,7 +188,7 @@ function hubOpwId(lv,text){
   if(best&&/story/.test(t))best=best.slice(0,-1)+"d";
   return best;
 }
-const HUB_PP_LESSONS=[[/Unit 7\b.*Clothes/i,"pp1_u7a"],[/Unit 8\b.*pp\. 94-96/i,"pp1_u8a"]];
+const HUB_PP_LESSONS=[[/Unit 7\b.*Clothes/i,"pp1_u7a"],[/Unit 8\b.*pp\. 94-96/i,"pp1_u8a"],[/Unit 8\b.*pp\. 97-99/i,"pp1_u8b"],[/Unit 8\b.*pp\. 100-102/i,"pp1_u8c"],[/Unit 8\b.*pp\. 103-105/i,"pp1_u8d"]];
 function hubLessonId(cls,sub,topic){
   const c=String(cls||"").trim(),sb=String(sub||""),tp=String(topic||"");
   const lv=(c.match(/^K([123])[AB]$/)||[])[1];
@@ -342,7 +342,7 @@ function hubLessonsView(){
     h.push('</section>');
   }
   // Topics ready for K1
-  const TOP=[["senses_obs","&#128065;&#65039;","Five Senses","My Five Senses"],["zoo","&#129409;","At the zoo","Zoo"],["farm","&#128004;","Farm animals","Farm"],["weather","&#9925;","Weather","Weather"],["things","&#9999;&#65039;","Things around us","Things"],["shapes","&#128311;","Shapes: flat and 3D","Shapes"],["pp1_u7a","&#128085;","Clothes (Pippa and Pop 1, Unit 7)","Clothes"],["pp1_u8a","&#128652;","Transport (Pippa and Pop 1, Unit 8)","Transport"],["sky","&#127769;","In the sky: sun, moon, stars, storms","Sky"],["phonics_a","&#128292;","Phonics: letters A–Z","Phonics"]];
+  const TOP=[["senses_obs","&#128065;&#65039;","Five Senses","My Five Senses"],["zoo","&#129409;","At the zoo","Zoo"],["farm","&#128004;","Farm animals","Farm"],["weather","&#9925;","Weather","Weather"],["things","&#9999;&#65039;","Things around us","Things"],["shapes","&#128311;","Shapes: flat and 3D","Shapes"],["pp1_u7a","&#128085;","Clothes (Pippa and Pop 1, Unit 7)","Clothes"],["pp1_u8a","&#128652;","Transport (Pippa and Pop 1, Unit 8)","Transport"],["pp1_u8b","&#128007;","Hare and Tortoise (Pippa and Pop 1, Unit 8 L2)","Hare and Tortoise"],["pp1_u8c","&#128692;","I can... (Pippa and Pop 1, Unit 8 L3)","I can..."],["pp1_u8d","&#128678;","Fast and slow (Pippa and Pop 1, Unit 8 L4)","Fast and slow"],["sky","&#127769;","In the sky: sun, moon, stars, storms","Sky"],["phonics_a","&#128292;","Phonics: letters A–Z","Phonics"]];
   const PH=[["phonics_a","K1","OPW1 · A–Z, stories + reviews",42],["opw2_u1a","K2","OPW2 · short vowels",40],["opw3_u1a","K3","OPW3 · long vowels",40]];
   h.push('<section class="hub-card"><h2 class="hub-h2">'+T("lessonsPhon")+'</h2><div class="hub-ltop">'+PH.map(t=>'<a href="'+hubE(u)+'?t='+t[0]+'" target="_blank" rel="noopener"><span class="i">'+t[1]+'</span><span class="n">'+hubE(t[2])+' · '+hubE(T("lessonsPhonN",{n:t[3]}))+'</span></a>').join("")+'</div></section>');
   h.push('<section class="hub-card"><h2 class="hub-h2">'+T("lessonsTopics")+'</h2><div class="hub-ltop">'+TOP.map(t=>'<a href="'+hubE(u)+'?t='+t[0]+'" target="_blank" rel="noopener"><span class="i">'+t[1]+'</span><span class="n">'+hubE(t[2])+'</span></a>').join("")+'</div></section>');
