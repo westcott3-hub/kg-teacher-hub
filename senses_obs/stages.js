@@ -160,7 +160,7 @@ function pmHTML(){const O=S.pm,n=O.lp.length,H=590,top=4,gap=(H-top*2-104)/(n-1)
  const usedR=Object.values(O.d);
  const hd=O.teams?`<div class="pmhd"><span class="pmt a ${O.team===0&&!O.fin?'on':''}">Team A ⭐ ${O.sc[0]}</span><span class="pmmsg">${esc(O.msg)}</span><span class="pmt b ${O.team===1&&!O.fin?'on':''}">Team B ⭐ ${O.sc[1]}</span></div>`:`<div class="pmhd" style="justify-content:center"><span class="pmmsg">${esc(O.msg)}</span></div>`;
  return hd+`<div class="pmw"><svg width="1500" height="${H}">${lines}</svg>${O.lp.map((p,i)=>`<div class="pmc ${O.sel===i?'sel':''} ${O.d[i]!==undefined?'done':''}" style="left:${LX}px;top:${y(i)}px" onclick="act('pmL',${i})"><img src="${img(p)}"><b>${p}</b></div>`).join('')}${O.rp.map((w,i)=>`<div class="pmc r ${O.rsel===i?'sel':''} ${O.bad==='R'+i?'no':''} ${usedR.includes(i)?'done':''}" style="left:${RX}px;top:${y(i)}px" onclick="act('pmR',${i})"><img src="${img(w)}"></div>`).join('')}</div>`}
-function pmCtl(B){const O=S.pm;return B('Round 1','pmround',0,O.r===0?'y':'g')+B('Round 2','pmround',1,O.r===1?'y':'g')+(MX().solo?'':B(O.teams?'Teams: ON':'Teams: off','pmteams','','g'))+B('Say it','pmsay','','o')+(O.teams?`<span class="lab">Team A ${O.sc[0]} · Team B ${O.sc[1]}</span>`:'')}
+function pmCtl(B){const O=S.pm;return (MX().rounds.length>1?MX().rounds.map((_,i)=>B('Round '+(i+1),'pmround',i,O.r===i?'y':'g')).join(''):'')+(MX().solo?'':B(O.teams?'Teams: ON':'Teams: off','pmteams','','g'))+B('Say it','pmsay','','o')+(O.teams?`<span class="lab">Team A ${O.sc[0]} · Team B ${O.sc[1]}</span>`:'')}
 
 /* ---------- chant2: chant with audio ---------- */
 const CH=()=>L.chant2;

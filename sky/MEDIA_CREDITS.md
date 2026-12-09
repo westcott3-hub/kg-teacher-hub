@@ -1,5 +1,5 @@
 # In the Sky (K1 Integration, Seasons and Natural Disasters) – media credits
-- Sun, moon, stars, storm, house pictures, poster and scene: drawn for this lesson (SVG). To be replaced with real photos in round 2.
+- Sun, moon, stars, storm and house pictures, scene, poster and background: real Pexels photos (Pexels licence): sun pexels.com/photo/301599 (Pixabay), moon /13581999 (Pramod Tiwari), stars /433155, storm /10137566, house /5503983 (Mike van Schoonderwalt), rain tile from the Pexels rain video poster (6252550). Scene tile and poster are collages of these; the poster title is text added by us. Replaced the drawn art on 9 Dec 2026.
 ## Sounds (Wikimedia Commons)
 - rooster.mp3 – "Medium rooster crowing.ogg", public domain
 - owl.mp3 – "Strix aluco - Tawny Owl XC494801.mp3", CC BY-SA 4.0
