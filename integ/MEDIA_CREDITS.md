@@ -248,3 +248,4 @@ Sounds from Pixabay (free licence), trimmed to 4 s:
 - integ/pg/<lesson>_write.jpg (24 pages, Dec 2026): workbook-style writing pages for the K2/K3 Integration lessons, drawn by script (Andika font) with the Pexels photos in integ/real/.
 - integ/map/house-map.jpg, library-map.jpg, town-map.jpg, home-map.jpg (Dec 2026): find-it scenes made with Gemini (Google AI Pro) for the Weeks 10-13 Integration lessons.
 - integ/real/cbook.jpg, cpencil.jpg, ccrayon.jpg: cut from one Gemini flat-lay image (single objects for counting). chammer.jpg: cropped from hammer.jpg (Pexels).
+- mummy.jpg: Gemini (Google AI Pro) generated image, 9 Dec 2026 (Mystery doors, K1 Tech lesson 2)
