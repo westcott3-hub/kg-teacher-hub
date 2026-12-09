@@ -188,6 +188,7 @@ function hubOpwId(lv,text){
   if(best&&/story/.test(t))best=best.slice(0,-1)+"d";
   return best;
 }
+const HUB_PP_LESSONS=[[/Unit 7\b.*Clothes/i,"pp1_u7a"],[/Unit 8\b.*pp\. 94-96/i,"pp1_u8a"]];
 function hubLessonId(cls,sub,topic){
   const c=String(cls||"").trim(),sb=String(sub||""),tp=String(topic||"");
   if(/^K[23][AB]$/.test(c))return /Phonics/.test(sb)&&tp?hubOpwId(c[1],tp):null; // MLP K2/K3: Phonics only for now
