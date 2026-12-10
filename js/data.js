@@ -1380,16 +1380,16 @@ const K2_TOPICS={
     {unit:6,topic:"Animals — actions",vocab:"Fly, jump, run, swim, walk",structs:"A (horse) can/can't (jump)."},
     {unit:6,topic:"Animals — language",vocab:"Farm animals & actions",structs:"It's a (horse). A (horse) can/can't (jump)."},
     {unit:6,topic:"Animals — Review",vocab:"Full Unit 6 vocabulary",structs:"Review: farm animals & actions"},
-    {unit:7,topic:"My Favourite Food — food, lesson 1 | My Favourite Food — food, lesson 2",vocab:"Burger, lolly, mango, orange, pear",structs:"Can I have (a pear), please?"},
-    {unit:7,topic:"My Favourite Food — meals",vocab:"Bread, cheese, chips, eggs, fish",structs:"Do you like (fish)? Yes, I do. / No, I don't."},
-    {unit:7,topic:"My Favourite Food — language",vocab:"Food & meals vocabulary",structs:"Can I have (a pear)? Do you like (fish)?"},
-    {unit:7,topic:"My Favourite Food — Review",vocab:"Full Unit 7 vocabulary",structs:"Review: favourite food"},
-    {unit:8,topic:"My Senses — senses",vocab:"Feel, hear, see, smell, taste",structs:"Can you (see) (the rain)? Yes, I can."},
-    {unit:8,topic:"My Senses — nature",vocab:"Bee, grass, leaf, lemon, watermelon",structs:"What can you (hear)?"},
-    {unit:8,topic:"My Senses — language",vocab:"Senses & nature vocabulary",structs:"Can you (see) (the rain)? What can you (hear)?"},
-    {unit:8,topic:"My Senses — Review",vocab:"Full Unit 8 vocabulary",structs:"Review: the five senses"},
-    {unit:9,topic:"Holidays! — beach",vocab:"Beach, sea, boats, kites, shells",structs:"How many (boats) can you see?"},
-    {unit:9,topic:"Holidays! — activities",vocab:"Making sandcastles, taking photos, eating ice cream",structs:"I'm (playing with shells)."},
+    {unit:null,topic:"U7 L1 — My favourite food | U7 L2 — Can I have...?",vocab:"Burger, lolly, mango, orange, pear",structs:"Can I have (a pear), please?"},  // wk29
+    {unit:null,topic:"U7 L3 — Pea soup | U7 L4 — Do you like...?",vocab:"Burger, lolly, mango, orange, pear",structs:"Can I have (a pear), please?"},  // wk30
+    {unit:null,topic:"U7 L5 — Food review | U8 L1 — My senses",vocab:"Burger, lolly, mango, orange, pear; Eyes, ears, nose, mouth, hands",structs:"Can I have (a pear), please? I can see / hear / smell..."},  // wk31
+    {unit:null,topic:"U8 L2 — Can you...? | U8 L3 — A wonderful day",vocab:"Eyes, ears, nose, mouth, hands",structs:"I can see / hear / smell..."},  // wk32
+    {unit:null,topic:"U8 L4 — What can you see? | U8 L5 — Senses review",vocab:"Eyes, ears, nose, mouth, hands",structs:"I can see / hear / smell..."},  // wk33
+    {unit:null,topic:"U9 L1 — Holidays! | U9 L2 — How many?",vocab:"Beach, sea, sand, swim, jump",structs:"I'm (swimming)."},  // wk34
+    {unit:null,topic:"U9 L3 — You can do it, Sam! | U9 L4 — I'm swimming!",vocab:"Beach, sea, sand, swim, jump",structs:"I'm (swimming)."},  // wk35
+    {unit:null,topic:"U9 L5 — Holidays review | Spare: Activity Book catch-up or review (U9)",vocab:"Beach, sea, sand, swim, jump",structs:"I'm (swimming)."},  // wk36
+    {unit:null,topic:"No class (Makha Bucha holiday) | Spare: review of Units 7–9, Activity Books checked and marked",vocab:"",structs:""},  // wk37
+    {unit:null,topic:"Review of Units 7–9 and assessment preparation",vocab:"",structs:""},  // wk38
     null,null,null,null,
   ],
   "Math":[
@@ -1598,16 +1598,16 @@ const K3_TOPICS={
     {unit:6,topic:"My Food — meals",vocab:"Beans, cereal, fruit, meat, rice, vegetables",structs:"I have (meat and rice) for (lunch)."},
     {unit:6,topic:"My Food — language",vocab:"Food & meals",structs:"Would you like some (chocolate)? I have (meat and rice) for (lunch)."},
     {unit:6,topic:"My Food — Review",vocab:"Full Unit 6 vocabulary",structs:"Review: food & meals"},
-    {unit:7,topic:"Animals — wild animals 1, lesson 1 | Animals — wild animals 1, lesson 2",vocab:"Crocodile, elephant, hippo, monkey, snake, tiger",structs:"There are (three monkeys). There are (lots of snakes)."},
-    {unit:7,topic:"Animals — wild animals 2",vocab:"Duck, giraffe, lizard, parrot, spider, zebra",structs:"They've got (long necks). They are (fast)."},
-    {unit:7,topic:"Animals — language",vocab:"Wild animals & descriptions",structs:"There are (three monkeys). They've got (long necks)."},
-    {unit:7,topic:"Animals — Review",vocab:"Full Unit 7 vocabulary",structs:"Review: wild animals"},
-    {unit:8,topic:"Plants — what plants need",vocab:"Garden, plants, rain, seeds, soil, sun",structs:"What do plants need? Plants need (sun)."},
-    {unit:8,topic:"Plants — describing",vocab:"Beautiful, clean, dirty, new, old, ugly",structs:"What beautiful flowers!"},
-    {unit:8,topic:"Plants — language",vocab:"Plants & descriptions",structs:"What do plants need? Plants need (sun). What beautiful flowers!"},
-    {unit:8,topic:"Plants — Review",vocab:"Full Unit 8 vocabulary",structs:"Review: plants"},
-    {unit:9,topic:"My Town — places",vocab:"Hospital, playground, restaurant, school, shop, supermarket",structs:"Where are you going? I'm going to the supermarket."},
-    {unit:9,topic:"My Town — jobs",vocab:"Doctor, farmer, nurse, shop assistant, teacher, waiter",structs:"Where does (a teacher) work?"},
+    {unit:null,topic:"U7 L1 — Wild animals | U7 L2 — How many are there?",vocab:"Crocodile, elephant, hippo, monkey, snake, tiger",structs:"There are (three monkeys)."},  // wk29
+    {unit:null,topic:"U7 L3 — The mouse and the lion | U7 L4 — They've got long necks!",vocab:"Crocodile, elephant, hippo, monkey, snake, tiger",structs:"There are (three monkeys)."},  // wk30
+    {unit:null,topic:"U7 L5 — Animals review | U8 L1 — What do plants need?",vocab:"Crocodile, elephant, hippo, monkey, snake, tiger; Seed, soil, sun, rain, plant",structs:"There are (three monkeys). Plants need (sun)."},  // wk31
+    {unit:null,topic:"U8 L2 — I can see a bee! | U8 L3 — Sophia's garden",vocab:"Seed, soil, sun, rain, plant",structs:"Plants need (sun)."},  // wk32
+    {unit:null,topic:"U8 L4 — What a dirty nose! | U8 L5 — Plants review",vocab:"Seed, soil, sun, rain, plant",structs:"Plants need (sun)."},  // wk33
+    {unit:null,topic:"U9 L1 — Where are you going? | U9 L2 — We're going to the shop!",vocab:"Shop, school, park, hospital, library",structs:"I'm going to the (shop)."},  // wk34
+    {unit:null,topic:"U9 L3 — Big-city cat and small-town cat | U9 L4 — Jobs: where do they work?",vocab:"Shop, school, park, hospital, library",structs:"I'm going to the (shop)."},  // wk35
+    {unit:null,topic:"U9 L5 — My town review | Spare: Activity Book catch-up or review (U9)",vocab:"Shop, school, park, hospital, library",structs:"I'm going to the (shop)."},  // wk36
+    {unit:null,topic:"No class (Makha Bucha holiday) | Spare: review of Units 7–9, Activity Books checked and marked",vocab:"",structs:""},  // wk37
+    {unit:null,topic:"Review of Units 7–9 and assessment preparation",vocab:"",structs:""},  // wk38
     null,null,null,null,
   ],
   "Integration":[
@@ -1633,6 +1633,10 @@ const K3_TOPICS={
     null,
   ]
 };
+
+// Integration lessons per period, Tools and Appliances (wk30): hubTopic joins .parts with " | " (one part per Integration period that week, in timetable order); periods past the last part reuse it
+K2_TOPICS.Integration[29]=Object.assign({theme:"Tools and Appliances"},K2_TOPICS.Integration[29]||{},{parts:["Tools and Appliances 1 — What can it do?","Tools and Appliances 2 — What's he got?","Tools and Appliances 3 — Where is it? Is it safe?","Tools and Appliances — catch-up and review"]});
+K3_TOPICS.Integration[29]=Object.assign({theme:"Tools and Appliances"},K3_TOPICS.Integration[29]||{},{parts:["Tools and Appliances 1 — What can it do?","Tools and Appliances 2 — Tools and the people who use them","Tools and Appliances 3 — Before and now","Tools and Appliances — catch-up and review"]});
 
 const WEEK_TOPICS={
 
@@ -1781,7 +1785,8 @@ const WEEK_TOPICS={
     18:"STREAMSS Review",
     19:"Test",
     20:"Test",
-    28:"Tue: The Weather | Wed: Sky and Space | Fri: Stay Safe!"
+    28:"Tue: The Weather | Wed: Sky and Space | Fri: Stay Safe!",
+    30:"Tools and Appliances 1 — Machines at home | Tools and Appliances 2 — Tools | Tools and Appliances 3 — Hot! Don't touch! | Tools and Appliances — catch-up and review",
   },
   "Play & Learn":{
     1:"First Name — what's your name, I am ___",

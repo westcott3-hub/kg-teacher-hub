@@ -172,7 +172,7 @@ const HUB_INK={"#f59e0b":"#B45309","#06b6d4":"#0E7490","#14b8a6":"#0F766E","#16a
   "#ec4899":"#BE185D","#f97316":"#C2410C","#0891b2":"#0E7490","#64748b":"#475569","#b45309":"#92400E"};
 function hubInk(sub){const c=subColor(sub);return HUB_INK[c]||c;}
 function hubTopic(sub,weekNum,cls){
-  try{const t=getWeekTopic(sub,weekNum,cls);if(!t)return"";if(typeof t==="string")return t;return getTopicLabel(t,/Integration/.test(sub))||"";}
+  try{const t=getWeekTopic(sub,weekNum,cls);if(!t)return"";if(typeof t==="string")return t;if(/Integration/.test(sub)&&t.parts&&t.parts.length)return t.parts.join(" | ");return getTopicLabel(t,/Integration/.test(sub))||"";}
   catch(e){return"";}
 }
 
@@ -191,10 +191,13 @@ function hubOpwId(lv,text){
 const HUB_PP_LESSONS=[[/Unit 7\b.*Clothes/i,"pp1_u7a"],[/Unit 8\b.*pp\. 94-96/i,"pp1_u8a"],[/Unit 8\b.*pp\. 97-99/i,"pp1_u8b"],[/Unit 8\b.*pp\. 100-102/i,"pp1_u8c"],[/Unit 8\b.*pp\. 103-105/i,"pp1_u8d"],[/Unit 9\b.*pp\. 106-108/i,"pp1_u9a"],[/Unit 9\b.*pp\. 109-111/i,"pp1_u9b"],[/Unit 9\b.*pp\. 112-113/i,"pp1_u9c"],[/Unit 9\b.*pp\. 114-115/i,"pp1_u9d"]];
 function hubLessonId(cls,sub,topic){
   const c=String(cls||"").trim(),sb=String(sub||""),tp=String(topic||"");
-  if(/^K[1-3][AB]$/.test(c)&&/Integration/.test(sb)&&/Christmas and New Year/i.test(tp))return "xmas_k"+c[1]; // Integration batch 1: one Christmas lesson per level
+  if(/^K[1-3][AB]$/.test(c)&&/Integration/.test(sb)){ // Integration batch 1: Christmas (one lesson per level), Tools and Appliances (three per level)
+    if(/Christmas and New Year/i.test(tp))return "xmas_k"+c[1];
+    const ti=tp.match(/^Tools and Appliances ([1-3])\b/);if(ti)return "tools_k"+c[1]+"abc"[ti[1]-1];
+  }
   if(/^K[23][AB]$/.test(c)){
     if(/Phonics/.test(sb))return tp?hubOpwId(c[1],tp):null;
-    if(/English/.test(sb)){const m=tp.match(/lesson ([1-5])\b/);const base=c[1]==="2"?(/Favourite Food/i.test(tp)?"pp2_u7":null):(/wild animals/i.test(tp)?"pp3_u7":null);return m&&base?base+"abcde"[m[1]-1]:null;}
+    if(/English/.test(sb)){const m=tp.match(/\bU([7-9]) L([1-5])\b/);return m?"pp"+c[1]+"_u"+m[1]+"abcde"[m[2]-1]:null;} // "U7 L3 — title" = Pippa and Pop 2/3 unit 7 lesson 3
     return null; // other MLP K2/K3 subjects: not linked yet
   }
   if(!/^K1[AB]$/.test(c))return null; // IEP classes use other books
