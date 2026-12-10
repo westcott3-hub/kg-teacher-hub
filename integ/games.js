@@ -157,7 +157,7 @@ CT.mirror=B=>{const O=S.mi,n=MI().items.length;return B('&#9664; Back','minext',
 const NM={sort:'Sort it',guess:'Mime it',mdoors:'Mystery doors',pair:'Show your friend',onemore:'One more!',mirror:'Make it the same'},KEY={sort:'so',guess:'gu',mdoors:'md2',pair:'pa',onemore:'om',mirror:'mi'};
 for(const k in NM){DATA.RES_NAME[k]=NM[k];GB[k]=[];GI[k]=INIT[k]}
 const _sh=stageHTML;stageHTML=function(){gws();const r=SR();if(R[r]){if(!S[KEY[r]]||S[KEY[r]]._st!==S.st){INIT[r]();S[KEY[r]]._st=S.st}return scene()+clouds()+prog()+`<div class="main">${R[r]()}</div>`+rcP()}return _sh()+rcP()};
-function rcP(){const c=cur();return c&&(c.recap||/^Recap/i.test(c.name||''))&&SR()!=='reveal'?'<div class="rcpill">&#8634; Remember these?</div>':''}
+function rcP(){const c=cur();return c&&(c.recap||/^Recap/i.test(c.name||''))&&SR()!=='reveal'?'<div class="rcpill">&#8634; Remember these?</div>'+(SR()==='mdoors'?'<style>.main{transform:translateY(56px)}</style>':''):''}
 const _ctl=ctl;ctl=function(){gws();const r=SR();if(CT[r]){const B=(t,a,p,c)=>`<button class="b ${c||''}" onclick="act('${a}'${p!==undefined&&p!==''?','+JSON.stringify(p).replace(/"/g,"&quot;"):''})">${t}</button>`;$('ctl').innerHTML=CT[r](B);return}_ctl()};
 const _act=act;act=function(a,p,fromNet){gws(a==='goto'?p:null);if(A[a]){if(VIEW==='student'){send({type:'act',a,p});return}const k=KEY[cur().res];if(!k||!S[k])return;A[a](p);if(S[k])S[k]._st=S.st;push();return}
  if(a==='goto'){EP++;stopT()}const out=_act(a,p,fromNet);
