@@ -188,10 +188,15 @@ function hubOpwId(lv,text){
   if(best&&/story/.test(t))best=best.slice(0,-1)+"d";
   return best;
 }
-const HUB_PP_LESSONS=[[/Unit 7\b.*Clothes/i,"pp1_u7a"],[/Unit 8\b.*pp\. 94-96/i,"pp1_u8a"]];
+const HUB_PP_LESSONS=[[/Unit 7\b.*Clothes/i,"pp1_u7a"],[/Unit 8\b.*pp\. 94-96/i,"pp1_u8a"],[/Unit 8\b.*pp\. 97-99/i,"pp1_u8b"],[/Unit 8\b.*pp\. 100-102/i,"pp1_u8c"],[/Unit 8\b.*pp\. 103-105/i,"pp1_u8d"],[/Unit 9\b.*pp\. 106-108/i,"pp1_u9a"],[/Unit 9\b.*pp\. 109-111/i,"pp1_u9b"],[/Unit 9\b.*pp\. 112-113/i,"pp1_u9c"],[/Unit 9\b.*pp\. 114-115/i,"pp1_u9d"]];
 function hubLessonId(cls,sub,topic){
   const c=String(cls||"").trim(),sb=String(sub||""),tp=String(topic||"");
-  if(/^K[23][AB]$/.test(c))return /Phonics/.test(sb)&&tp?hubOpwId(c[1],tp):null; // MLP K2/K3: Phonics only for now
+  if(/^K[1-3][AB]$/.test(c)&&/Integration/.test(sb)&&/Christmas and New Year/i.test(tp))return "xmas_k"+c[1]; // Integration batch 1: one Christmas lesson per level
+  if(/^K[23][AB]$/.test(c)){
+    if(/Phonics/.test(sb))return tp?hubOpwId(c[1],tp):null;
+    if(/English/.test(sb)){const m=tp.match(/lesson ([1-5])\b/);const base=c[1]==="2"?(/Favourite Food/i.test(tp)?"pp2_u7":null):(/wild animals/i.test(tp)?"pp3_u7":null);return m&&base?base+"abcde"[m[1]-1]:null;}
+    return null; // other MLP K2/K3 subjects: not linked yet
+  }
   if(!/^K1[AB]$/.test(c))return null; // IEP classes use other books
   if(!/English|Phonics|Integration|Science|Play|Math/.test(sb))return null;
   if(/Phonics/.test(sb)){const m=tp.match(/^Letter ([A-Z])\b/);if(m)return "phonics_"+m[1].toLowerCase();

@@ -1380,7 +1380,7 @@ const K2_TOPICS={
     {unit:6,topic:"Animals — actions",vocab:"Fly, jump, run, swim, walk",structs:"A (horse) can/can't (jump)."},
     {unit:6,topic:"Animals — language",vocab:"Farm animals & actions",structs:"It's a (horse). A (horse) can/can't (jump)."},
     {unit:6,topic:"Animals — Review",vocab:"Full Unit 6 vocabulary",structs:"Review: farm animals & actions"},
-    {unit:7,topic:"My Favourite Food — food",vocab:"Burger, lolly, mango, orange, pear",structs:"Can I have (a pear), please?"},
+    {unit:7,topic:"My Favourite Food — food, lesson 1 | My Favourite Food — food, lesson 2",vocab:"Burger, lolly, mango, orange, pear",structs:"Can I have (a pear), please?"},
     {unit:7,topic:"My Favourite Food — meals",vocab:"Bread, cheese, chips, eggs, fish",structs:"Do you like (fish)? Yes, I do. / No, I don't."},
     {unit:7,topic:"My Favourite Food — language",vocab:"Food & meals vocabulary",structs:"Can I have (a pear)? Do you like (fish)?"},
     {unit:7,topic:"My Favourite Food — Review",vocab:"Full Unit 7 vocabulary",structs:"Review: favourite food"},
@@ -1488,15 +1488,15 @@ const K2_TOPICS={
     {unit:null, topic:"Unit 6 practice: o, ot, op games + workbook catch-up | Unit 6 practice: o, ot, op more games + workbook catch-up",vocab:"",structs:""},  // wk26
     {unit:null, topic:"Review 3 (Units 5–6) · Part 1: song, listen + blend | Review 3 · Part 2: read, write + board game",vocab:"pin, fig, pit, fox, pot, top; bin, big, six, ox, cot, hop",structs:""},  // wk27
     {unit:null, topic:"Review 3 games + catch-up",vocab:"",structs:""},  // wk28
-    {unit:null, topic:"Christmas week: phonics games with words from the book (no new sounds)",vocab:"",structs:""},  // wk29
-    {unit:null, topic:"Unit 7 · short u, u — sun, up, jug, hug | Unit 7 · short u, ug — bug, rug, mug",vocab:"sun, up, jug, hug; bug, rug, mug",structs:""},  // wk30
-    {unit:null, topic:"Unit 7 · short u, ud, up — bud, mud, pup, cup | Unit 7 · review + story: The Mud",vocab:"bud, mud, pup, cup; sun, jug, bug, mug, mud, cup",structs:""},  // wk31
-    {unit:null, topic:"Unit 7 practice: u, ug, ud, up games + workbook catch-up | Unit 7 practice: u, ug, ud, up more games + workbook catch-up",vocab:"",structs:""},  // wk32
+    {unit:null, topic:"Mon: No phonics lesson (Christmas Fair games morning) | Tue: Unit 7 · short u, u — sun, up, jug, hug",vocab:"sun, up, jug, hug",structs:""},  // wk29
+    {unit:null, topic:"Consolidate · short u, u — sun, up, jug, hug (games + workbook) | Unit 7 · short u, ug — bug, rug, mug",vocab:"sun, up, jug, hug; bug, rug, mug",structs:""},  // wk30
+    {unit:null, topic:"Consolidate · short u, ug — bug, rug, mug (games + workbook) | Unit 7 · short u, ud, up — bud, mud, pup, cup",vocab:"bug, rug, mug; bud, mud, pup, cup",structs:""},  // wk31
+    {unit:null, topic:"Unit 7 · review + story: The Mud | Consolidate · Unit 7 story: The Mud (games + workbook)",vocab:"sun, jug, bug, mug, mud, cup; sun, jug, bug, mug, mud, cup",structs:""},  // wk32
     {unit:null, topic:"Unit 8 · short u, ut — nut, hut, cut | Unit 8 · short u, ub, um — cub, tub, gum, hum",vocab:"nut, hut, cut; cub, tub, gum, hum",structs:""},  // wk33
-    {unit:null, topic:"Unit 8 · short u, un — bun, run, fun | Unit 8 · review + story: Friends",vocab:"bun, run, fun; nut, cut, tub, hum, run",structs:""},  // wk34
-    {unit:null, topic:"Unit 8 practice: ut, ub, um, un games + workbook catch-up | Unit 8 practice: ut, ub, um, un more games + workbook catch-up",vocab:"",structs:""},  // wk35
-    {unit:null, topic:"Review 4 (Units 7–8) · Part 1: song, listen + blend | Review 4 · Part 2: read, write + board game",vocab:"sun, hug, bud, cup, cub, hum; up, rug, mud, hut, tub, run",structs:""},  // wk36
-    {unit:null, topic:"Review 4 games + catch-up",vocab:"",structs:""},  // wk37
+    {unit:null, topic:"Consolidate · short u, ub, um — cub, tub, gum, hum (games + workbook) | Unit 8 · short u, un — bun, run, fun",vocab:"cub, tub, gum, hum; bun, run, fun",structs:""},  // wk34
+    {unit:null, topic:"Consolidate · short u, un — bun, run, fun (games + workbook) | Unit 8 · review + story: Friends",vocab:"bun, run, fun; nut, cut, tub, hum, run",structs:""},  // wk35
+    {unit:null, topic:"Review 4 (Units 7–8) · Part 1: song, listen + blend | Consolidate · Review 4 song + listening — catch-up",vocab:"sun, hug, bud, cup, cub, hum; sun, hug, bud, cup, cub, hum",structs:""},  // wk36
+    {unit:null, topic:"Mon: No class (Makha Bucha holiday) | Tue: Review 4 · Part 2: read, write + board game",vocab:"up, rug, mud, hut, tub, run",structs:""},  // wk37
     {unit:null, topic:"Phonics assessment",vocab:"",structs:""},  // wk38
     {unit:null, topic:"Phonics assessment",vocab:"",structs:""},  // wk39
   ],
@@ -1558,15 +1558,15 @@ const K3_TOPICS={
     {unit:null, topic:"Unit 6 · review + story: The Cub in the Night | Unit 6 practice: igh, ie, y games + workbook catch-up",vocab:"light, high, pie, lie, spy, cry",structs:""},  // wk26
     {unit:null, topic:"Unit 6 practice: igh, ie, y more games + workbook catch-up | Review 3 (Units 5–6) · Part 1: song, listen + blend",vocab:"bee, leaf, candy, light, pie, spy",structs:""},  // wk27
     {unit:null, topic:"No Phonics lesson this week (holidays or school events)",vocab:"",structs:""},  // wk28
-    {unit:null, topic:"Christmas week: phonics games with words from the book (no new sounds)",vocab:"",structs:""},  // wk29
-    {unit:null, topic:"Review 3 · Part 2: read, write + board game | Review 3 games + catch-up",vocab:"seed, sea, happy, high, lie, cry",structs:""},  // wk30
-    {unit:null, topic:"Unit 7 · long o, oa — boat, coat, soap, road | Unit 7 · long o, ow — bow, row, yellow, pillow",vocab:"boat, coat, soap, road; bow, row, yellow, pillow",structs:""},  // wk31
+    {unit:null, topic:"Wed: No class (holiday) | Thu: Review 3 · Part 2: read, write + board game",vocab:"seed, sea, happy, high, lie, cry",structs:""},  // wk29
+    {unit:null, topic:"Consolidate · Review 3 (games + catch-up) | Unit 7 · long o, oa — boat, coat, soap, road",vocab:"seed, sea, happy, high, lie, cry; boat, coat, soap, road",structs:""},  // wk30
+    {unit:null, topic:"Unit 7 · long o, ow — bow, row, yellow, pillow | Consolidate · long o, ow — bow, row, yellow, pillow (games + workbook)",vocab:"bow, row, yellow, pillow; bow, row, yellow, pillow",structs:""},  // wk31
     {unit:null, topic:"Unit 7 · long o, oa, ow — goat, toad, elbow, window | Unit 7 · review + story: Ben and the Boat",vocab:"goat, toad, elbow, window; boat, soap, bow, yellow, goat, elbow",structs:""},  // wk32
-    {unit:null, topic:"Unit 7 practice: oa, ow games + workbook catch-up | Unit 7 practice: oa, ow more games + workbook catch-up",vocab:"",structs:""},  // wk33
-    {unit:null, topic:"Unit 8 · long u, ue — blue, glue, clue, Tuesday | Unit 8 · long u, ui, ew — fruit, suit, new, dew",vocab:"blue, glue, clue, Tuesday; fruit, suit, new, dew",structs:""},  // wk34
-    {unit:null, topic:"Unit 8 · long u, oo — moon, zoo, food, boot | Unit 8 · review + story: Clues at the Zoo",vocab:"moon, zoo, food, boot; blue, clue, fruit, new, moon, food",structs:""},  // wk35
-    {unit:null, topic:"Unit 8 practice: ue, ui, ew, oo games + workbook catch-up | Review 4 (Units 7–8) · Part 1: song, listen + blend",vocab:"boat, bow, goat, blue, fruit, moon",structs:""},  // wk36
-    {unit:null, topic:"Review 4 · Part 2: read, write + board game | Review 4 games + catch-up",vocab:"soap, yellow, elbow, clue, new, food",structs:""},  // wk37
+    {unit:null, topic:"Consolidate · Unit 7 story: Ben and the Boat (games + workbook) | Unit 8 · long u, ue — blue, glue, clue, Tuesday",vocab:"boat, soap, bow, yellow, goat, elbow; blue, glue, clue, Tuesday",structs:""},  // wk33
+    {unit:null, topic:"Consolidate · long u, ue — blue, glue, clue, Tuesday (games + workbook) | Unit 8 · long u, ui, ew — fruit, suit, new, dew",vocab:"blue, glue, clue, Tuesday; fruit, suit, new, dew",structs:""},  // wk34
+    {unit:null, topic:"Unit 8 · long u, oo — moon, zoo, food, boot | Consolidate · long u, oo — moon, zoo, food, boot (games + workbook)",vocab:"moon, zoo, food, boot; moon, zoo, food, boot",structs:""},  // wk35
+    {unit:null, topic:"Unit 8 · review + story: Clues at the Zoo | Review 4 (Units 7–8) · Part 1: song, listen + blend",vocab:"blue, clue, fruit, new, moon, food; boat, bow, goat, blue, fruit, moon",structs:""},  // wk36
+    {unit:null, topic:"Consolidate · Review 4 song + listening — catch-up | Review 4 · Part 2: read, write + board game",vocab:"boat, bow, goat, blue, fruit, moon; soap, yellow, elbow, clue, new, food",structs:""},  // wk37
     {unit:null, topic:"Phonics assessment",vocab:"",structs:""},  // wk38
     {unit:null, topic:"Phonics assessment",vocab:"",structs:""},  // wk39
   ],
@@ -1598,7 +1598,7 @@ const K3_TOPICS={
     {unit:6,topic:"My Food — meals",vocab:"Beans, cereal, fruit, meat, rice, vegetables",structs:"I have (meat and rice) for (lunch)."},
     {unit:6,topic:"My Food — language",vocab:"Food & meals",structs:"Would you like some (chocolate)? I have (meat and rice) for (lunch)."},
     {unit:6,topic:"My Food — Review",vocab:"Full Unit 6 vocabulary",structs:"Review: food & meals"},
-    {unit:7,topic:"Animals — wild animals 1",vocab:"Crocodile, elephant, hippo, monkey, snake, tiger",structs:"There are (three monkeys). There are (lots of snakes)."},
+    {unit:7,topic:"Animals — wild animals 1, lesson 1 | Animals — wild animals 1, lesson 2",vocab:"Crocodile, elephant, hippo, monkey, snake, tiger",structs:"There are (three monkeys). There are (lots of snakes)."},
     {unit:7,topic:"Animals — wild animals 2",vocab:"Duck, giraffe, lizard, parrot, spider, zebra",structs:"They've got (long necks). They are (fast)."},
     {unit:7,topic:"Animals — language",vocab:"Wild animals & descriptions",structs:"There are (three monkeys). They've got (long necks)."},
     {unit:7,topic:"Animals — Review",vocab:"Full Unit 7 vocabulary",structs:"Review: wild animals"},
@@ -1660,12 +1660,12 @@ const WEEK_TOPICS={
     20:"Final Phonics Assessment",
     // Semester 2 (internal weeks 28-39). " | " = 1st | 2nd Phonics lesson of the week (K1A: Wed P6 | Fri P5). Book (OPW1) finished by Wk 16; Wk 17 spare.
     28:"Letter S (pp. 64–65) | Letter T (pp. 66–67)",
-    29:"Christmas week: Ss and Tt games (no new letter; K1A has no Phonics: Wed 16 holiday, Fri 18 Christmas show)",
+    29:"Wed: No Phonics (Wed 16 holiday) | Thu: Letter T (pp. 66–67) — catch-up lesson for K1B | Fri: No Phonics (Fri 18 Christmas show)",
     30:"Letter U (pp. 68–69) | Letter V (pp. 70–71)",
     31:"Unit 7 review + story (pp. 72–73) | Review 3 (Mm–Rr): song + listening (pp. 60–61)",
     32:"Review 3: match + game (pp. 62–63) | Letter W (pp. 74–75)",
     33:"Letter X (pp. 76–77) | Letter Y (pp. 78–79)",
-    34:"Letter Z (pp. 80–81) | Chinese New Year activity (Fri 5 Feb): letter games if there is a lesson",
+    34:"Wed: Letter Z (pp. 80–81) | Thu: Letter Z games + revision (K1B) | Fri: Chinese New Year activity (Fri 5 Feb, K1A): letter games if there is a lesson",
     35:"Unit 8 review + story (pp. 82–83) | Review 4: song + listening (pp. 84–85)",
     36:"Review 4: match + game (pp. 86–87) | The Alphabet Song (p. 88) + certificate",
     37:"Spare: missed reviews or stories | Spare: whole-alphabet games",
