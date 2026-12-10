@@ -33,7 +33,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .sob{position:relative;width:var(--bw);height:250px;border-radius:34px;background:#fff;border:10px solid var(--bc);box-shadow:0 12px 0 rgba(0,0,0,.15);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;transition:transform .15s}
 .sob:active{transform:scale(.95)}.sob .bi{width:120px;height:120px;border-radius:24px;object-fit:cover}
 .sob .bt{font:700 54px/1.1 Fredoka,sans-serif;color:#16324F;white-space:nowrap}.sob.ni{justify-content:center;padding-top:0}.sob.ni .bt{font-size:96px}
-.sob .in{position:absolute;right:12px;top:10px;display:flex;flex-wrap:wrap;width:120px;gap:4px;justify-content:flex-end}.sob .in img{width:54px;height:54px;border-radius:12px;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sob .in{position:absolute;right:12px;top:10px;display:flex;flex-wrap:wrap;width:120px;gap:4px;justify-content:flex-end}.sob .in img{width:54px;height:54px;border-radius:12px;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}.sob.ni .in{left:12px;width:auto;flex-wrap:nowrap}
 .sob.ok{background:#E3F8E3;animation:pop .45s}.sob.no{background:#FFE1E1;animation:thshake .45s}
 .socd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 300px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:22px #B91C1C;paint-order:stroke fill;pointer-events:none;z-index:30;animation:pop .35s}
 .socd.pt{font-size:200px;-webkit-text-stroke-color:#1b7a34}
@@ -87,7 +87,7 @@ A.sorev=()=>{const it=soIt();A.sopick(it.bin)};
 A.sosay=()=>{const it=soIt();T(S.so.ok?it.say:(SO().q||'Where does it go?'));if(!S.so.ok)VW(it.w)};
 A.socd=()=>{stopT();const ep=EP;S.so.cd=3;S.so.pk=null;FX('tap');T('3, 2, 1... point!');TM=setInterval(()=>{if(ep!==EP||!S.so||cur().res!=='sort'){stopT();return}S.so.cd--;if(S.so.cd===0){S.so.cd=-1;FX('win')}else if(S.so.cd<-1){S.so.cd=0;stopT()}else if(S.so.cd>0)FX('tap');push()},900)};
 R.sort=()=>{const O=S.so,X=SO(),it=soIt(),bn=X.bins,bw=bn.length>2?400:460,n=X.items.length;
- const bins=bn.map(b=>`<div class="sob ${b.img?'':'ni'} ${O.pk===b.id?(O.ok?'ok':'no'):''}" data-k="${O.bad||0}" style="--bw:${bw}px;--bc:${b.c||'#6FC7F7'}" onclick="act('sopick','${b.id}')">${b.img?`<img class="bi" src="${b.img}">`:''}<div class="bt">${esc(b.t)}</div><div class="in">${(O.inb[b.id]||[]).map(j=>`<img src="${X.items[j].img}">`).join('')}</div></div>`).join('');
+ const bins=bn.map(b=>`<div class="sob ${b.img?'':'ni'} ${O.pk===b.id?(O.ok?'ok':'no'):''}" data-k="${O.bad||0}" style="--bw:${bw}px;--bc:${b.c||'#6FC7F7'}" onclick="act('sopick','${b.id}')">${b.img?`<img class="bi" src="${b.img}">`:''}<div class="bt"${!b.img&&b.t.length>8?` style="font-size:${bw>400?82:70}px"`:''}>${esc(b.t)}</div><div class="in">${(O.inb[b.id]||[]).map(j=>`<img src="${X.items[j].img}">`).join('')}</div></div>`).join('');
  const dots=`<div class="sodots">${X.items.map((_,j)=>`<i class="${j===O.i?'on':j<O.i?'d':''}"></i>`).join('')}</div>`;
  const cd=O.cd>0?`<div class="socd">${O.cd}</div>`:O.cd<0?`<div class="socd pt">Point!</div>`:'';
  return `<div class="sow"><div class="gq">${esc(O.ok?it.say:(X.q||'Where does it go?'))}</div><div class="gph" style="width:${O.ok?600:700}px;height:${O.ok?338:394}px;transition:all .4s" onclick="act('sosay')"><img class="bgb" src="${it.img}"><img class="fg" src="${it.img}">${O.ok?`<div class="lab">${esc(it.w)}</div>`:''}</div><div class="sobins">${bins}</div>${dots}</div>${cd}`};
