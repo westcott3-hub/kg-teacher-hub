@@ -197,7 +197,7 @@ function hubLessonId(cls,sub,topic){
   }
   if(/^K[23][AB]$/.test(c)){
     if(/Phonics/.test(sb))return tp?hubOpwId(c[1],tp):null;
-    if(/English/.test(sb)){const m=tp.match(/\bU([7-9]) L([1-5])\b/);return m?"pp"+c[1]+"_u"+m[1]+"abcde"[m[2]-1]:null;} // "U7 L3 — title" = Pippa and Pop 2/3 unit 7 lesson 3
+    if(/English/.test(sb)){const m=tp.match(/\bU([1-9]) L([1-5])\b/);return m?"pp"+c[1]+"_u"+m[1]+"abcde"[m[2]-1]:null;} // "U7 L3 — title" = Pippa and Pop 2/3 unit 7 lesson 3
     return null; // other MLP K2/K3 subjects: not linked yet
   }
   if(!/^K1[AB]$/.test(c))return null; // IEP classes use other books
