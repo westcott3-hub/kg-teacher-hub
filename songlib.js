@@ -28,5 +28,8 @@ window.SONGLIB={"lv":{"tVlcKp3bWH8":"1","fN1Cyr0ZK9M":"1","32ysrBC6B6k":"1","wKX
   if(st&&(st.kind==='yt'||st.kind==='songs')&&!st._tp){var have={};base.forEach(function(x){have[x.id]=1});
    var tp=SL.topicFor(L).filter(function(x){return !have[x.id]});st._tp=tp;}
   if(st&&st._tp&&st._tp.length)base=base.concat(st._tp);
-  return SL.sortFor(base,n)};
+  var out=SL.sortFor(base,n),k=st&&(st.kind==='greet'?'g':st.ytBank==='greet'?'g':st.kind==='timetogo'?'b':st.ytBank==='bye'?'b':'');
+  if(k){var re=k==='g'?/hello|good morning|good day|welcome|how are you|your name|hi\b|greet/i:/good ?bye|bye|see you|so long|time to go|farewell/i,y=[],n2=[];
+   out.forEach(function(x){((x&&re.test((x.t||'')+' '+(x.b||'')))?y:n2).push(x)});out=y.concat(n2)}
+  return out};
 })();
