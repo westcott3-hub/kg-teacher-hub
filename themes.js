@@ -9,7 +9,7 @@
 const Y=(id,t,b)=>({id,t:'Song: '+t,b});
 const THEMES={
  christmas:{name:'Christmas',icon:'\u{1F384}',auto:[12,1,12,31],mascot:'shared/xmas/mascot/',
-  bg:{farm:'farm',zoo:'zoo',weather:'meadow',phonics:'playground',things:'classroom_soft',shapes:'classroom_soft',senses:'garden_soft',xmas:'xmas',tools:'tools',books:'books',transport:'transport',tech:'tech'},bgDir:'shared/xmas/bg/',
+  bg:{farm:'farm',zoo:'zoo',weather:'meadow',phonics:'playground',things:'classroom_soft',shapes:'classroom_soft',senses:'garden_soft',xmas:'xmas',tools:'xmas',books:'xmas',transport:'xmas',tech:'xmas'},bgDir:'shared/xmas/bg/',
   poster:{farm:'farm',weather:'weather',zoo:'zoo'},posterDir:'shared/xmas/poster/',
   songs:{
    greet:[Y('ZUi1YJVChpg','Hello, Reindeer (Super Simple Songs)','Hello, reindeer'),Y('qDL2HBPy9uQ','Hello Reindeer, Goodbye Snowman (Super Simple Songs)','Hello reindeer'),Y('4YBGRGBj7_w','Jingle Bells (Super Simple Songs)','Jingle Bells'),Y('mGAYzlqj-aE','S-A-N-T-A (Super Simple Songs)','S-A-N-T-A'),Y('s2rgaLmyiFU','Up On The Housetop (Super Simple Songs)','Up on the housetop'),Y('VJXg2xmdG7k','Jingle Jingle Little Bell (Super Simple Songs)','Jingle jingle little bell'),Y('AvCcpY3UBCM','C-H-R-I-S-T-M-A-S (Super Simple Songs)','C-H-R-I-S-T-M-A-S'),Y('uZuzK16g19U','Twinkle Twinkle Christmas Star (The Kiboomers)','Christmas star'),Y('2Expn6UPZqI','Hello Reindeer, Goodbye Snowman (Noodle & Pals)','Hello reindeer (Noodle)')],

@@ -256,3 +256,5 @@ Sounds from Pixabay (free licence), trimmed to 4 s:
 - books: Vitaly Gariev, pexels.com/photo/40894923
 - transport: Egor Kamelev, pexels.com/photo/754152
 - tech: Pavel Danilyuk, pexels.com/photo/6400259
+
+- Christmas cartoon backdrop (shared/xmas/bg/xmas.jpg, used by all Christmas integration lessons): generated with Gemini, Dec 2026. Earlier Pexels backdrops (tools/books/transport/tech) kept on disk, unused.
