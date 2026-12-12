@@ -251,7 +251,7 @@ Sounds from Pixabay (free licence), trimmed to 4 s:
 - mummy.jpg: Gemini (Google AI Pro) generated image, 9 Dec 2026 (Mystery doors, K1 Tech lesson 2)
 
 ## Christmas theme backdrops (12 Dec 2026) – Pexels licence, free to use – shared/xmas/bg/*.jpg
-- xmas: Francis Seura, pexels.com/photo/735176
+- xmas: Konstantin Mishchenko, pexels.com/photo/14647412
 - tools: Sóc Năng Động, pexels.com/photo/41348554
 - books: Vitaly Gariev, pexels.com/photo/40894923
 - transport: Egor Kamelev, pexels.com/photo/754152
