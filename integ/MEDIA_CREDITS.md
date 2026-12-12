@@ -249,3 +249,10 @@ Sounds from Pixabay (free licence), trimmed to 4 s:
 - integ/map/house-map.jpg, library-map.jpg, town-map.jpg, home-map.jpg (Dec 2026): find-it scenes made with Gemini (Google AI Pro) for the Weeks 10-13 Integration lessons.
 - integ/real/cbook.jpg, cpencil.jpg, ccrayon.jpg: cut from one Gemini flat-lay image (single objects for counting). chammer.jpg: cropped from hammer.jpg (Pexels).
 - mummy.jpg: Gemini (Google AI Pro) generated image, 9 Dec 2026 (Mystery doors, K1 Tech lesson 2)
+
+## Christmas theme backdrops (12 Dec 2026) – Pexels licence, free to use – shared/xmas/bg/*.jpg
+- xmas: Francis Seura, pexels.com/photo/735176
+- tools: Sóc Năng Động, pexels.com/photo/41348554
+- books: Vitaly Gariev, pexels.com/photo/40894923
+- transport: Egor Kamelev, pexels.com/photo/754152
+- tech: Pavel Danilyuk, pexels.com/photo/6400259

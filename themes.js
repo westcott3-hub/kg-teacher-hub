@@ -9,7 +9,7 @@
 const Y=(id,t,b)=>({id,t:'Song: '+t,b});
 const THEMES={
  christmas:{name:'Christmas',icon:'\u{1F384}',auto:[12,1,12,31],mascot:'shared/xmas/mascot/',
-  bg:{farm:'farm',zoo:'zoo',weather:'meadow',phonics:'playground',things:'classroom_soft',shapes:'classroom_soft',senses:'garden_soft'},bgDir:'shared/xmas/bg/',
+  bg:{farm:'farm',zoo:'zoo',weather:'meadow',phonics:'playground',things:'classroom_soft',shapes:'classroom_soft',senses:'garden_soft',xmas:'xmas',tools:'tools',books:'books',transport:'transport',tech:'tech'},bgDir:'shared/xmas/bg/',
   poster:{farm:'farm',weather:'weather',zoo:'zoo'},posterDir:'shared/xmas/poster/',
   songs:{
    greet:[Y('ZUi1YJVChpg','Hello, Reindeer (Super Simple Songs)','Hello, reindeer'),Y('qDL2HBPy9uQ','Hello Reindeer, Goodbye Snowman (Super Simple Songs)','Hello reindeer'),Y('4YBGRGBj7_w','Jingle Bells (Super Simple Songs)','Jingle Bells'),Y('mGAYzlqj-aE','S-A-N-T-A (Super Simple Songs)','S-A-N-T-A'),Y('s2rgaLmyiFU','Up On The Housetop (Super Simple Songs)','Up on the housetop'),Y('VJXg2xmdG7k','Jingle Jingle Little Bell (Super Simple Songs)','Jingle jingle little bell'),Y('AvCcpY3UBCM','C-H-R-I-S-T-M-A-S (Super Simple Songs)','C-H-R-I-S-T-M-A-S'),Y('uZuzK16g19U','Twinkle Twinkle Christmas Star (The Kiboomers)','Christmas star'),Y('2Expn6UPZqI','Hello Reindeer, Goodbye Snowman (Noodle & Pals)','Hello reindeer (Noodle)')],
@@ -26,7 +26,7 @@ const THEMES={
   }}
 };
 const ORDER=['auto','off','christmas'];
-function topicKey(t){t=t||'';if(t.startsWith('phonics_'))return 'phonics';if(t.startsWith('senses'))return 'senses';if(t.startsWith('pp1_u8'))return 'transport';if(t.startsWith('pp1_u9'))return 'park';if(t.startsWith('pp1_'))return 'clothes';return t}
+function topicKey(t){t=t||'';const ig=/^(xmas|tools|books|tech)_/.exec(t);if(ig)return ig[1];if(/^trans_/.test(t))return 'transport';if(t.startsWith('phonics_'))return 'phonics';if(t.startsWith('senses'))return 'senses';if(t.startsWith('pp1_u8'))return 'transport';if(t.startsWith('pp1_u9'))return 'park';if(t.startsWith('pp1_'))return 'clothes';return t}
 function byDate(d){d=d||new Date();const v=(d.getMonth()+1)*100+d.getDate();for(const k in THEMES){const a=THEMES[k].auto;if(!a)continue;const s=a[0]*100+a[1],e=a[2]*100+a[3];if(s<=e?(v>=s&&v<=e):(v>=s||v<=e))return k}return 'off'}
 function choice(){let q=null;try{q=new URLSearchParams(location.search).get('th')}catch(e){}if(q&&(q in THEMES||q==='off'||q==='auto'))return q;let c=null;try{c=localStorage.getItem('kgTheme')}catch(e){}return c&&(c in THEMES||c==='off')?c:'auto'}
 function plainTopic(){return false}
