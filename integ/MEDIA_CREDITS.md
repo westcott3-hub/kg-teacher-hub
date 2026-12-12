@@ -258,3 +258,4 @@ Sounds from Pixabay (free licence), trimmed to 4 s:
 - tech: Pavel Danilyuk, pexels.com/photo/6400259
 
 - Christmas cartoon backdrop (shared/xmas/bg/xmas.jpg, used by all Christmas integration lessons): generated with Gemini, Dec 2026. Earlier Pexels backdrops (tools/books/transport/tech) kept on disk, unused.
+- integ/sound/xmas_k1_chant.mp3, xmas_k2_chant.mp3, xmas_k3_chant.mp3: Christmas chant songs generated with Gemini (Dec 2026), approved by Gary.
