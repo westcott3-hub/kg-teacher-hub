@@ -20,7 +20,7 @@ window.SONGLIB={"lv":{"tVlcKp3bWH8":"1","fN1Cyr0ZK9M":"1","32ysrBC6B6k":"1","wKX
  SL.sortFor=function(list,n){if(!list||!list.length)return list||[];var v=SL.sel();if(v==='all')return list;if(v!=='auto')n=+v;
   var a=list.filter(function(x){return !x||!x.id||lvOf(x).indexOf(String(n))>=0});return a.length?a:list};
  SL.lvSel=function(L){var v=SL.sel(),n=levelOf(L),o=function(k,t){return '<option value="'+k+'"'+(v===k?' selected':'')+'>'+t+'</option>'};
-  return '<select class="ytdrop" title="Show songs for" onchange="SONGLIB.setLv(this.value);S.yi=0;S.rw=0;draw()" onclick="event.stopPropagation()">'+o('auto','Songs: K'+n+' (this lesson)')+o('1','Songs: K1')+o('2','Songs: K2')+o('3','Songs: K3')+o('all','Songs: all levels')+'</select>'};
+  return '<select class="ytdrop" title="Show songs for" onchange="SONGLIB.setLv(this.value);S.yi=0;S.rw=0;draw()" onclick="event.stopPropagation()">'+o('auto','K'+n+' (auto)')+o('1','K1')+o('2','K2')+o('3','K3')+o('all','All')+'</select>'};
  // topic songs matching the lesson title
  SL.topicFor=function(L){var txt=((L&&(L.title||L.topic||L.name||L.id))||'')+' '+((window.CURTOPIC)||'');var out=[],seen={};
   Object.keys(SL.topics||{}).forEach(function(k){var T=SL.topics[k];try{if(new RegExp(T.kw,'i').test(txt)){T.list.forEach(function(e){if(!seen[e[0]]){seen[e[0]]=1;out.push(mk(e,'More '+k+' songs'))}})}}catch(e){}});return out};
