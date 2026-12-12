@@ -14,13 +14,13 @@ window.SONGLIB={"lv":{"tVlcKp3bWH8":"1","fN1Cyr0ZK9M":"1","32ysrBC6B6k":"1","wKX
  function levelOf(L){var m=/K\s*([123])/i.exec((L&&L.level)||'K1');return m?+m[1]:1}
  SL.levelOf=levelOf;
  // stable sort: songs that suit the level first; others after, labelled
- SL.sortFor=function(list,n){if(!list||!list.length)return list||[];
-  var key=list.length+'|'+n+'|'+(list[0]&&list[0].id)+'|'+(list[list.length-1]&&list[list.length-1].id);
-  if(list._sl===key)return list;
-  var a=[],b=[];list.forEach(function(x){if(!x||!x.id){a.push(x);return}
-   var l=lvOf(x);if(l.indexOf(String(n))>=0)a.push(x);else{var lab=l.charAt(0)==='1'&&l.indexOf('3')<0?'K1':'K'+l.charAt(0)+(l.length>1?'-'+l.charAt(l.length-1):'');
-    var c=Object.assign({},x);c.b=(x.b||x.t)+' · '+lab+' song';b.push(c)}});
-  var r=a.concat(b);r._sl=key;return r};
+ SL.sel=function(){try{return localStorage.getItem('kgSongLv')||'auto'}catch(e){return 'auto'}};
+ SL.setLv=function(v){try{v==='auto'?localStorage.removeItem('kgSongLv'):localStorage.setItem('kgSongLv',v)}catch(e){}};
+ // show only songs that suit the chosen level (default: the lesson's level); 'all' shows everything
+ SL.sortFor=function(list,n){if(!list||!list.length)return list||[];var v=SL.sel();if(v==='all')return list;if(v!=='auto')n=+v;
+  var a=list.filter(function(x){return !x||!x.id||lvOf(x).indexOf(String(n))>=0});return a.length?a:list};
+ SL.lvSel=function(L){var v=SL.sel(),n=levelOf(L),o=function(k,t){return '<option value="'+k+'"'+(v===k?' selected':'')+'>'+t+'</option>'};
+  return '<select class="ytdrop" title="Show songs for" onchange="SONGLIB.setLv(this.value);S.yi=0;S.rw=0;draw()" onclick="event.stopPropagation()">'+o('auto','Songs: K'+n+' (this lesson)')+o('1','Songs: K1')+o('2','Songs: K2')+o('3','Songs: K3')+o('all','Songs: all levels')+'</select>'};
  // topic songs matching the lesson title
  SL.topicFor=function(L){var txt=((L&&(L.title||L.topic||L.name||L.id))||'')+' '+((window.CURTOPIC)||'');var out=[],seen={};
   Object.keys(SL.topics||{}).forEach(function(k){var T=SL.topics[k];try{if(new RegExp(T.kw,'i').test(txt)){T.list.forEach(function(e){if(!seen[e[0]]){seen[e[0]]=1;out.push(mk(e,'More '+k+' songs'))}})}}catch(e){}});return out};
