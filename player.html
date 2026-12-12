@@ -622,7 +622,7 @@ function apply(){draw();if(true){L.stages.forEach((_,i)=>{const b=document.getEl
  if(S.say.n!==seenSay){seenSay=S.say.n;updSay()}
  vsync()}
 function updSay(){const e=document.getElementById('saynow');if(e)e.innerHTML=S.say.t?'<b>Say:</b> “'+S.say.t+'”':'<span style="color:#8aa2b5">Teacher prompts show here</span>'}
-function vsync(){const cs=L.stages[S.st];if(cs&&cs.res==='scene'&&L.scene.bgm){if(!window.BGMA){window.BGMA=new Audio(L.scene.bgm);BGMA.loop=true;BGMA.volume=.35}BGMA.muted=!mustSpeak();if(S.sf.m)BGMA.play().catch(()=>{});else BGMA.pause()}else if(window.BGMA)BGMA.pause();const v=document.getElementById('vid');if(!v)return;v.muted=!mustSpeak();
+function vsync(){const cs=L.stages[S.st];if(cs&&cs.res==='scene'&&L.scene.bgm){if(!window.BGMA){window.BGMA=new Audio(L.scene.bgm);BGMA.loop=true;BGMA.volume=.35}BGMA.muted=!mustSpeak();if(S.sf.m)BGMA.play().catch(()=>{});else BGMA.pause()}else if(window.BGMA)BGMA.pause();try{if(window.CHA&&!(cs&&cs.res==='chant'))CHA.pause()}catch(e){}const v=document.getElementById('vid');if(!v)return;v.muted=!mustSpeak();
  if(S.v.r!==seenR){seenR=S.v.r;v.currentTime=0}
  if(S.v.p){v.play().catch(()=>{})}else v.pause()}
 // actions: student view forwards them to the teacher window which owns the state
@@ -717,7 +717,7 @@ function act(a,p,fromNet){
  if(VIEW==='student'){send({type:'act',a,p});return}
  const w=L.words;
  const mood=n=>{S.mood={n:S.mood.n+1,name:n}};const talk=t=>{S.say={t,n:S.say.n+1}};const sfx=n=>{S.sfx={n:S.sfx.n+1,name:n}};
- if(a==='goto'){if(S.wb){S.wb.i=0;S.wb.as='';S.wb.an++;S.wb.pz=0}S.yi=0;S.md=null;S.w3={n:0,yaw:0,pitch:0,o:null,k:S.w3.k+1};S.zp={i:null,from:null,k:S.zp.k,t:null,f:[],hint:0,miss:null};S.sf={i:null,from:null,k:S.sf.k+1};if(L.explore)S.ex={p:L.explore.start,o:null,k:S.ex.k,d:0};S.st=p;sfx('stage');S.say={t:'',n:S.say.n+1};S.fi=0;S.mime=null;S.cl=-1;S.tt=null;S.tp=null;S.tapOff=0;S.rw=0;S.ph=0;S.yi=0;S.yp=0;S.yn++;S.bl=null;S.ta=null;S.sh=null;S.mm=null;S.wh=null;S.zm=null;S.ms=null;S.fd=null;S.sc=null;S.od=null;S.sn=null;S.lk=null;S.rd=null;S.wr=null;S.ct=null;S.v={p:L.stages[p].res==='clips'?1:0,n:S.v.n+1,r:S.v.r+1};S.doors=sh(L.words).map(w=>({w,o:0}));chantStop();mood(L.stages[p].mood||'idle');if(L.stages[p].res==='words')talk(w[0]);const gi=GI[L.stages[p].res];if(gi)gi()}
+ if(a==='goto'){try{if(window.CHA)CHA.pause()}catch(e){}if(S.wb){S.wb.i=0;S.wb.as='';S.wb.an++;S.wb.pz=0}S.yi=0;S.md=null;S.w3={n:0,yaw:0,pitch:0,o:null,k:S.w3.k+1};S.zp={i:null,from:null,k:S.zp.k,t:null,f:[],hint:0,miss:null};S.sf={i:null,from:null,k:S.sf.k+1};if(L.explore)S.ex={p:L.explore.start,o:null,k:S.ex.k,d:0};S.st=p;sfx('stage');S.say={t:'',n:S.say.n+1};S.fi=0;S.mime=null;S.cl=-1;S.tt=null;S.tp=null;S.tapOff=0;S.rw=0;S.ph=0;S.yi=0;S.yp=0;S.yn++;S.bl=null;S.ta=null;S.sh=null;S.mm=null;S.wh=null;S.zm=null;S.ms=null;S.fd=null;S.sc=null;S.od=null;S.sn=null;S.lk=null;S.rd=null;S.wr=null;S.ct=null;S.v={p:L.stages[p].res==='clips'?1:0,n:S.v.n+1,r:S.v.r+1};S.doors=sh(L.words).map(w=>({w,o:0}));chantStop();mood(L.stages[p].mood||'idle');if(L.stages[p].res==='words')talk(w[0]);const gi=GI[L.stages[p].res];if(gi)gi()}
  else if(a==='ed'){const cur=L.stages[S.st];S.ed=(S.ed||[]).concat([p]);edSync();let n=L.stages.indexOf(cur);const gone=n<0;if(gone)n=Math.min(p.t==='rm'?p.i:S.st,L.stages.length-1);S.st=n;if(VIEW==='teacher'){rebuildRail();if(gone)goSt(n)}}
  else if(a==='fi'){S.fi=(S.fi+p+w.length)%w.length;talk(w[S.fi]);Tv(w[S.fi],150)}
  else if(a==='fir'){S.fi=Math.floor(Math.random()*w.length);talk(w[S.fi]);Tv(w[S.fi],150)}
@@ -869,8 +869,8 @@ if(a==='mfx'){const F=MFX[p];if(F){mood(F.c);const t=F.t[Math.floor(Math.random(
  send({type:'state',S});apply();
 }
 let ctimer=null;
-function chantStop(){clearTimeout(ctimer);S.cl=-1;try{speechSynthesis.cancel()}catch(e){}}
-function chantGo(){clearTimeout(ctimer);let i=0;const step=()=>{if(i>=L.chant.length){S.cl=-1;send({type:'state',S});apply();return}
+function chantStop(){clearTimeout(ctimer);S.cl=-1;try{if(window.CHA)CHA.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function chantGo(){clearTimeout(ctimer);if(L.chantAudio){try{if(window.CHA)CHA.pause();const a=window.CHA=new Audio(L.chantAudio);a.volume=1;a.muted=!mustSpeak();a.play().catch(()=>{})}catch(e){}S.cl=-1;send({type:'state',S});apply();return}let i=0;const step=()=>{if(i>=L.chant.length){S.cl=-1;send({type:'state',S});apply();return}
  S.cl=i;S.say={t:L.chant[i],n:S.say.n+1};send({type:'state',S});apply();i++;ctimer=setTimeout(step,3800)};step()}
 // ---------- rendering the class screen ----------
 function clouds(){if(NOCLOUD())return '';return [[80,60,260,38,60],[900,160,200,30,80],[400,700,300,40,70]].map(([x,y,w,h,s])=>`<div class="cl" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;animation-duration:${s}s"></div>`).join('')}
